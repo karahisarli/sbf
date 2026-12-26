@@ -242,10 +242,10 @@ addEventListener('resize', resize);
 
 function loop(now) {
   const r = run; if (!r) return; r.raf = requestAnimationFrame(loop);
-  const real = Math.min(.25, (now - r.last) / 1000); r.last = now;
+  const gap = (now - r.last) / 1000, real = Math.min(.25, gap); r.last = now;
   let dt = held() ? 0 : real * r.rate, left = dt; while (left > 1e-4) { const q = Math.min(left, .05); step(q); left -= q; if (held()) break; }
   if (!dt) effects(); draw(dt); if (now - r.hudAt > 66) { r.hudAt = now; hud.update(); }
-  r.slow = real > .04 ? r.slow + 1 : Math.max(0, r.slow - 2); if (r.slow > 45 && r.ratio > .7) { r.slow = 0; r.ratio *= .82; resize(); } // a slow device gets fewer pixels
+  r.slow = gap > .8 ? 0 : real > .04 ? r.slow + 1 : Math.max(0, r.slow - 2); if (r.slow > 45 && r.ratio > .7) { r.slow = 0; r.ratio *= .82; resize(); } // a slow device gets fewer pixels; a covered window, drawn once a second, does not count
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && run) api.pause(true); });
 
