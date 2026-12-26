@@ -6,8 +6,8 @@ Theory training for the German boating licences SBF See and SBF Binnen (engine a
 - `site/theme.css` holds the colours and type sizes for all pages (light and dark). Change them there, not in the page styles.
 - `site/hero.webp` is a picture of our own 3D yacht from `site/models/yacht.js`.
 - `site/play.js` holds the exercises to tap and turn, each tied to a question id in `EXERCISES`. The drawings are our own.
-- `site/boat.js` and `site/boat.css` are the page "Parts of the yacht" (`#/boat`, or `#/boat/vorstag` for one part). The 3D model is `site/models/yacht.js`: `createYacht()` returns the boat, a map from part id to meshes, and `rig.set()` to move boom, sails and rudder. The simulator can use the same model.
-- `content/boat.txt` holds the part names, explanations, question links and YouTube videos. To replace a video, change its line there and run the build script.
+- `site/boat.js` and `site/boat.css` are the page "Boats and their parts": `#/boat/jolle` for a boat, `#/boat/jolle/schwert` for one part, `#/boat/vergleich` to compare the boats. The 3D models are in `site/models/`: `createYacht()`, `createJolle()` and `createOpti()` each return the boat, a map from part id to meshes, and `rig.set()` to move boom, sails, rudder and centreboard. The simulator can use the same models.
+- `content/boat.txt` holds the boats, part names, explanations, question links, YouTube videos and the comparison table (the line kinds are explained at its top); `content/boat_de.txt` holds the German explanations. To replace a video, change its line there and run the build script.
 - `site/vendor/three/` is three.js 0.188.0 (MIT), minified with esbuild 0.25.0. It loads only when a 3D page is opened.
 - `content/topics.txt` sorts the questions into topics. `content/help/` holds the English and Turkish help, `content/help_de/` the German help and `content/en/` the English questions and answers, one line per question (`number|question|a|b|c|d`, right answer first, `[1]` for a picture).
 - After changing `content/`, run `python3 tools/build.py`.

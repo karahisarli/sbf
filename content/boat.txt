@@ -1,8 +1,11 @@
-# Parts of the yacht. Three kinds of lines:
+# Boats and their parts. Kinds of lines:
 # @ group | id | German | English | Turkish
 # = video | key | YouTube id | title | channel | length | note
+# * boat | id | German | English | Turkish | model file | part ids (groups in {} are taken whole)
+# ~ the part that does the same job on another boat | part id | part id
+# ! row of the comparison | German | English | then for each boat in the order above: German | English
 # part id | German name | English | Turkish | help in English | help in Turkish | question numbers (b=basis s=see i=binnen g=segeln) | video keys
-# The part ids are the ones in site/models/yacht.js. The videos were opened on 2026-12-26 and chosen by title and description.
+# The German explanations are in boat_de.txt. The part ids are the ones in site/models/. The videos were chosen by title and description on 2026-12-26.
 =|parts|hJHkil8HOHo|Sailboat Parts Explained: Overview and Names|Improve Sailing|8:28|
 =|learn|67e5N2BsQfE|Learn to Sail, Part 1: Parts of the Boat and Sailing Terminology|Carpe Diem Sailing|13:19|
 =|hull|utNBAsSMIok|The Hull Explained|Improve Sailing|8:51|
@@ -28,6 +31,11 @@
 =|dock|EKLbTIBrZO8|Fender Placement and Securing Dock Lines|LMC Marine Center|2:07|shown on a motorboat
 =|lights|r-mgZHN7FKA|Navigation Lights|Maritime New Zealand|2:11|the general idea; German inland rules differ
 =|wind|yyN8kaghCvU|The Difference between True Wind & Apparent Wind|Captain Lang Sailing Tutorials|4:10|
+=|opti|cjy5yxbZCqc|Learn to Sail: Parts of the Opti|||
+=|optirig|xceNNlyaQUw|How to rig a Optimist dinghy|||
+=|sprit|AVp2Fxz3mZE|Optimist Sprit System|||
+=|board|hs31Y9zulEA|How to adjust a Centreboard or Daggerboard in a dinghy|||
+=|right|7DKvRdX935c|How to righten a capsized dinghy|VDWS Sailing||
 
 @|richtung|Richtungen|Directions on board|Teknede yönler
 bug|der Bug|bow|baş|The front of the boat.|Teknenin ön kısmı.||parts learn
@@ -40,7 +48,11 @@ lee|Lee|leeward|rüzgâr altı|The side the wind blows to. The sails and the boo
 @|rumpf|Rumpf und Unterwasserschiff|Hull and underwater|Gövde ve su altı
 rumpf|der Rumpf|hull|gövde|The body of the boat. A wide hull resists heeling by its shape (Formstabilität).|Teknenin gövdesi. Geniş gövde, biçimiyle yatmaya direnir (Formstabilität).|g258|hull parts
 spiegel|der Spiegel|transom|ayna kıç|The flat end of the hull at the stern. Here the rudder hangs on it.|Gövdenin kıçtaki düz yüzeyi. Burada dümen ona asılıdır.||hull
+bugspiegel|der Bugspiegel|bow transom|baş aynası|The flat front of the Optimist. Most other boats have a pointed bow.|Optimist'in düz ön yüzü. Öteki teknelerin çoğunda baş sivridir.||opti
+scheuerleiste|die Scheuerleiste|rubbing strake|usturmaça çıtası|The strip along the top edge. It protects the hull when it touches something.|Üst kenardaki çıta. Bir yere değince gövdeyi korur.||opti
 kiel|der Kiel|keel|salma omurga|Heavy ballast deep down. It rights the boat and reduces sideways drift (Abdrift). A dinghy has a lifting board instead: das Schwert.|Derindeki ağırlık. Tekneyi doğrultur ve yana sürüklenmeyi (Abdrift) azaltır. Jollede bunun yerine kaldırılabilen salma vardır: das Schwert.|g254-256 g259-260 g264|keel
+schwert|das Schwert|daggerboard or centreboard|kaldırılabilen salma|Reduces sideways drift (Abdrift) and can be pulled up. It has no ballast, so it does not right the boat. Down when sailing close to the wind, up when sailing downwind.|Yana sürüklenmeyi (Abdrift) azaltır ve yukarı çekilebilir. Ağırlığı yoktur, tekneyi doğrultmaz. Orsada aşağıda, pupada yukarıda.|g256 g282-283 g296|board
+schwertkasten|der Schwertkasten|daggerboard or centreboard case|salma kasası|The box that holds the board and keeps the water out.|Salmayı tutan ve suyu dışarıda bırakan kasa.||board
 ruder|das Ruder|rudder|dümen|Steers the boat. It only works when water flows past the blade.|Tekneyi yönlendirir. Yalnızca su akışı varken çalışır.|b51 g265|rudder
 pinne|die Pinne|tiller|yeke|The lever that turns the rudder. Push it to one side and the bow turns to the other.|Dümeni çeviren kol. Bir yana itince baş öbür yana döner.|g266 g291-292|rudder
 ausleger|der Pinnenausleger|tiller extension|yeke uzatması|A jointed stick on the tiller, so you can steer while sitting high on the windward side.|Yekeye bağlı mafsallı çubuk. Rüzgâr üstünde otururken dümen tutmayı sağlar.|g266|rudder
@@ -51,6 +63,13 @@ deck|das Deck|deck|güverte|The surface you walk on. Move along the windward sid
 aufbau|der Kajütaufbau|coachroof|kamara üstü|The raised part of the deck that gives headroom in the cabin.|Kamarada baş yüksekliği sağlayan yükseltilmiş bölüm.||hull
 fenster|das Fenster|window|lumboz|Lets light into the cabin.|Kamaraya ışık verir.||hull
 cockpit|das Cockpit (die Plicht)|cockpit|havuzluk|Where helmsman and crew sit and work.|Dümencinin ve mürettebatın oturup çalıştığı yer.||parts
+ducht|die Ducht|thwart|oturak|The board across the boat. It stiffens the hull.|Teknenin enine tahtası. Gövdeyi sertleştirir.||opti
+mastducht|die Mastducht|mast thwart|direk oturağı|The board across the bow that holds the mast upright.|Baştaki enine tahta, direği dik tutar.||opti
+ausreitgurt|der Ausreitgurt|hiking strap (toe strap)|trapez kayışı (ayak kayışı)|Hook your feet under it and lean out to windward. This keeps the boat upright (Ausreiten).|Ayaklarını altına tak ve rüzgâr üstüne sark. Tekneyi dik tutar (Ausreiten).|g262 g284|opti
+lenzer|der Selbstlenzer (Lenzventil)|self-bailer|kendinden boşaltmalı valf|A valve in the floor. When the boat moves, suction pulls the water out.|Tabandaki valf. Tekne ilerlerken emme suyu dışarı çeker.|g257|opti
+auftriebskoerper|die Auftriebskörper|buoyancy bags|yüzdürme torbaları|Keep the boat afloat after a capsize, even when it is full of water.|Alabora olup suyla dolsa bile tekneyi yüzdürür.|i190 s277|right opti
+oesfass|das Ösfass|bailer|sintine kovası|For scooping water out of the boat. Tie it on.|Teknedeki suyu boşaltmak için. Tekneye bağla.||opti
+paddel|das Paddel|paddle|kürek|Gets you home without wind, and can replace a broken rudder.|Rüzgârsız eve götürür, kırık dümenin yerini tutabilir.|g265|opti
 suell|das Süll|coaming|havuzluk kenarı|The raised edge round the cockpit. It keeps water out and carries the winches.|Havuzluğun yüksek kenarı. Suyu dışarıda tutar, vinçleri taşır.||hull
 niedergang|der Niedergang|companionway|kamara girişi|The way from the cockpit down into the cabin.|Havuzluktan kamaraya iniş.||hull
 steckschott|das Steckschott|washboards|kapı tahtaları|Loose boards that close the companionway against water.|Kamara girişini suya karşı kapatan sökülebilir tahtalar.|s275|hull
@@ -70,6 +89,8 @@ nationale|die Nationale (Flagge)|ensign|milli bayrak|The flag of the boat's coun
 
 @|rigg|Mast und stehendes Gut|Mast and standing rigging|Direk ve sabit donanım
 mast|der Mast|mast|direk|Carries the sails.|Yelkenleri taşır.||rigging rig1
+mastspur|die Mastspur|mast step|direk ıskaçası|Holds the foot of the mast.|Direğin altını tutar.||opti optirig
+spriet|das Spriet|sprit|gönder (sprit)|The pole that pushes the upper back corner of the sail up and out.|Yelkenin üst arka köşesini yukarı ve dışarı iten gönder.||sprit optirig
 grossbaum|der Großbaum|boom|bumba|Holds the foot of the mainsail. It swings over in a gybe (Halse), so keep your head down.|Ana yelkenin altını tutar. Kavançada (Halse) karşıya savrulur, başını eğ.|g297 s276|rigging rig1
 luemmel|der Lümmelbeschlag|gooseneck|bumba mafsalı|The joint between boom and mast.|Bumba ile direk arasındaki mafsal.||rigging
 saling|die Saling|spreader|gurcata|Holds the shroud away from the mast, so the mast stays straight.|Çarmıkları direkten açık tutar, direk düz kalır.||rigging rig1
@@ -103,9 +124,13 @@ fock|die Fock (das Vorsegel)|jib (headsail)|flok|The sail in front of the mast.|
 vorliek|das Vorliek|luff|orsa yakası (ön yaka)|The front edge of a sail.|Yelkenin ön kenarı.|g270|sailparts sailtrim
 achterliek|das Achterliek|leech|güngörmez yakası (arka yaka)|The back edge of a sail.|Yelkenin arka kenarı.|g270 g286-287|sailparts sailtrim
 unterliek|das Unterliek|foot|altabaşo yakası (alt yaka)|The bottom edge of a sail.|Yelkenin alt kenarı.|g270 g286-287 g290|sailparts sailtrim
+oberliek|das Oberliek|head (top edge)|üst yaka|The top edge of a sail with four corners. A three-cornered sail has none.|Dört köşeli yelkenin üst kenarı. Üç köşeli yelkende yoktur.||opti sprit
 kopf|der Kopf|head|çördek (üst köşe)|The top corner. The halyard goes here.|Üst köşe. Mandar buraya bağlanır.|g269|sailparts sailtrim
 hals|der Hals|tack|karula köşesi (ön alt)|The front bottom corner.|Ön alt köşe.|g269|sailparts sailtrim
 schothorn|das Schothorn|clew|ıskota köşesi (arka alt)|The back bottom corner. On the jib, the sheets go here.|Arka alt köşe. Flokta ıskotalar buraya bağlanır.|g269|sailparts sailtrim
+klau|die Klau (das Klauohr)|throat|karanfil köşesi (ön üst)|The front top corner of a sail with four corners.|Dört köşeli yelkenin ön üst köşesi.||opti optirig
+piek|die Piek (das Piekohr)|peak|çördek köşesi (arka üst)|The back top corner of a sail with four corners. The sprit pushes it up.|Dört köşeli yelkenin arka üst köşesi. Gönder onu yukarı iter.||opti sprit
+segelbaendsel|die Segelbändsel|sail ties|yelken bağları|Short lines that tie the sail to the mast and boom.|Yelkeni direğe ve bumbaya bağlayan kısa ipler.||optirig
 segellatten|die Segellatten|battens|balenler|Thin strips that keep the sail in shape.|Yelkenin biçimini koruyan ince çubuklar.|g271|batten sailparts
 reffkausch|die Reffkauschen und Reffbändsel|reef points|camadan matafyonları|Rings and ties for making the sail smaller in strong wind (Reffen).|Sert rüzgârda yelkeni küçültmek (Reffen) için halkalar ve bağlar.|g279|reef
 
@@ -116,6 +141,7 @@ vorleine|die Vorleine|bow line|baş halatı|Runs from the bow forward to the jet
 achterleine|die Achterleine|stern line|kıç halatı|Runs from the stern back to the jetty.|Kıçtan geriye, iskeleye gider.||cleat dock
 vorspring|die Vorspring|fore spring (from the bow)|baş spring halatı|Runs from the bow back to the jetty. It stops the boat moving forward.|Baştan geriye, iskeleye gider. Teknenin ileri kaymasını önler.||cleat dock
 achterspring|die Achterspring|aft spring (from the stern)|kıç spring halatı|Runs from the stern forward to the jetty. It stops the boat moving back.|Kıçtan ileriye, iskeleye gider. Teknenin geri kaymasını önler.||cleat dock
+schleppleine|die Schleppleine|painter|parima|The line at the bow, for towing the boat and tying it up.|Baştaki halat, tekneyi çekmek ve bağlamak için.|s95|opti
 anker|der Anker|anchor|çapa (demir)|Holds the boat on the ground. Check with your hand on the chain: no jerking means it holds.|Tekneyi dibe tutar. Elini zincire koy: sarsıntı yoksa tutuyordur.|b39 s171|anchor
 ankerkette|die Ankerkette|anchor chain|demir zinciri|Its weight keeps the pull on the anchor low and flat.|Ağırlığı, çapaya gelen çekişi alçak ve yatay tutar.|b39|anchor
 bugrolle|die Bugrolle|bow roller|baş makarası|The anchor and its chain run over it.|Çapa ve zincir bunun üzerinden kayar.||anchor
@@ -127,3 +153,22 @@ hecklicht|das Hecklicht|sternlight|pupa feneri|White, seen from behind over 135�
 topplicht|das Topplicht|masthead light (steaming light)|silyon feneri|White, seen from ahead over 225°. On a sailing yacht, only when the engine is running.|Beyaz, önden 225° görünür. Yelkenlide yalnızca motor çalışırken yanar.|i138 i195|lights
 ankerlicht|das Ankerlicht|anchor light|demir feneri|A white all-round light, on when the boat is at anchor.|Her yönden görünen beyaz fener, demirdeyken yanar.|s114 i105|lights
 verklicker|der Verklicker|wind vane|rüzgâr gülü (yelkovan)|Shows the apparent wind, which is the wind you feel on the moving boat.|Zahiri rüzgârı gösterir: hareket eden teknede hissedilen rüzgâr.|g275-278|wind
+
+*|opti|Optimist|Optimist|Optimist|opti|{richtung} rumpf spiegel bugspiegel scheuerleiste schwert schwertkasten ruder pinne ausleger ducht mastducht ausreitgurt auftriebskoerper oesfass paddel mast grossbaum mastspur spriet grossschot baumniederholer unterliekstrecker grosssegel vorliek achterliek unterliek oberliek hals schothorn klau piek segellatten segelbaendsel schleppleine verklicker
+*|jolle|Jolle|Dinghy|Dingi|jolle|{richtung} rumpf spiegel scheuerleiste schwert schwertkasten ruder pinne ausleger deck cockpit ducht ausreitgurt lenzer paddel mast mastspur grossbaum luemmel saling vorstag oberwant wantenspanner puetting grossfall fockfall grossschot fockschot baumniederholer unterliekstrecker holepunkt grosssegel fock vorliek achterliek unterliek kopf hals schothorn segellatten klampe schleppleine verklicker
+*|yacht|Kielyacht|Keel yacht|Salmalı yat|yacht|{richtung} rumpf spiegel kiel ruder pinne ausleger propeller deck aufbau fenster cockpit suell niedergang steckschott schiebeluk vorluk handlauf fussreling bugkorb heckkorb reling relingsstuetze kompass fahrhebel badeleiter rettungskragen nationale mast grossbaum luemmel saling vorstag achterstag oberwant unterwant wantenspanner puetting {laufend} grosssegel fock vorliek achterliek unterliek kopf hals schothorn segellatten reffkausch klampe fender vorleine achterleine vorspring achterspring anker ankerkette bugrolle ankerkasten {licht}
+
+~|kiel|schwert
+~|kopf|piek
+~|kopf|klau
+~|vorleine|schleppleine
+~|cockpit|ducht
+
+!|Länge und Breite|Length and beam|2,30 m × 1,13 m|2.30 m × 1.13 m|etwa 4,7 m × 1,7 m|about 4.7 m × 1.7 m|etwa 9,1 m × 3,1 m|about 9.1 m × 3.1 m
+!|Gewicht|Weight|etwa 35 kg|about 35 kg|etwa 130 kg|about 130 kg|etwa 3,5 t|about 3.5 t
+!|Segel|Sails|1 Segel, 3,5 m²|1 sail, 3.5 m²|2 Segel, etwa 11 m²|2 sails, about 11 m²|2 Segel, etwa 35 m²|2 sails, about 35 m²
+!|Unter Wasser|Under water|Steckschwert, wird hochgezogen|daggerboard, pulled up by hand|Schwert, klappt in den Schwertkasten|centreboard, swings up into its case|fester Kiel mit Ballast|fixed keel with ballast
+!|Was sie aufrecht hält|What keeps it upright|Rumpfform und Ausreiten; kann kentern|hull shape and leaning out; can capsize|Rumpfform und Ausreiten; kann kentern|hull shape and leaning out; can capsize|der schwere Kiel (gewichtsstabil)|the heavy keel (gewichtsstabil)
+!|Mast|Mast|steht frei, ohne Wanten und Stagen|stands alone, no shrouds or stays|Wanten und Vorstag, kein Achterstag|shrouds and forestay, no backstay|Wanten, Vorstag und Achterstag|shrouds, forestay and backstay
+!|Besatzung|Crew|1 Kind|1 child|2 bis 3 Personen|2 to 3 people|etwa 2 bis 6 Personen|about 2 to 6 people
+!|Motor|Engine|keiner|none|keiner|none|Einbaumotor|inboard engine

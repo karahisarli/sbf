@@ -13,6 +13,7 @@ const title=t=>TR||ui.de?t.de:t.en, under=t=>TR?[ui.en&&t.en,ui.tr&&t.tr].filter
 const Qt=id=>E[id]||Q.get(id), QL=()=>SITE.lang==='en'&&!TR?'en':'de';   // question in the language of the page
 const num=q=>`${CAT[q.cat]}, ${tx('amtliche Nr.','official no.')} ${q.n}`;
 const TRY={id:'try',de:'Ausprobieren',en:'Learn by doing',tr:'Yaparak öğren',q:Play.ids};   // every question with an exercise from play.js
+const COMPARE={de:'Boote vergleichen',en:'Compare the boats',tr:'Tekneleri karşılaştır'};
 const topicIds=t=>t.q.filter(inSet);
 const plain=s=>s.map(x=>typeof x==='string'?x:'').join(' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -50,6 +51,7 @@ function home(){
     const big=el('div',{class:'tries'});out.append(big);
     if(tries)big.append(el('a',{class:'try',href:'#/learn/try'},el('span',{},el('strong',{},title(TRY)),TR?el('small',{},under(TRY)):null,el('span',{},tx('Tippe an, wer ausweicht, schalte die Lichter ein und dreh das Boot im Wind.','Tap the boat that gives way, switch on the lights, turn the boat in the wind.'))),el('b',{'aria-label':tries+tx(' Fragen',' questions')},String(tries))));
     big.append(el('a',{class:'try',href:'#/boat'},el('span',{},el('strong',{},TR?'Die Teile des Bootes':tx('Die Teile des Bootes','Parts of the boat')),TR?el('small',{},[ui.en&&'Parts of the boat',ui.tr&&'Teknenin parçaları'].filter(Boolean).join(' · ')||'Parts of the boat'):null,el('span',{},tx('Dreh ein Boot in 3D, zoom heran und tippe Segel, Leinen und Beschläge an, um ihre Namen zu sehen.','Turn a boat in 3D, zoom in, and tap sails, lines and fittings to see their names.'))),el('b',{},'3D')));
+    big.append(el('a',{class:'try',href:'#/boat/vergleich'},el('span',{},el('strong',{},title(COMPARE)),TR?el('small',{},under(COMPARE)):null,el('span',{},tx('Sieh drei Boote nebeneinander, vom Optimist bis zur Yacht.','See three boats side by side, from the Optimist to the yacht.'))),el('b',{'aria-label':tx('3 Boote','3 boats')},'3')));
     for(const g of new Set(T.map(t=>t.group))){
       const ts=T.filter(t=>t.group===g&&topicIds(t).length);if(!ts.length)continue;
       out.append(el('section',{class:'group'},el('h2',{},tx(g,ts[0].groupEn)),el('ul',{class:'topics'},ts.map(t=>el('li',{},el('a',{href:`#/learn/${t.id}`},el('strong',{},title(t)),TR?el('small',{},under(t)):null,el('b',{'aria-label':topicIds(t).length+tx(' Fragen',' questions')},String(topicIds(t).length))))))));

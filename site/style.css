@@ -96,7 +96,7 @@ body:has(#nl-badge-frame){padding-bottom:64px}
 .lamps small{display:block;color:var(--soft);font-weight:400;line-height:1.2}
 .key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}.key li{display:flex;gap:6px;align-items:center}.key small,.play .note{color:var(--soft);font-size:14px}
 .tries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px}.try{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;background:var(--mid);border-radius:12px;color:var(--ink);text-decoration:none}
-.try strong{font:700 var(--t-h2)/1.15 Semi,Barlow,sans-serif;display:block}.try small{color:var(--soft);font-size:15px;display:block;margin:2px 0 6px}.try b{font:700 32px Semi,Barlow,sans-serif;color:var(--mag)}
+.try strong{font:700 var(--t-h2)/1.15 Semi,Barlow,sans-serif;display:block}.try small{color:var(--soft);font-size:15px;display:block;margin:2px 0 6px}.try b{flex:none;font:700 32px Semi,Barlow,sans-serif;color:var(--mag)}
 .try:hover strong{text-decoration:underline}
 @media(max-width:520px){.lamps{display:grid;grid-template-columns:1fr 1fr}.lamps button{justify-content:start;padding:6px 10px;font-size:15px;line-height:1.2}}
 .switch{background:transparent;color:inherit;border-color:#ffffff80;padding:4px 16px}.switch:hover{border-color:#fff}
