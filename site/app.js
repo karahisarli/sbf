@@ -9,6 +9,7 @@ let Q,T,H,test=null;
 const TR=/^\/tr\/?$/.test(location.pathname);   // Turkish help shows only at /tr
 const ui={en:true,tr:TR,filter:'all',think:false,find:''};   // kept in memory only
 const inSet=id=>FILTER[ui.filter][1].includes(Q.get(id).cat);
+const TRY={id:'try',de:'Ausprobieren',en:'Learn by doing',tr:'Yaparak öğren',q:Play.ids};   // every question with an exercise from play.js
 const topicIds=t=>t.q.filter(inSet);
 const plain=s=>s.map(x=>typeof x==='string'?x:'').join(' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -39,6 +40,8 @@ function home(){
       if(hit.length>60)out.append(el('p',{},'Showing the first 60.'));
       return;
     }
+    const tries=topicIds(TRY).length;
+    if(tries)out.append(el('a',{class:'try',href:'#/learn/try'},el('span',{},el('strong',{lang:'de'},TRY.de),el('small',{},[ui.en&&TRY.en,ui.tr&&TRY.tr].filter(Boolean).join(' · ')||TRY.en),el('span',{},'Tap the boat that gives way, switch on the lights, turn the boat in the wind.')),el('b',{'aria-label':tries+' questions'},String(tries))));
     for(const g of new Set(T.map(t=>t.group))){
       const ts=T.filter(t=>t.group===g&&topicIds(t).length);if(!ts.length)continue;
       out.append(el('section',{class:'group'},el('h2',{},g),el('ul',{class:'topics'},ts.map(t=>el('li',{},el('a',{href:`#/learn/${t.id}`},el('strong',{lang:'de'},t.de),el('small',{},[ui.en&&t.en,ui.tr&&t.tr].filter(Boolean).join(' · ')||t.en),el('b',{'aria-label':topicIds(t).length+' questions'},String(topicIds(t).length))))))));
@@ -64,21 +67,22 @@ function chart(){
 }
 
 function learn(tid,id){
-  const t=T.find(x=>x.id===tid);if(!t)return void(location.hash='#/');
+  const t=tid==='try'?TRY:T.find(x=>x.id===tid);if(!t)return void(location.hash='#/');
   let ids=topicIds(t);if(!ids.length||(id&&!ids.includes(id))){ui.filter='all';ids=t.q}
   let i=Math.max(0,ids.indexOf(id));const q=Q.get(ids[i]);
   const go=n=>location.hash=`#/learn/${tid}/${ids[n]}`;
   const answer=el('div',{class:'body'}),show=()=>answer.replaceChildren(option(q.a[0],'✓','ok','Right answer'),help(q.id)||'',wrongs(q));
   const fill=()=>ui.think?answer.replaceChildren(el('p',{style:'margin:0'},'Think about your answer first.'),el('div',{},el('button',{class:'main',onclick:show},'Show the answer'))):show();
-  fill();
+  if(Play.has(q.id)){const box=el('div',{class:'reveal'},el('button',{onclick:()=>open()},'Show the answer')),open=()=>box.replaceChildren(option(q.a[0],'✓','ok','Right answer'),help(q.id)||'',wrongs(q));answer.replaceChildren(Play.make(q.id,()=>open(),()=>[ui.en,ui.tr]),box)}
+  else fill();
   const jump=el('select',{class:'jump','aria-label':'Go to question',onchange:e=>go(+e.target.value)},ids.map((x,n)=>el('option',{value:n,selected:n===i},`${n+1} of ${ids.length}`)));
   app.replaceChildren(el('div',{class:'wrap study'},
     el('div',{class:'bar'},el('div',{},el('h1',{lang:'de'},t.de),el('p',{},[ui.en&&t.en,ui.tr&&t.tr].filter(Boolean).join(' · '))),
-      el('label',{class:'sw'},el('input',{type:'checkbox',id:'think',checked:ui.think,onchange:e=>{ui.think=e.target.checked;fill()}}),'Let me think first')),
+      Play.has(q.id)?null:el('label',{class:'sw'},el('input',{type:'checkbox',id:'think',checked:ui.think,onchange:e=>{ui.think=e.target.checked;fill()}}),'Let me think first')),
     el('article',{class:'card'},head(q,`${CAT[q.cat]}, official no. ${q.n}`),answer),
     el('nav',{class:'nav','aria-label':'Questions'},el('button',{disabled:!i,onclick:()=>go(i-1)},'Back'),jump,
       i<ids.length-1?el('button',{class:'main',onclick:()=>go(i+1)},'Next'):el('a',{class:'btn main',href:'#/'},'All topics')),
-    el('p',{style:'margin:0'},el('a',{href:`#/test/${tid}`},'Test me on this topic'))));
+    t===TRY?'':el('p',{style:'margin:0'},el('a',{href:`#/test/${tid}`},'Test me on this topic'))));
   keys=e=>{if(e.key==='ArrowRight'&&i<ids.length-1)go(i+1);if(e.key==='ArrowLeft'&&i)go(i-1)};
 }
 
