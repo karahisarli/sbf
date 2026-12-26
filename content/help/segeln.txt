@@ -1,0 +1,47 @@
+254|A bilge keeler (Kimmkieler) is a yacht with two side keels.|Kimmkieler, iki yan salması olan yattır.
+255|Two keels work like legs: the boat stands upright when the tide goes out.|İki salma ayak gibidir: su çekilince tekne dik durur.
+256|Shallow ballast keel plus a centreboard you can lift. Kiel + Schwert in one boat.|Sığ balast salma ve kaldırılabilir hareketli salma birlikte.
+257|Moving water sucks the water out of the boat. No speed means no suction, so close them when you stop.|Tekne ilerlerken oluşan emme suyu dışarı çeker. Hız yoksa emme de yoktur.
+258|Form = shape. A wide, flat hull resists heeling.|Form = biçim. Geniş ve düz gövde yatmaya karşı koyar.
+259|Gewicht = weight. Low ballast in the keel pulls the boat upright.|Gewicht = ağırlık. Salmadaki alçak balast tekneyi doğrultur.
+260|Keel yachts rely on weight: ballast deep in the keel.|Salmalı yatlar ağırlığa dayanır: balast salmanın dibindedir.
+261|Dinghies rely on shape: a wide, flat hull and no ballast.|Jolle tipi tekneler biçime dayanır: geniş gövde, balast yok.
+262|The crew is the movable ballast: hike out (Ausreiten) or use the trapeze.|Mürettebat hareketli balasttır: dışarı asılma veya trapez.
+263|A dinghy's righting force grows at first, peaks, then falls. Past that point it capsizes.|Jollede doğrultucu kuvvet önce artar, en yükseğe çıkar, sonra azalır ve tekne devrilir.
+264|A keel yacht keeps righting itself far longer. Its critical angle is beyond 90°.|Salmalı yat çok daha uzun süre kendini doğrultur. Kritik açı 90 derecenin üstündedir.
+265|Improvise a rudder, leave the fairway, and show others that you cannot manoeuvre.|Yedek dümen veya kürek kullan, seyir yolundan çık, manevra yapamadığını göster.
+266|The tiller extension (Pinnenausleger) lets you steer while sitting out on the high side.|Yeke uzatması, tekne yatıkken dışarıda otururken dümen tutmanı sağlar.
+267|Aufschießen = to coil. A coiled line is ready to run without knots.|Aufschießen = halatı roda etmek. Düzgün halat hemen kullanıma hazırdır.
+268|Halyards (Fallen) hold the sails up. Coiled neatly, they can be let down fast and safely.|Mandarlar (Fallen) düzgün roda edilirse yelken hızlı ve güvenli indirilir.
+269|Kopf = head (top), Hals = tack (front bottom), Schothorn = clew (back bottom, where the sheet goes).|Kopf = üst köşe, Hals = karula (ön alt), Schothorn = iskota köşesi (arka alt).
+270|Vorliek = luff (front), Achterliek = leech (back), Unterliek = foot (bottom).|Vorliek = orsa yakası (ön), Achterliek = güngörmez (arka), Unterliek = altabaşo (alt).
+271|Battens stiffen the sail and keep its shape.|Balenalar yelkeni sertleştirir ve biçimini korur.
+272|Killen = flapping. It wears out the cloth and opens the seams.|Killen = yelkenin yapraklanması. Kumaşı yıpratır, dikişleri açar.
+273|Wind pressure turns a small tear into a big one very quickly.|Rüzgâr basıncı küçük yırtığı hemen büyütür.
+274|Things on land do not move, so flags ashore show the true wind.|Karadaki şeyler hareket etmez, bu yüzden kıyıdaki bayraklar gerçek rüzgârı gösterir.
+275|On a moving boat you always feel the apparent wind: true wind plus your own speed.|Hareket eden teknede görünür rüzgâr hissedilir: gerçek rüzgâr artı teknenin hızı.
+276|Straight before the wind, both winds are on the same line, so the direction is the same.|Tam pupa seyrinde iki rüzgâr aynı çizgidedir, yön aynıdır.
+277|You sail away from the wind, so your own speed is subtracted.|Rüzgârla aynı yöne gidersin, bu yüzden kendi hızın çıkarılır.
+278|You sail towards the wind, so your own speed is added.|Rüzgâra doğru gidersin, bu yüzden kendi hızın eklenir.
+279|Upwind the apparent wind is stronger, downwind it is weaker. So one boat reefs and the other does not.|Orsada görünür rüzgâr daha güçlü, geniş apaz ve pupada daha zayıftır. Bu yüzden biri camadan vurur.
+280|Raumen = the wind shifts further aft. In a gust the true wind grows first while your speed stays the same.|Raumen = rüzgârın kıça doğru açması. Sağanakta önce gerçek rüzgâr artar, tekne hızı aynı kalır.
+281|When the wind frees you, head up with it and gain height for free.|Rüzgâr açınca onunla birlikte orsala ve yükseklik kazan.
+282|Before the wind there is little drift, so lift the board: less drag and less risk of tripping over it.|Pupada sürüklenme azdır; salmayı kaldır: daha az sürtünme, daha az devrilme riski.
+283|Less board means less grip in the water: more drift, but less heel.|Daha az salma suda daha az tutunma demektir: sürüklenme artar, yatma azalır.
+284|Sail a dinghy flat. Heeling causes drift and makes the boat turn towards the wind.|Jolleyi düz kullan. Yatma sürüklenmeyi ve orsaya kaçmayı artırır.
+285|Oversheeted sail: the force goes sideways instead of forward. More heel, less speed.|Fazla kasılmış yelkende kuvvet ileri değil yana gider: daha çok yatma, daha az hız.
+286|Lead too far forward: it pulls down on the leech, and the foot is loose and flaps.|Iskota noktası fazla öndeyse güngörmez gerilir, altabaşo gevşek kalır ve yapraklanır.
+287|Lead too far back: it pulls on the foot, and the leech is loose and flaps.|Iskota noktası fazla arkadaysa altabaşo gerilir, güngörmez gevşek kalır ve yapraklanır.
+288|Light wind: full, deep sail for more power.|Hafif rüzgâr: güç için torlu yelken.
+289|Strong wind: flat sail for less power and less heel.|Sert rüzgâr: daha az güç ve yatma için düz yelken.
+290|Outhaul tight = flat lower sail. Outhaul loose = full lower sail.|Altabaşo gergisi sıkı = düz, gevşek = torlu alt bölüm.
+291|You pull the tiller away from the sails, so the boat wants to turn upwind (luvgierig). Flatten the main and move weight aft.|Yekeyi yelkenden uzağa çekiyorsan tekne orsaya kaçıyor. Ana yelkeni düzleştir, ağırlığı kıça al.
+292|You push the tiller towards the sails, so the boat wants to turn downwind (leegierig). Make the main fuller and move weight forward.|Yekeyi yelkene doğru itiyorsan tekne rüzgâr altına kaçıyor. Ana yelkeni torlu yap, ağırlığı öne al.
+293|If you let go of the tiller, the boat turns into the wind and stops by itself.|Yekeyi bırakırsan tekne kendiliğinden rüzgâra döner ve durur.
+294|More heel makes the boat turn more towards the wind.|Yatma arttıkça orsaya kaçma artar.
+295|The wind comes from the left. 1: bow through the wind = Wende. 2: stern through the wind = Halse. 3: a tack through a loop instead of a gybe = Q-Wende.|Rüzgâr soldan. 1: baş rüzgârdan geçer = tramola. 2: kıç geçer = kavança. 3: kavança yerine daire çizerek tramola = Q-Wende.
+296|Board and rudder up, so the boat swings freely with the wind.|Salma ve dümen palası yukarıda, tekne rüzgârla serbestçe döner.
+297|An accidental gybe. The boom slams across: injuries, broken rig, capsize.|İstem dışı kavança. Bumba hızla savrulur: yaralanma, arma hasarı, devrilme.
+298|Tack at once, so the broken shroud is on the leeward side without load.|Hemen tramola at; kopan çarmıh rüzgâr altında yüksüz kalır.
+299|The forestay stops the mast falling back. Bear away before the wind, so the wind pushes the mast forward.|Ana ıstralya direğin arkaya düşmesini önler. Pupaya dön, rüzgâr direği öne iter.
+300|The jib's luff or a spare halyard to the bow can hold the mast for now.|Flok ya da başa bağlanan bir mandar direği geçici olarak tutar.

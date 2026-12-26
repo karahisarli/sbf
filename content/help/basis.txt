@@ -1,0 +1,72 @@
+1|One person must be named as skipper before you leave. Bestimmt = named, not elected.|Yola çıkmadan önce sorumlu kaptan belirlenmelidir. Seçim değil, belirleme.
+2|The limit is 0.5 ‰, or less if you are impaired by illness, alcohol or drugs.|Sınır 0,5 promil; hastalık, alkol veya madde etkisi varsa daha azı da yasak.
+3|Under way = not anchored, not tied up, not aground. Moving is not required.|Seyir hâlinde = demirli değil, bağlı değil, karaya oturmamış. Hareket etmesi gerekmez.
+4|Short tone = about 1 second.|Kısa düdük = yaklaşık 1 saniye.
+5|Long tone = about 4 to 6 seconds.|Uzun düdük = yaklaşık 4-6 saniye.
+6|Engine running to drive the boat = motor vessel, even with sails up.|Motor tekneyi yürütüyorsa, yelken açık olsa bile motorlu tekne sayılır.
+7|Black cone, point down. It tells others: sails up, but under engine.|Siyah koni, ucu aşağı. Yelken açık ama motorla gidiyor demektir.
+8|Luv = windward, the side the wind comes from.|Luv = rüzgâr üstü, rüzgârın geldiği taraf.
+9|Lee = leeward, the side away from the wind.|Lee = rüzgâr altı, rüzgârın gittiği taraf.
+10|From sunset to sunrise, and whenever visibility is poor.|Gün batımından doğumuna kadar ve görüş kötü olduğunda.
+11|Lights show others where you are heading and how you lie.|Işıklar teknenin yönünü ve duruşunu gösterir.
+12|Under 20 m a sailing boat may use one three-colour lantern at the masthead.|20 metreden kısa yelkenli, direk ucunda tek üç renkli fener kullanabilir.
+13|Engine on = lights of a motor vessel.|Motor çalışıyorsa motorlu tekne ışıkları.
+14|Head-on: both turn to starboard (right).|Karşı karşıya: ikisi de sancağa (sağa) döner.
+15|Crossing under engine: whoever has the other on the starboard side gives way.|Motorla kesişen rota: diğerini sancağında gören yol verir.
+16|Short-long repeated: danger of leaking cargo. Keep away and leave the area.|Kısa-uzun tekrar: tehlikeli yük sızıntısı. Uzak dur, bölgeyi terk et.
+17|Two arrows the same way, crossed out: no overtaking.|Aynı yönde iki ok, üstü çizili: geçmek yasak.
+18|Arrows in opposite directions, crossed out: no meeting at a narrow place.|Ters yönde iki ok, üstü çizili: dar yerde karşılaşmak yasak.
+19|Waves crossed out: slow down and make no wash.|Dalga üstü çizili: yavaşla, dalga yapma.
+20|Keep at least this many metres away from the bank where the sign stands.|Tabelanın olduğu taraftan en az bu kadar metre uzak dur.
+21|Horizontal black bar = stop before the bridge, barrier or lock.|Yatay siyah çizgi = köprü, bent veya kilit önünde dur.
+22|Anchor crossed out: no anchoring.|Çapa üstü çizili: demirlemek yasak.
+23|Bollard crossed out: no tying up. P crossed out: no staying here at all.|Baba üstü çizili: bağlamak yasak. P üstü çizili: durmak yasak.
+24|The dot means a signal, and the bar below means one long tone.|Nokta ses işareti, alttaki çizgi bir uzun düdük demektir.
+25|Blue signs allow or inform: water-ski and jet-ski areas.|Mavi tabela izin veya bilgi verir: su kayağı ve jet ski alanı.
+26|White diagonal on blue: the rule or ban ends here.|Mavi üzerinde beyaz çapraz çizgi: yasak veya kural burada biter.
+27|Red-white-red: no passage, closed to all.|Kırmızı-beyaz-kırmızı: geçiş yasak, trafiğe kapalı.
+28|Two red lights side by side: closed for now. Wait.|Yan yana iki kırmızı: şimdilik kapalı. Bekle.
+29|Two red lights one above the other: permanently closed.|Üst üste iki kırmızı: sürekli kapalı.
+30|Two green lights: you may enter, oncoming traffic is stopped.|İki yeşil: giriş serbest, karşı trafik durduruldu.
+31|The leaflet is called "Die 10 goldenen Regeln für Wassersportler".|Broşürün adı "Su sporcuları için 10 altın kural".
+32|Behave with care for nature and follow the ten golden rules.|Doğaya saygılı davran ve 10 altın kurala uy.
+33|Reeds are resting, breeding and spawning places.|Sazlıklar kuşların ve balıkların üreme ve dinlenme yeridir.
+34|Its waves can capsize you, and its suction can pull you in.|Dalgası devirebilir, emmesi seni gemiye çekebilir.
+35|Wind and current against you act as brakes, so you keep control.|Karşıdan gelen rüzgâr ve akıntı fren gibidir, kontrol sende kalır.
+36|Slow down and leave enough space.|Yavaşla ve yeterli mesafe bırak.
+37|Pressure, suction and wash can push the small boat off course, or aground in shallow water.|Basınç, emme ve dalga küçük tekneyi rotadan çıkarabilir veya oturtabilir.
+38|Umweltbundesamt = the German Environment Agency.|Umweltbundesamt = Alman Çevre Dairesi.
+39|No jerking on the chain and the bearings stay the same: the anchor holds.|Zincirde sarsıntı yok ve kerterizler değişmiyor: demir tutuyor.
+40|Come in at a narrow (acute) angle to the jetty.|İskeleye dar açıyla yaklaş.
+41|Right-handed propeller in reverse: the stern goes to port (left).|Sağa dönen pervane geri viteste kıçı iskeleye (sola) çeker.
+42|The kill switch cuts ignition or fuel, for example if you fall overboard.|Acil durdurma, ateşlemeyi veya yakıtı keser; örneğin suya düşünce.
+43|Soak it up with cloths and dispose of it properly. Never pump it overboard.|Bezle topla ve çevreye uygun bertaraf et. Denize basma.
+44|Seen from behind, going ahead: it turns clockwise.|Arkadan bakınca, ileri giderken saat yönünde döner.
+45|Seen from behind, going ahead: it turns anticlockwise.|Arkadan bakınca, ileri giderken saatin tersine döner.
+46|Radeffekt = prop walk: the propeller pushes the stern sideways.|Radeffekt = pervane çekmesi: kıç yana kayar.
+47|If you know the direction, you can use prop walk when manoeuvring.|Dönüş yönünü bilirsen manevrada bundan yararlanırsın.
+48|Dock port side to: in reverse, the stern is pulled to port, towards the jetty.|İskele taraftan yanaş: geri viteste kıç iskeleye doğru çekilir.
+49|Engine off, no switches, no flames, and prevent spilling.|Motor kapalı, elektrik düğmesine dokunma, ateş yok, taşmayı önle.
+50|An outboard steers with the direction of its propeller stream.|Dıştan takma motor, pervane suyunun yönüyle dümen tutar.
+51|The rudder only works when water flows past it, and in reverse that takes time.|Dümen ancak su akınca çalışır; geri giderken bu zaman alır.
+52|Watch temperature, oil pressure and battery charging.|Motor sıcaklığı, yağ basıncı ve şarjı izle.
+53|Overheating means a cooling problem: thermostat, impeller, closed sea valve, low coolant.|Aşırı ısınma soğutma sorunudur: termostat, pompa, kapalı deniz vanası, az su.
+54|Charging light stays on: the alternator or its regulator is faulty.|Şarj lambası sönmüyor: alternatör veya regülatör arızalı.
+55|Oil light stays on: pressure switch or oil pump is faulty.|Yağ lambası sönmüyor: basınç anahtarı veya yağ pompası arızalı.
+56|The engine stalls when you engage the gear: something blocks the propeller.|Vitese takınca motor duruyor: pervaneye bir şey dolanmış.
+57|No fuel arrives: tank vent closed or fuel line blocked.|Yakıt gelmiyor: depo havalandırması kapalı veya hortum tıkalı.
+58|Look at the brochures "Sicherheit auf dem Wasser" and "Sicher auf See".|"Sicherheit auf dem Wasser" ve "Sicher auf See" broşürleri.
+59|Electric motor up to 7.5 kW in continuous operation (S1) needs no licence.|Sürekli çalışmada (S1) en fazla 7,5 kW elektrik motoru için ehliyet gerekmez.
+60|Close all sea valves and switch off the main battery switch.|Bütün deniz vanalarını kapat ve ana şalteri indir.
+61|Slow down, because suction and wash damage moored boats.|Yavaşla; emme ve dalga bağlı teknelere zarar verir.
+62|On deck in the shade, or in a closed locker with a drain hole at the bottom to the outside.|Güvertede gölgede, ya da altında dışarı açılan deliği olan kapalı bölmede.
+63|Propane and butane are heavier than air: they collect in the bilge and can explode.|Propan ve bütan havadan ağırdır: sintinede birikir ve patlayabilir.
+64|Turn off the gas and ventilate. No switches, no radio, no phone: a spark is enough.|Gazı kapat, havalandır. Düğme, telsiz, telefon yok: bir kıvılcım yeter.
+65|Approved system, tight pipes and connections, then open the valves.|Onaylı tesisat, sızdırmaz bağlantılar, sonra vanaları aç.
+66|Close the main tap and all shut-off valves.|Ana musluğu ve bütün vanaları kapat.
+67|As the maker says, but at least every 2 years.|Üreticinin dediği gibi, en az 2 yılda bir.
+68|ABC powder or foam extinguisher, checked at least every 2 years.|ABC tozlu veya köpüklü söndürücü, en az 2 yılda bir kontrol.
+69|Cut off the air, start spraying only at the fire, and aim from below.|Havayı kes, söndürücüyü ancak ateşin yanında kullan, alttan sık.
+70|Help, stay until no more help is needed, and exchange details.|Yardım et, gerek kalmayana kadar kal, bilgileri paylaş.
+71|Pressure change, humidity and temperature make the weather.|Havayı basınç değişimi, nem ve sıcaklık belirler.
+72|Only when people's lives or health are in danger and you need help.|Yalnızca insan hayatı veya sağlığı tehlikedeyse ve yardım gerekiyorsa.

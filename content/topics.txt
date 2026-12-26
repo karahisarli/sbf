@@ -1,0 +1,18 @@
+# id | group | German | English | Turkish | questions (b=basis s=see i=binnen g=segeln)
+boot|Sailing|Boot und Stabilität|Boat and stability|Tekne ve denge|g254-268
+wind|Sailing|Wind und Kurse|Wind and courses|Rüzgâr ve seyirler|b8-9 g274-284
+segel|Sailing|Segel und Trimm|Sails and trim|Yelken ve ayar|g269-273 g285-294
+manoever|Sailing|Manöver und Rigg|Manoeuvres and rig|Manevralar ve arma|g295-300
+vorfahrt|Rules on the water|Ausweichen und Vorfahrt|Right of way|Yol hakkı|b3 b6 b14-15 b36 s73-74 s79-84 s89-90 s125-139 s145-147 s165-170 i140-144 i171-172 i174-177 i179-191
+lichter|Rules on the water|Lichter und Signalkörper|Lights and day shapes|Işıklar ve gündüz işaretleri|b7 b10-13 s85-86 s91-115 s148-151 s154-155 s159-160 i104-106 i120-136 i138-139 i145-155 i178 i192-195 i246-247 i249
+schall|Rules on the water|Schallsignale|Sound signals|Ses işaretleri|b4-5 b16 s116-124 s140-141 s161-164 s178 s186 s188 i159-170 i250-251
+tafeln|Rules on the water|Tafeln und Sichtzeichen|Signs and visual signals|Tabelalar ve görsel işaretler|b17-30 s173 s175-177 s179-185 s187 s189 i107-108 i110-117 i156-158 i196 i198-204 i243-244
+tonnen|Rules on the water|Tonnen und Leuchtfeuer|Buoys and lights|Şamandıralar ve fenerler|s156-157 s190-215 s220-224 i88-89 i94-102 i218 i239-242
+revier|Rules on the water|Fahrwasser, Kanal und Schleuse|Fairway, canal and lock|Seyir yolu, kanal ve kilit|s87-88 s142-144 s171-172 s174 i87 i90-93 i103 i109 i118-119 i173 i197 i221-225 i237-238 i245
+navigation|Navigation and weather|Navigation und Gezeiten|Navigation and tides|Navigasyon ve gelgit|s231-255 s272-273
+wetter|Navigation and weather|Wetter und Sicht|Weather and visibility|Hava ve görüş|b71 s260-271 i205-208 i219-220 i253
+seemann|On board|Seemannschaft|Seamanship|Gemicilik|b34-35 b37 b39-40 b60-61 s256-259
+motor|On board|Motor und Propeller|Engine and propeller|Motor ve pervane|b41-57
+sicher|On board|Sicherheit und Notfall|Safety and emergencies|Güvenlik ve acil durum|b58 b62-70 b72 s274-285 i209-212 i217
+recht|On board|Führerschein und Pflichten|Licence and duties|Ehliyet ve sorumluluklar|b1-2 b59 s75-78 s152-153 s158 i73-86 i137 i214 i226-236 i248 i252
+umwelt|On board|Umwelt|Environment|Çevre|b31-33 b38 s216-219 s225-230 i213 i215-216
