@@ -1,0 +1,6859 @@
+{
+ "version": 1,
+ "confirmed": false,
+ "about": {
+  "units": "Wind and start speeds in knots, distances in metres. Conditions use the values of measure() in coach.js.",
+  "conditions": "{var,min,max|is|isNot|in}, {all|any|not}, {event,with}, {dist|hull|downwind: target,min,max}, {jetty: wall,min,max}, {aim: target,tol}, {headingNear:[deg],tol}. Targets: buoy:A, berth:home, mob, entrance, or a name from lesson.targets. \"$name\" is a value stored by \"remember\".",
+  "steps": "state (hold seconds), command (want, options, wrong), checklist (items), question (id from questions.json), info. fails: explained mistakes, back = step to go back to.",
+  "sources": "source ids are listed in manoeuvres.json. scope bodensee = rule of the Bodensee only."
+ },
+ "groups": [
+  {
+   "id": "sailing-basics",
+   "de": "Segeln: Grundlagen",
+   "en": "Sailing basics",
+   "tr": "Yelken temelleri"
+  },
+  {
+   "id": "sailing-manoeuvres",
+   "de": "Manöver unter Segel",
+   "en": "Manoeuvres under sail",
+   "tr": "Yelken manevraları"
+  },
+  {
+   "id": "engine",
+   "de": "Unter Motor",
+   "en": "Under engine",
+   "tr": "Motorla"
+  },
+  {
+   "id": "scenario",
+   "de": "Kaltstart",
+   "en": "Cold start",
+   "tr": "Soğuk başlangıç"
+  }
+ ],
+ "phrases": {
+  "notNow": { "de": "Jetzt noch nicht.", "en": "Not now.", "tr": "Şimdi değil." },
+  "notReady": { "de": "Noch nicht klar!", "en": "Not ready yet!", "tr": "Henüz hazır değil!" },
+  "first": { "de": "Zuerst:", "en": "First:", "tr": "Önce:" },
+  "continue": { "de": "Weiter", "en": "Continue", "tr": "Devam" }
+ },
+ "hints": [
+  {
+   "id": "capsized",
+   "priority": 100,
+   "when": {
+    "var": "capsized",
+    "is": true
+   },
+   "de": "Gekentert! Beim Boot bleiben, auf das Schwert steigen und aufrichten.",
+   "en": "Capsized! Stay with the boat, step on the centreboard and right it.",
+   "tr": "Alabora! Teknede kal, salmaya bas ve doğrult.",
+   "hold": 0
+  },
+  {
+   "id": "aground",
+   "priority": 95,
+   "when": {
+    "var": "aground",
+    "is": true
+   },
+   "de": "Grundberührung: Gas weg, Schwert hoch oder rückwärts dahin, woher du kamst.",
+   "en": "Aground: throttle off, board up or go back the way you came.",
+   "tr": "Karaya oturdun: gazı kes, salmayı kaldır ya da geldiğin yöne geri çık.",
+   "hold": 0.5
+  },
+  {
+   "id": "irons",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "var": "sailing",
+      "is": true
+     },
+     {
+      "var": "absTwa",
+      "max": 32
+     },
+     {
+      "var": "speedKn",
+      "max": 0.6
+     },
+     {
+      "var": "engine",
+      "is": false
+     },
+     {
+      "var": "held",
+      "is": false
+     }
+    ]
+   },
+   "de": "Du steckst im Wind fest. Großschot los, Fock back, dann dreht der Bug weg.",
+   "en": "You are stuck head to wind. Mainsheet free, jib backed: the bow turns away.",
+   "tr": "Rüzgârda kaldın. Ana ıskota boş, flok ters: baş açılır.",
+   "hold": 3
+  },
+  {
+   "id": "line-on",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "var": "lineBow",
+        "is": true
+       },
+       {
+        "var": "lineStern",
+        "is": true
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "var": "throttle",
+        "min": 0.2
+       },
+       {
+        "var": "throttle",
+        "max": -0.2
+       }
+      ]
+     }
+    ]
+   },
+   "de": "Eine Leine ist noch fest. Gas weg!",
+   "en": "A line is still fast. Throttle off!",
+   "tr": "Bir halat hâlâ bağlı. Gazı kes!",
+   "hold": 0.3
+  },
+  {
+   "id": "gybe-danger",
+   "priority": 85,
+   "when": {
+    "any": [
+     {
+      "var": "byLee",
+      "is": true
+     },
+     {
+      "all": [
+       {
+        "var": "sailing",
+        "is": true
+       },
+       {
+        "var": "absTwa",
+        "min": 170
+       }
+      ]
+     }
+    ]
+   },
+   "de": "Achtung, der Baum kann überkommen! Etwas anluven, Köpfe runter.",
+   "en": "Careful, the boom may come over! Head up a little, heads down.",
+   "tr": "Dikkat, bumba geçebilir! Biraz orsala, başları eğin.",
+   "hold": 0.3
+  },
+  {
+   "id": "jetty-fast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "var": "wallGap",
+      "max": 12
+     },
+     {
+      "var": "ahead",
+      "min": 1.1
+     }
+    ]
+   },
+   "de": "Zu schnell auf den Steg zu. Fahrt raus: auskuppeln, rückwärts oder in den Wind.",
+   "en": "Too fast towards the jetty. Slow down: neutral, astern or into the wind.",
+   "tr": "İskeleye çok hızlı. Yavaşla: boşa al, tornistan ya da rüzgâra dön.",
+   "hold": 0.3
+  },
+  {
+   "id": "heel-dinghy",
+   "priority": 75,
+   "when": {
+    "var": "absHeel",
+    "min": 22
+   },
+   "de": "Zu viel Krängung. Fiere die Großschot oder luve kurz an.",
+   "en": "Too much heel. Ease the mainsheet or head up briefly.",
+   "tr": "Fazla yatıyor. Ana ıskotayı boşla ya da kısa orsala.",
+   "hold": 1,
+   "boats": [
+    "jolle"
+   ]
+  },
+  {
+   "id": "heel-yacht",
+   "priority": 75,
+   "when": {
+    "var": "absHeel",
+    "min": 32
+   },
+   "de": "Zu viel Krängung. Fiere die Großschot und denke ans Reffen.",
+   "en": "Too much heel. Ease the mainsheet and think about a reef.",
+   "tr": "Fazla yatıyor. Ana ıskotayı boşla, camadanı düşün.",
+   "hold": 1.5,
+   "boats": [
+    "yacht"
+   ]
+  },
+  {
+   "id": "no-go",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "var": "sailing",
+      "is": true
+     },
+     {
+      "var": "absTwa",
+      "max": 37
+     },
+     {
+      "var": "engine",
+      "is": false
+     },
+     {
+      "var": "held",
+      "is": false
+     }
+    ]
+   },
+   "de": "Zu hoch am Wind: Hier zieht kein Segel. Falle ab, Pinne nach Luv.",
+   "en": "Too close to the wind: no sail pulls here. Bear away, tiller to windward.",
+   "tr": "Rüzgâra çok yakın: yelken çekmez. Kafayı aç, yeke rüzgârüstüne."
+  },
+  {
+   "id": "harbour-speed",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "var": "inHarbour",
+      "is": true
+     },
+     {
+      "var": "speedKn",
+      "min": 4
+     }
+    ]
+   },
+   "de": "Im Hafen langsam fahren: Sog und Wellen schaden anderen Booten.",
+   "en": "Go slowly in the harbour: your wash harms other boats.",
+   "tr": "Limanda yavaş git: dalgan diğer teknelere zarar verir.",
+   "hold": 1
+  },
+  {
+   "id": "wrong-side",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "var": "wallGap",
+      "max": 14
+     },
+     {
+      "var": "absTwa",
+      "min": 115
+     },
+     {
+      "var": "ahead",
+      "min": 0.4
+     },
+     {
+      "var": "inHarbour",
+      "is": false
+     }
+    ]
+   },
+   "de": "Der Wind schiebt dich zum Steg. Drehe ab und komm gegen den Wind an.",
+   "en": "The wind pushes you to the jetty. Turn away and come back against the wind.",
+   "tr": "Rüzgâr seni iskeleye itiyor. Dön ve rüzgâra karşı gel.",
+   "hold": 1
+  },
+  {
+   "id": "flapping",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "var": "autoTrim",
+      "is": false
+     },
+     {
+      "var": "sailing",
+      "is": true
+     },
+     {
+      "var": "absTwa",
+      "min": 38
+     },
+     {
+      "var": "mainTrim",
+      "in": [
+       "flapping",
+       "sheet-in"
+      ]
+     }
+    ]
+   },
+   "de": "Das Großsegel ist zu weit offen. Großschot dicht holen, bis es nicht mehr killt.",
+   "en": "The mainsail is too far out. Sheet in until it stops flapping.",
+   "tr": "Ana yelken fazla açık. Yapraklama bitene kadar ıskotayı al."
+  },
+  {
+   "id": "overtrimmed",
+   "priority": 48,
+   "when": {
+    "all": [
+     {
+      "var": "autoTrim",
+      "is": false
+     },
+     {
+      "var": "sailing",
+      "is": true
+     },
+     {
+      "var": "mainTrim",
+      "in": [
+       "ease",
+       "stalled"
+      ]
+     }
+    ]
+   },
+   "de": "Das Großsegel ist zu dicht. Großschot fieren: weniger Krängung, mehr Fahrt.",
+   "en": "The mainsail is too tight. Ease the sheet: less heel, more speed.",
+   "tr": "Ana yelken fazla içeride. Iskotayı boşla: az yatma, çok hız."
+  },
+  {
+   "id": "jib-back",
+   "priority": 46,
+   "when": {
+    "var": "jibBacked",
+    "is": true
+   },
+   "de": "Die Fock steht back und bremst. „Über die Fock!“",
+   "en": "The jib is backed and slows you down. \"Über die Fock!\"",
+   "tr": "Flok ters duruyor ve yavaşlatıyor. „Über die Fock!“",
+   "hold": 3
+  },
+  {
+   "id": "jib-flapping",
+   "priority": 44,
+   "when": {
+    "all": [
+     {
+      "var": "autoTrim",
+      "is": false
+     },
+     {
+      "var": "jibHoist",
+      "min": 0.8
+     },
+     {
+      "var": "absTwa",
+      "min": 38
+     },
+     {
+      "var": "jibTrim",
+      "in": [
+       "flapping",
+       "sheet-in"
+      ]
+     }
+    ]
+   },
+   "de": "Die Fock killt. Fockschot dichter holen.",
+   "en": "The jib is flapping. Sheet it in.",
+   "tr": "Flok yapraklıyor. Flok ıskotasını al."
+  },
+  {
+   "id": "jib-tight",
+   "priority": 42,
+   "when": {
+    "all": [
+     {
+      "var": "autoTrim",
+      "is": false
+     },
+     {
+      "var": "jibHoist",
+      "min": 0.8
+     },
+     {
+      "var": "jibTrim",
+      "in": [
+       "ease",
+       "stalled"
+      ]
+     }
+    ]
+   },
+   "de": "Die Fock ist zu dicht. Fockschot etwas fieren.",
+   "en": "The jib is too tight. Ease its sheet a little.",
+   "tr": "Flok fazla içeride. Iskotasını biraz boşla."
+  },
+  {
+   "id": "no-way",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "var": "absRudder",
+      "min": 0.6
+     },
+     {
+      "var": "absSpeedKn",
+      "max": 0.5
+     },
+     {
+      "var": "held",
+      "is": false
+     },
+     {
+      "var": "throttle",
+      "min": -0.05,
+      "max": 0.05
+     }
+    ]
+   },
+   "de": "Ohne Fahrt wirkt das Ruder nicht. Erst Fahrt aufnehmen.",
+   "en": "Without speed the rudder does nothing. Gather way first.",
+   "tr": "Hız yoksa dümen işlemez. Önce hızlan.",
+   "hold": 3
+  }
+ ],
+ "mistakes": [
+  {
+   "id": "patenthalse",
+   "when": {
+    "event": "gybe",
+    "with": {
+     "controlled": false
+    }
+   },
+   "text": { "de": "Patenthalse: Der Baum ist mit offener Schot übergeschlagen.", "en": "Accidental gybe: the boom slammed over with the sheet out.", "tr": "İstenmeyen kavança: bumba ıskota açıkken çarptı." },
+   "why": { "de": "Bleib weg vom Vorwindkurs oder hole vorher die Großschot dicht.", "en": "Keep off a dead run or sheet the main in first.", "tr": "Tam pupadan uzak dur ya da önce ana ıskotayı al." },
+   "hold": 0
+  },
+  {
+   "id": "hart-angestossen",
+   "when": {
+    "var": "impact",
+    "min": 0.7
+   },
+   "text": { "de": "Das war ein harter Stoß.", "en": "That was a hard bump.", "tr": "Bu sert bir çarpmaydı." },
+   "why": { "de": "Boote brauchen viel Weg zum Anhalten. Fahre langsamer und kupple früher aus.", "en": "Boats need a lot of room to stop. Go slower and use neutral earlier.", "tr": "Tekneler durmak için çok yol ister. Yavaş git ve erken boşa al." },
+   "hold": 0
+  },
+  {
+   "id": "gekentert",
+   "when": {
+    "var": "capsized",
+    "is": true
+   },
+   "text": { "de": "Das Boot ist gekentert.", "en": "The boat has capsized.", "tr": "Tekne alabora oldu." },
+   "why": { "de": "In der Bö hilft sofort: Schot los und anluven. Richte auf oder starte den Schritt neu.", "en": "In a gust: let the sheet go and head up at once. Right the boat or retry the step.", "tr": "Hamlede hemen ıskotayı bırak ve orsala. Doğrult ya da adımı yeniden dene." },
+   "hold": 0.5,
+   "placeAgain": true
+  },
+  {
+   "id": "auf-grund",
+   "when": {
+    "var": "aground",
+    "is": true
+   },
+   "text": { "de": "Du bist auf Grund gelaufen.", "en": "You have run aground.", "tr": "Karaya oturdun." },
+   "why": { "de": "Am Ufer wird es schnell flach. Halte Abstand oder starte den Schritt neu.", "en": "It gets shallow quickly near the shore. Keep off or retry the step.", "tr": "Kıyıda çabuk sığlaşır. Uzak dur ya da adımı yeniden dene." },
+   "hold": 2,
+   "placeAgain": true
+  },
+  {
+   "id": "hafen-zu-schnell",
+   "text": { "de": "Zu schnell im Hafen.", "en": "Too fast in the harbour.", "tr": "Limanda çok hızlı." },
+   "why": { "de": "Sog und Wellen gefährden festgemachte Boote. Bleib unter 4 Knoten.", "en": "Your wash endangers moored boats. Stay below 4 knots.", "tr": "Dalgan bağlı tekneleri tehlikeye atar. 4 knotun altında kal." }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "wind-finden",
+   "order": 1,
+   "group": "sailing-basics",
+   "boat": "jolle",
+   "title": { "de": "Wind finden und steuern", "en": "Find the wind and steer", "tr": "Rüzgârı bul ve dümen tut" },
+   "goal": { "de": "Du weißt, woher der Wind kommt, und steuerst mit der Pinne.", "en": "You know where the wind comes from and steer with the tiller.", "tr": "Rüzgârın yönünü bilir ve yekeyle dümen tutarsın." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 8,
+    "gust": 10
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 90,
+    "speed": 2,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "anluven",
+    "abfallen"
+   ],
+   "steps": [
+    {
+     "id": "wind-sehen",
+     "kind": "info",
+     "text": { "de": "Schau auf Windanzeige, Wellen und Verklicker.", "en": "Look at the wind dial, the waves and the wind vane.", "tr": "Rüzgâr göstergesine, dalgalara ve yelkovana bak." },
+     "detail": { "de": "Der Wind heißt nach der Richtung, aus der er kommt. Westwind kommt aus Westen.", "en": "Wind is named after where it comes from. A west wind comes from the west.", "tr": "Rüzgâr geldiği yönle anılır. Batı rüzgârı batıdan gelir." }
+    },
+    {
+     "id": "fahren",
+     "kind": "state",
+     "text": { "de": "Halte den Wind genau von der Seite.", "en": "Keep the wind exactly from the side.", "tr": "Rüzgârı tam yandan al." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 75,
+        "max": 105
+       },
+       {
+        "var": "speedKn",
+        "min": 1.5
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "pinne",
+     "kind": "info",
+     "text": { "de": "Pinne nach links: Das Boot dreht nach rechts.", "en": "Tiller to the left: the boat turns right.", "tr": "Yeke sola: tekne sağa döner." },
+     "detail": { "de": "Die Pinne wirkt immer umgekehrt. Kleine Bewegungen reichen, das Boot reagiert langsam.", "en": "The tiller always works the other way round. Small movements are enough.", "tr": "Yeke hep ters çalışır. Küçük hareketler yeter, tekne yavaş tepki verir." }
+    },
+    {
+     "id": "luven",
+     "kind": "state",
+     "text": { "de": "Luve an: Drehe den Bug zum Wind bis „am Wind“.", "en": "Head up: turn the bow to the wind until close-hauled.", "tr": "Orsala: başı rüzgâra çevir, orsaya kadar." },
+     "when": {
+      "var": "course",
+      "is": "am-wind"
+     },
+     "hold": 3,
+     "hint": { "de": "Pinne nach Lee, also zur Segelseite.", "en": "Tiller to leeward, towards the sail.", "tr": "Yeke rüzgâraltına, yani yelken tarafına." }
+    },
+    {
+     "id": "fallen",
+     "kind": "state",
+     "text": { "de": "Falle ab: Drehe weg vom Wind bis raumschots.", "en": "Bear away: turn off the wind to a broad reach.", "tr": "Kafayı aç: geniş apaza kadar rüzgârdan uzaklaş." },
+     "when": {
+      "all": [
+       {
+        "var": "course",
+        "is": "raumschots"
+       },
+       {
+        "var": "absTwa",
+        "max": 155
+       }
+      ]
+     },
+     "hold": 3,
+     "hint": { "de": "Pinne nach Luv, also weg vom Segel.", "en": "Tiller to windward, away from the sail.", "tr": "Yeke rüzgârüstüne, yani yelkenden uzağa." }
+    },
+    {
+     "id": "gerade",
+     "kind": "state",
+     "text": { "de": "Wieder Halbwind, und den Kurs 8 Sekunden halten.", "en": "Back to a beam reach and hold it for 8 seconds.", "tr": "Yeniden apaz, rotayı 8 saniye koru." },
+     "when": {
+      "var": "absTwa",
+      "min": 78,
+      "max": 102
+     },
+     "hold": 8
+    },
+    {
+     "id": "frage-basis-8",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-8"
+    },
+    {
+     "id": "frage-basis-9",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-9"
+    }
+   ]
+  },
+  {
+   "id": "kurse-zum-wind",
+   "order": 2,
+   "group": "sailing-basics",
+   "boat": "jolle",
+   "title": { "de": "Kurse zum Wind", "en": "Points of sail", "tr": "Rüzgâra göre seyirler" },
+   "goal": { "de": "Du fährst alle Kurse und kennst ihre Namen.", "en": "You sail every course and know its name.", "tr": "Bütün seyirleri yapar ve adlarını bilirsin." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 9,
+    "gust": 11
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 90,
+    "speed": 2,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "steps": [
+    {
+     "id": "halbwind",
+     "kind": "state",
+     "text": { "de": "Halbwind: Der Wind kommt von der Seite.", "en": "Beam reach (\"Halbwind\"): the wind is from the side.", "tr": "Apaz („Halbwind“): rüzgâr yandan." },
+     "when": {
+      "var": "course",
+      "is": "halbwind"
+     },
+     "hold": 5
+    },
+    {
+     "id": "am-wind",
+     "kind": "state",
+     "text": { "de": "Am Wind: so nah am Wind, wie das Segel noch zieht.", "en": "Close-hauled (\"am Wind\"): as close as the sail still pulls.", "tr": "Orsa („am Wind“): yelkenin çektiği en yakın açı." },
+     "when": {
+      "var": "course",
+      "is": "am-wind"
+     },
+     "hold": 5
+    },
+    {
+     "id": "raumschots",
+     "kind": "state",
+     "text": { "de": "Raumschots: Der Wind kommt schräg von hinten.", "en": "Broad reach (\"raumschots\"): wind from behind at an angle.", "tr": "Geniş apaz („raumschots“): rüzgâr arkadan çapraz." },
+     "when": {
+      "var": "course",
+      "is": "raumschots"
+     },
+     "hold": 5
+    },
+    {
+     "id": "vorm-wind",
+     "kind": "state",
+     "text": { "de": "Vorm Wind: Der Wind kommt genau von hinten. Vorsicht, Baum!", "en": "Running (\"vorm Wind\"): wind from dead astern. Mind the boom!", "tr": "Pupa („vorm Wind“): rüzgâr tam arkadan. Bumbaya dikkat!" },
+     "when": {
+      "var": "absTwa",
+      "min": 164
+     },
+     "hold": 3,
+     "quiet": [
+      "gybe-danger"
+     ],
+     "hint": { "de": "Falle sehr langsam ab. Kommt der Wind von der Baumseite, droht eine Patenthalse.", "en": "Bear away very slowly. Wind from the boom side means danger of a gybe.", "tr": "Çok yavaş dön. Rüzgâr bumba tarafından gelirse istenmeyen kavança olur." }
+    },
+    {
+     "id": "im-wind-info",
+     "kind": "info",
+     "text": { "de": "Im Wind: Hier zieht kein Segel.", "en": "Head to wind (\"im Wind\"): no sail pulls here.", "tr": "Rüzgâra karşı („im Wind“): burada yelken çekmez." },
+     "detail": { "de": "Etwa 40 bis 45 Grad links und rechts vom Wind kann kein Segelboot segeln. Man muss kreuzen.", "en": "No sailing boat can sail within about 40 to 45 degrees of the wind. You have to beat.", "tr": "Hiçbir yelkenli rüzgâra yaklaşık 40–45 dereceden yakın gidemez. Volta vurmak gerekir." },
+     "quiet": [
+      "gybe-danger"
+     ]
+    },
+    {
+     "id": "im-wind",
+     "kind": "state",
+     "text": { "de": "Drehe in den Wind und sieh, wie das Boot langsamer wird.", "en": "Turn into the wind and watch the boat slow down.", "tr": "Rüzgâra dön ve teknenin yavaşladığını gör." },
+     "when": {
+      "var": "course",
+      "is": "im-wind"
+     },
+     "hold": 2,
+     "quiet": [
+      "no-go",
+      "irons",
+      "flapping",
+      "jib-flapping",
+      "jib-back"
+     ]
+    },
+    {
+     "id": "frage-segeln-276",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-276"
+    }
+   ]
+  },
+  {
+   "id": "segeltrimm",
+   "order": 3,
+   "group": "sailing-basics",
+   "boat": "jolle",
+   "title": { "de": "Segeltrimm", "en": "Sail trim", "tr": "Yelken ayarı" },
+   "goal": { "de": "„So weit auf, bis es killt, dann dicht“ – du findest die beste Stellung.", "en": "\"Out until it flaps, then in\" – you find the best position.", "tr": "„Yapraklayana kadar aç, sonra al“ – en iyi ayarı bulursun." },
+   "confirmed": false,
+   "autoTrim": false,
+   "wind": {
+    "dir": 240,
+    "speed": 9,
+    "gust": 10
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 80,
+    "speed": 2,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.3,
+    "jib": 0.35,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "steps": [
+    {
+     "id": "auffieren",
+     "kind": "state",
+     "text": { "de": "Fiere die Großschot, bis das Segel vorn killt.", "en": "Ease the mainsheet until the front of the sail flaps.", "tr": "Ana ıskotayı yelkenin önü yapraklayana kadar boşla." },
+     "when": {
+      "all": [
+       {
+        "var": "flapMain",
+        "min": 0.35
+       },
+       {
+        "var": "absTwa",
+        "min": 50,
+        "max": 110
+       }
+      ]
+     },
+     "hold": 1,
+     "quiet": [
+      "flapping"
+     ],
+     "hint": { "de": "Bleib auf Halbwind und fiere die Großschot weiter.", "en": "Stay on a beam reach and ease the mainsheet further.", "tr": "Apazda kal ve ana ıskotayı daha boşla." }
+    },
+    {
+     "id": "dichtholen",
+     "kind": "state",
+     "text": { "de": "Hole dicht, bis es gerade nicht mehr killt.", "en": "Sheet in until it just stops flapping.", "tr": "Yapraklama bitene kadar al." },
+     "when": {
+      "all": [
+       {
+        "var": "mainTrim",
+        "is": "good"
+       },
+       {
+        "var": "absTwa",
+        "min": 50,
+        "max": 115
+       }
+      ]
+     },
+     "hold": 3
+    },
+    {
+     "id": "zu-dicht",
+     "kind": "state",
+     "text": { "de": "Hole jetzt zu dicht und beobachte Krängung und Fahrt.", "en": "Now sheet in too far and watch heel and speed.", "tr": "Şimdi fazla al; yatmayı ve hızı izle." },
+     "when": {
+      "var": "mainTrim",
+      "in": [
+       "ease",
+       "stalled"
+      ]
+     },
+     "hold": 3,
+     "quiet": [
+      "overtrimmed"
+     ],
+     "hint": { "de": "Hole die Großschot ganz dicht, auch wenn es falsch ist.", "en": "Sheet the main right in, even though it is wrong.", "tr": "Yanlış olsa da ana ıskotayı tamamen al." }
+    },
+    {
+     "id": "frage-segeln-285",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-285"
+    },
+    {
+     "id": "gross-gut",
+     "kind": "state",
+     "text": { "de": "Fiere wieder, bis das Großsegel gut steht.", "en": "Ease again until the mainsail is right.", "tr": "Ana yelken doğru durana kadar yeniden boşla." },
+     "when": {
+      "var": "mainTrim",
+      "is": "good"
+     },
+     "hold": 3
+    },
+    {
+     "id": "fock-gut",
+     "kind": "state",
+     "text": { "de": "Jetzt die Fock: auf bis sie killt, dann dicht.", "en": "Now the jib: out until it flaps, then in.", "tr": "Şimdi flok: yapraklayana kadar aç, sonra al." },
+     "when": {
+      "var": "jibTrim",
+      "is": "good"
+     },
+     "hold": 3
+    },
+    {
+     "id": "neuer-kurs",
+     "kind": "state",
+     "text": { "de": "Falle auf raumschots ab und trimme beide Segel neu.", "en": "Bear away to a broad reach and trim both sails again.", "tr": "Geniş apaza in ve iki yelkeni yeniden ayarla." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 112,
+        "max": 160
+       },
+       {
+        "var": "mainTrim",
+        "is": "good"
+       },
+       {
+        "var": "jibTrim",
+        "is": "good"
+       }
+      ]
+     },
+     "hold": 3,
+     "hint": { "de": "Neuer Kurs, neuer Trimm: beim Abfallen weiter auffieren.", "en": "New course, new trim: ease further when you bear away.", "tr": "Yeni rota, yeni ayar: kafayı açınca daha çok boşla." }
+    },
+    {
+     "id": "frage-segeln-272",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-272"
+    }
+   ]
+  },
+  {
+   "id": "kreuzen",
+   "order": 4,
+   "group": "sailing-basics",
+   "boat": "jolle",
+   "title": { "de": "Am Wind segeln und kreuzen", "en": "Close-hauled and beating", "tr": "Orsa ve volta" },
+   "goal": { "de": "Du erreichst im Zickzack ein Ziel, das genau in Luv liegt.", "en": "You reach a mark straight to windward by zigzagging.", "tr": "Tam rüzgârüstündeki hedefe zikzakla ulaşırsın." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 9,
+    "gust": 11
+   },
+   "targets": {
+    "luv": {
+     "type": "wind-point",
+     "at": "buoy:A",
+     "up": 100,
+     "right": 0
+    }
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 10,
+     "right": 0
+    },
+    "twa": 50,
+    "speed": 2,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "wende"
+   ],
+   "steps": [
+    {
+     "id": "zickzack",
+     "kind": "info",
+     "text": { "de": "Dein Ziel liegt in Luv. Direkt dorthin geht es nicht.", "en": "Your mark is to windward. You cannot sail straight there.", "tr": "Hedefin rüzgârüstünde. Doğrudan gidilmez." },
+     "detail": { "de": "Kreuzen heißt: am Wind auf einem Bug, wenden, am Wind auf dem anderen Bug.", "en": "Beating means: close-hauled on one tack, tack, close-hauled on the other.", "tr": "Volta: bir kontrada orsa, tramola, diğer kontrada orsa." },
+     "marker": "luv"
+    },
+    {
+     "id": "erster-schlag",
+     "kind": "state",
+     "text": { "de": "Segle hoch am Wind und halte die Fahrt.", "en": "Sail close-hauled and keep your speed.", "tr": "Orsada seyret ve hızını koru." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 38,
+        "max": 58
+       },
+       {
+        "var": "speedKn",
+        "min": 1.5
+       }
+      ]
+     },
+     "hold": 8,
+     "marker": "luv",
+     "remember": {
+      "tack0": "tack"
+     },
+     "hint": { "de": "Killt das Vorliek, falle etwas ab. Zieht alles ruhig, luve etwas an.", "en": "If the luff flaps, bear away a little. If all is calm, head up a little.", "tr": "Orsa yakası yapraklarsa biraz aç. Sakinse biraz orsala." }
+    },
+    {
+     "id": "wenden",
+     "kind": "state",
+     "text": { "de": "Wende auf den anderen Bug.", "en": "Tack on to the other side.", "tr": "Diğer kontraya tramola at." },
+     "when": {
+      "all": [
+       {
+        "var": "tack",
+        "isNot": "$tack0"
+       },
+       {
+        "var": "absTwa",
+        "min": 36,
+        "max": 75
+       }
+      ]
+     },
+     "hold": 2,
+     "marker": "luv",
+     "retryFrom": "erster-schlag",
+     "quiet": [
+      "no-go",
+      "jib-back",
+      "flapping"
+     ],
+     "fails": [
+      {
+       "when": {
+        "event": "in-irons"
+       },
+       "mistake": "wende/zu-langsam",
+       "hold": 0.3
+      }
+     ]
+    },
+    {
+     "id": "ziel",
+     "kind": "state",
+     "text": { "de": "Kreuze weiter bis zur Markierung in Luv.", "en": "Keep beating to the mark to windward.", "tr": "Rüzgârüstündeki işarete kadar volta vur." },
+     "when": {
+      "dist": "luv",
+      "max": 25
+     },
+     "hold": 0,
+     "marker": "luv",
+     "hintAfter": 40,
+     "hint": { "de": "Wende, wenn das Ziel etwa querab liegt.", "en": "Tack when the mark is about abeam.", "tr": "Hedef yaklaşık bordada olunca tramola at." }
+    },
+    {
+     "id": "frage-segeln-281",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-281"
+    }
+   ]
+  },
+  {
+   "id": "scheinbarer-wind",
+   "order": 5,
+   "group": "sailing-basics",
+   "boat": "jolle",
+   "title": { "de": "Wahrer und scheinbarer Wind", "en": "True and apparent wind", "tr": "Gerçek ve zahiri rüzgâr" },
+   "goal": { "de": "Du siehst, wie der Fahrtwind den Wind an Bord verändert.", "en": "You see how your own speed changes the wind on board.", "tr": "Tekne hızının rüzgârı nasıl değiştirdiğini görürsün." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 10,
+    "gust": 11
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 95,
+    "speed": 0,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "steps": [
+    {
+     "id": "zwei-winde",
+     "kind": "info",
+     "text": { "de": "Der Verklicker zeigt den scheinbaren Wind.", "en": "The wind vane shows the apparent wind.", "tr": "Yelkovan zahiri rüzgârı gösterir." },
+     "detail": { "de": "Wahrer Wind plus Fahrtwind ergibt den scheinbaren Wind. Nach ihm trimmst du die Segel.", "en": "True wind plus the wind of your motion makes the apparent wind. You trim to it.", "tr": "Gerçek rüzgâr ile seyir rüzgârı zahiri rüzgârı verir. Yelkeni ona göre ayarlarsın." }
+    },
+    {
+     "id": "nach-vorn",
+     "kind": "state",
+     "text": { "de": "Nimm auf Halbwind Fahrt auf: Der Pfeil wandert nach vorn.", "en": "Gather speed on a beam reach: the arrow moves forward.", "tr": "Apazda hızlan: ok öne kayar." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 78,
+        "max": 112
+       },
+       {
+        "var": "windShift",
+        "min": 14
+       }
+      ]
+     },
+     "hold": 3
+    },
+    {
+     "id": "staerker",
+     "kind": "state",
+     "text": { "de": "Luve an auf „am Wind“: Der Wind an Bord wird stärker.", "en": "Head up to close-hauled: the wind on board gets stronger.", "tr": "Orsaya çık: teknedeki rüzgâr güçlenir." },
+     "when": {
+      "all": [
+       {
+        "var": "course",
+        "is": "am-wind"
+       },
+       {
+        "var": "windGain",
+        "min": 1
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "schwaecher",
+     "kind": "state",
+     "text": { "de": "Falle ab auf raumschots, fast vor den Wind: Er wird schwächer.", "en": "Bear away, almost to a run: it gets weaker.", "tr": "Neredeyse pupaya in: rüzgâr zayıflar." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 145,
+        "max": 178
+       },
+       {
+        "var": "windGain",
+        "max": -1
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "frage-segeln-275",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-275"
+    },
+    {
+     "id": "frage-segeln-277",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-277"
+    },
+    {
+     "id": "frage-segeln-278",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-278"
+    }
+   ]
+  },
+  {
+   "id": "vorfahrt",
+   "order": 6,
+   "group": "sailing-basics",
+   "boat": "jolle",
+   "title": { "de": "Vorfahrt", "en": "Right of way", "tr": "Yol hakkı" },
+   "goal": { "de": "Du kennst die wichtigsten Ausweichregeln.", "en": "You know the main rules for giving way.", "tr": "En önemli yol verme kurallarını bilirsin." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 6,
+    "gust": 7
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 90,
+    "speed": 1.5,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "steps": [
+    {
+     "id": "drei-regeln",
+     "kind": "info",
+     "text": { "de": "Unter Segeln gelten drei Regeln.", "en": "Under sail there are three rules.", "tr": "Yelkende üç kural vardır." },
+     "detail": { "de": "Wind von Backbord weicht Wind von Steuerbord. Gleiche Seite: Luv weicht Lee. Wer überholt, weicht aus.", "en": "Wind from port gives way to starboard. Same side: windward gives way. Overtaking boat keeps clear.", "tr": "İskele kontra sancağa yol verir. Aynı kontrada rüzgârüstü yol verir. Yetişen yol verir." }
+    },
+    {
+     "id": "frage-binnen-144",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "binnen-144"
+    },
+    {
+     "id": "frage-see-126",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "see-126"
+    },
+    {
+     "id": "frage-binnen-185",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "binnen-185"
+    },
+    {
+     "id": "frage-binnen-186",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "binnen-186"
+    },
+    {
+     "id": "frage-see-137",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "see-137"
+    },
+    {
+     "id": "frage-see-128",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "see-128"
+    },
+    {
+     "id": "frage-basis-14",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-14"
+    },
+    {
+     "id": "frage-basis-15",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-15"
+    },
+    {
+     "id": "bodensee-vorrang",
+     "kind": "info",
+     "text": { "de": "Auf dem Bodensee gibt es eine Rangfolge.", "en": "On Lake Constance there is an order of priority.", "tr": "Bodensee’de bir öncelik sırası vardır." },
+     "detail": { "de": "Zuerst Vorrangfahrzeuge wie Kursschiffe, dann Güterschiffe, Berufsfischer mit weißem Ball, dann Segler.", "en": "First priority vessels such as ferries, then cargo ships, fishermen with a ball, then sailing boats.", "tr": "Önce yolcu gemileri gibi öncelikliler, sonra yük gemileri, balıkçılar, sonra yelkenliler." },
+     "scope": "bodensee",
+     "source": "bso605"
+    }
+   ]
+  },
+  {
+   "id": "anluven-abfallen",
+   "order": 7,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Anluven und Abfallen", "en": "Heading up and bearing away", "tr": "Orsalama ve kafayı açma" },
+   "goal": { "de": "Du änderst den Kurs mit Kommando und passenden Segeln.", "en": "You change course with commands and matching sails.", "tr": "Komutla ve doğru yelkenle rota değiştirirsin." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 9,
+    "gust": 11
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 90,
+    "speed": 2,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "anluven",
+    "abfallen"
+   ],
+   "steps": [
+    {
+     "id": "start",
+     "kind": "state",
+     "text": { "de": "Segle ruhig auf Halbwind.", "en": "Sail calmly on a beam reach.", "tr": "Apazda sakince seyret." },
+     "when": {
+      "all": [
+       {
+        "var": "course",
+        "is": "halbwind"
+       },
+       {
+        "var": "speedKn",
+        "min": 1.5
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "k-anluven",
+     "kind": "command",
+     "text": { "de": "Du willst höher an den Wind. Welches Kommando?", "en": "You want to go closer to the wind. Which command?", "tr": "Rüzgâra yaklaşmak istiyorsun. Hangi komut?" },
+     "manoeuvre": "anluven",
+     "want": "anluven-am-wind",
+     "options": [
+      "abfallen-raumschots",
+      "ree",
+      "rund-achtern"
+     ]
+    },
+    {
+     "id": "luven",
+     "kind": "state",
+     "text": { "de": "Luve ruhig an bis „am Wind“.", "en": "Head up calmly to close-hauled.", "tr": "Sakince orsaya çık." },
+     "when": {
+      "all": [
+       {
+        "var": "course",
+        "is": "am-wind"
+       },
+       {
+        "var": "speedKn",
+        "min": 1.2
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "k-recht-so",
+     "kind": "command",
+     "text": { "de": "Der Kurs stimmt. Sag, dass er so bleibt.", "en": "The course is right. Say that it stays like this.", "tr": "Rota doğru. Böyle kalsın de." },
+     "manoeuvre": "anluven",
+     "want": "recht-so",
+     "options": [
+      "schoten-los",
+      "klar-zur-halse",
+      "ree"
+     ]
+    },
+    {
+     "id": "k-abfallen",
+     "kind": "command",
+     "text": { "de": "Jetzt weg vom Wind. Welches Kommando?", "en": "Now away from the wind. Which command?", "tr": "Şimdi rüzgârdan uzağa. Hangi komut?" },
+     "manoeuvre": "abfallen",
+     "want": "abfallen-raumschots",
+     "options": [
+      "anluven-am-wind",
+      "hol-dicht-grossschot",
+      "ree"
+     ]
+    },
+    {
+     "id": "fallen",
+     "kind": "state",
+     "text": { "de": "Falle ab bis raumschots, nicht ganz vor den Wind.", "en": "Bear away to a broad reach, not to a run.", "tr": "Geniş apaza in, tam pupaya değil." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 112,
+        "max": 158
+       },
+       {
+        "var": "speedKn",
+        "min": 1.2
+       }
+      ]
+     },
+     "hold": 4,
+     "fails": [
+      {
+       "when": {
+        "var": "absTwa",
+        "min": 168
+       },
+       "mistake": "abfallen/zu-weit",
+       "hold": 0.3
+      }
+     ]
+    },
+    {
+     "id": "k-recht-so-2",
+     "kind": "command",
+     "text": { "de": "Halte diesen Kurs. Was sagst du?", "en": "Hold this course. What do you say?", "tr": "Bu rotayı koru. Ne dersin?" },
+     "manoeuvre": "abfallen",
+     "want": "recht-so",
+     "options": [
+      "ueber-die-fock",
+      "klar-zum-aufschiessen",
+      "ree"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wende",
+   "order": 8,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Wende", "en": "Tack", "tr": "Tramola" },
+   "goal": { "de": "Du wendest mit den richtigen Kommandos und bleibst in Fahrt.", "en": "You tack with the right commands and keep your speed.", "tr": "Doğru komutlarla tramola atar, hızını korursun." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 9,
+    "gust": 11
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 50,
+    "speed": 2.5,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "wende"
+   ],
+   "steps": [
+    {
+     "id": "fahrt",
+     "kind": "state",
+     "text": { "de": "Segle am Wind und hole Fahrt.", "en": "Sail close-hauled and build speed.", "tr": "Orsada seyret ve hızlan." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 38,
+        "max": 62
+       },
+       {
+        "var": "speedKn",
+        "min": 1.8
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "klar-zur-wende",
+     "kind": "command",
+     "text": { "de": "Kündige die Wende an.", "en": "Announce the tack.", "tr": "Tramolayı haber ver." },
+     "manoeuvre": "wende",
+     "want": "klar-zur-wende",
+     "options": [
+      "ree",
+      "klar-zur-halse",
+      "schoten-los"
+     ],
+     "remember": {
+      "tack0": "tack"
+     },
+     "needs": {
+      "var": "speedKn",
+      "min": 1
+     },
+     "needsText": { "de": "Noch zu wenig Fahrt. Erst schneller werden.", "en": "Not enough speed yet. Get faster first.", "tr": "Hız henüz az. Önce hızlan." },
+     "fails": [
+      {
+       "when": {
+        "event": "tack"
+       },
+       "mistake": "wende/ohne-kommando",
+       "hold": 0.3,
+       "back": "fahrt"
+      }
+     ]
+    },
+    {
+     "id": "ree",
+     "kind": "command",
+     "text": { "de": "Die Crew ist klar. Gib das Kommando zum Drehen.", "en": "The crew is ready. Give the command to turn.", "tr": "Ekip hazır. Dönüş komutunu ver." },
+     "manoeuvre": "wende",
+     "want": "ree",
+     "options": [
+      "ueber-die-fock",
+      "rund-achtern",
+      "recht-so"
+     ]
+    },
+    {
+     "id": "durch-den-wind",
+     "kind": "state",
+     "text": { "de": "Pinne nach Lee: Drehe den Bug durch den Wind.", "en": "Tiller to leeward: turn the bow through the wind.", "tr": "Yeke rüzgâraltına: başı rüzgârdan geçir." },
+     "when": {
+      "any": [
+       {
+        "event": "tack"
+       },
+       {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "min": 25,
+          "max": 120
+         }
+        ]
+       }
+      ]
+     },
+     "hold": 0,
+     "quiet": [
+      "no-go",
+      "jib-back",
+      "flapping",
+      "jib-flapping",
+      "irons"
+     ],
+     "retryFrom": "fahrt",
+     "keepJib": true,
+     "hint": { "de": "Lege die Pinne ruhig und ganz nach Lee, bis der Bug durch den Wind ist.", "en": "Put the tiller fully to leeward, calmly, until the bow is through the wind.", "tr": "Baş rüzgârdan geçene kadar yekeyi sakince tam rüzgâraltına ver." },
+     "fails": [
+      {
+       "when": {
+        "any": [
+         {
+          "event": "in-irons"
+         },
+         {
+          "all": [
+           {
+            "var": "stepTime",
+            "min": 20
+           },
+           {
+            "var": "speedKn",
+            "max": 0.4
+           }
+          ]
+         }
+        ]
+       },
+       "mistake": "wende/zu-langsam",
+       "hold": 0.3,
+       "back": "fahrt"
+      },
+      {
+       "when": {
+        "event": "gybe"
+       },
+       "mistake": "q-wende/gehalst",
+       "hold": 0.3,
+       "back": "fahrt"
+      }
+     ]
+    },
+    {
+     "id": "ueber-die-fock",
+     "kind": "command",
+     "text": { "de": "Die Fock steht back. Welches Kommando kommt jetzt?", "en": "The jib is backed. Which command comes now?", "tr": "Flok ters dolu. Şimdi hangi komut gelir?" },
+     "manoeuvre": "wende",
+     "want": "ueber-die-fock",
+     "options": [
+      "klar-zur-wende",
+      "schoten-los",
+      "fock-back"
+     ],
+     "quiet": [
+      "jib-back",
+      "no-go"
+     ]
+    },
+    {
+     "id": "neuer-bug",
+     "kind": "state",
+     "text": { "de": "Pinne mittschiffs: Am Wind auf dem neuen Bug.", "en": "Tiller amidships: close-hauled on the new tack.", "tr": "Yeke ortada: yeni kontrada orsa." },
+     "when": {
+      "all": [
+       {
+        "var": "tack",
+        "isNot": "$tack0"
+       },
+       {
+        "var": "absTwa",
+        "min": 38,
+        "max": 62
+       }
+      ]
+     },
+     "hold": 4,
+     "fails": [
+      {
+       "when": {
+        "var": "absTwa",
+        "min": 95
+       },
+       "mistake": "wende/zu-weit",
+       "hold": 0.3
+      }
+     ]
+    },
+    {
+     "id": "fahrt-2",
+     "kind": "state",
+     "text": { "de": "Noch einmal zurück. Hole zuerst wieder Fahrt.", "en": "Once more, back again. Build speed first.", "tr": "Bir kez daha geri. Önce yeniden hızlan." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 38,
+        "max": 62
+       },
+       {
+        "var": "speedKn",
+        "min": 1.8
+       }
+      ]
+     },
+     "hold": 3
+    },
+    {
+     "id": "zweite-klar-zur-wende",
+     "kind": "command",
+     "text": { "de": "Kündige die Wende an.", "en": "Announce the tack.", "tr": "Tramolayı haber ver." },
+     "manoeuvre": "wende",
+     "want": "klar-zur-wende",
+     "options": [
+      "ree",
+      "klar-zur-halse",
+      "schoten-los"
+     ],
+     "remember": {
+      "tack0": "tack"
+     },
+     "needs": {
+      "var": "speedKn",
+      "min": 1
+     },
+     "needsText": { "de": "Noch zu wenig Fahrt. Erst schneller werden.", "en": "Not enough speed yet. Get faster first.", "tr": "Hız henüz az. Önce hızlan." },
+     "fails": [
+      {
+       "when": {
+        "event": "tack"
+       },
+       "mistake": "wende/ohne-kommando",
+       "hold": 0.3,
+       "back": "fahrt-2"
+      }
+     ]
+    },
+    {
+     "id": "zweite-ree",
+     "kind": "command",
+     "text": { "de": "Die Crew ist klar. Gib das Kommando zum Drehen.", "en": "The crew is ready. Give the command to turn.", "tr": "Ekip hazır. Dönüş komutunu ver." },
+     "manoeuvre": "wende",
+     "want": "ree",
+     "options": [
+      "ueber-die-fock",
+      "rund-achtern",
+      "recht-so"
+     ]
+    },
+    {
+     "id": "zweite-durch-den-wind",
+     "kind": "state",
+     "text": { "de": "Pinne nach Lee: Drehe den Bug durch den Wind.", "en": "Tiller to leeward: turn the bow through the wind.", "tr": "Yeke rüzgâraltına: başı rüzgârdan geçir." },
+     "when": {
+      "any": [
+       {
+        "event": "tack"
+       },
+       {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "min": 25,
+          "max": 120
+         }
+        ]
+       }
+      ]
+     },
+     "hold": 0,
+     "quiet": [
+      "no-go",
+      "jib-back",
+      "flapping",
+      "jib-flapping",
+      "irons"
+     ],
+     "retryFrom": "fahrt-2",
+     "keepJib": true,
+     "hint": { "de": "Lege die Pinne ruhig und ganz nach Lee, bis der Bug durch den Wind ist.", "en": "Put the tiller fully to leeward, calmly, until the bow is through the wind.", "tr": "Baş rüzgârdan geçene kadar yekeyi sakince tam rüzgâraltına ver." },
+     "fails": [
+      {
+       "when": {
+        "any": [
+         {
+          "event": "in-irons"
+         },
+         {
+          "all": [
+           {
+            "var": "stepTime",
+            "min": 20
+           },
+           {
+            "var": "speedKn",
+            "max": 0.4
+           }
+          ]
+         }
+        ]
+       },
+       "mistake": "wende/zu-langsam",
+       "hold": 0.3,
+       "back": "fahrt-2"
+      },
+      {
+       "when": {
+        "event": "gybe"
+       },
+       "mistake": "q-wende/gehalst",
+       "hold": 0.3,
+       "back": "fahrt-2"
+      }
+     ]
+    },
+    {
+     "id": "zweite-ueber-die-fock",
+     "kind": "command",
+     "text": { "de": "Die Fock steht back. Welches Kommando kommt jetzt?", "en": "The jib is backed. Which command comes now?", "tr": "Flok ters dolu. Şimdi hangi komut gelir?" },
+     "manoeuvre": "wende",
+     "want": "ueber-die-fock",
+     "options": [
+      "klar-zur-wende",
+      "schoten-los",
+      "fock-back"
+     ],
+     "quiet": [
+      "jib-back",
+      "no-go"
+     ]
+    },
+    {
+     "id": "fertig",
+     "kind": "state",
+     "text": { "de": "Am Wind auf dem alten Bug weitersegeln.", "en": "Sail on close-hauled on the first tack.", "tr": "İlk kontrada orsa devam et." },
+     "when": {
+      "all": [
+       {
+        "var": "tack",
+        "isNot": "$tack0"
+       },
+       {
+        "var": "absTwa",
+        "min": 38,
+        "max": 62
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "frage-segeln-298",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-298"
+    }
+   ]
+  },
+  {
+   "id": "halse",
+   "order": 9,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Halse", "en": "Gybe", "tr": "Kavança" },
+   "goal": { "de": "Du halst kontrolliert: Großschot dicht, Heck durch den Wind, fieren.", "en": "You gybe under control: main in, stern through the wind, ease.", "tr": "Kontrollü kavança: ana yelken içeri, kıç rüzgârdan, boşla." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 8,
+    "gust": 9
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 130,
+    "speed": 2,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "halse"
+   ],
+   "steps": [
+    {
+     "id": "warum",
+     "kind": "info",
+     "text": { "de": "Bei der Halse geht das Heck durch den Wind.", "en": "In a gybe the stern goes through the wind.", "tr": "Kavançada kıç rüzgârdan geçer." },
+     "detail": { "de": "Der Baum kommt mit Kraft über. Darum erst dicht holen, dann drehen, dann sofort fieren.", "en": "The boom comes over with force. So sheet in first, then turn, then ease at once.", "tr": "Bumba güçle geçer. Önce al, sonra dön, sonra hemen boşla." }
+    },
+    {
+     "id": "raum",
+     "kind": "state",
+     "text": { "de": "Segle raumschots und schau nach Lee.", "en": "Sail a broad reach and look to leeward.", "tr": "Geniş apazda seyret ve rüzgâraltına bak." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 115,
+        "max": 163
+       },
+       {
+        "var": "speedKn",
+        "min": 1.5
+       }
+      ]
+     },
+     "hold": 4,
+     "effects": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "id": "klar-zur-halse",
+     "kind": "command",
+     "text": { "de": "Kündige die Halse an.", "en": "Announce the gybe.", "tr": "Kavançayı haber ver." },
+     "manoeuvre": "halse",
+     "want": "klar-zur-halse",
+     "options": [
+      "klar-zur-wende",
+      "rund-achtern",
+      "schoten-los"
+     ],
+     "remember": {
+      "tack0": "tack"
+     }
+    },
+    {
+     "id": "hol-dicht",
+     "kind": "command",
+     "text": { "de": "Was muss vor dem Drehen passieren?", "en": "What has to happen before you turn?", "tr": "Dönmeden önce ne olmalı?" },
+     "manoeuvre": "halse",
+     "want": "hol-dicht-grossschot",
+     "options": [
+      "fier-auf-grossschot",
+      "rund-achtern",
+      "ree"
+     ],
+     "effectsDone": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "schot-dicht",
+     "kind": "state",
+     "text": { "de": "Hole die Großschot ganz dicht.", "en": "Sheet the main right in.", "tr": "Ana ıskotayı tamamen al." },
+     "when": {
+      "var": "main",
+      "max": 0.2
+     },
+     "hold": 0.8,
+     "quiet": [
+      "overtrimmed",
+      "patenthalse"
+     ],
+     "retryFrom": "raum",
+     "hint": { "de": "Mit dichter Schot hat der Baum nur einen kurzen Weg.", "en": "With the sheet in, the boom has only a short way to go.", "tr": "Iskota alınmışken bumbanın yolu kısadır." },
+     "fails": [
+      {
+       "when": {
+        "event": "gybe",
+        "with": {
+         "controlled": false
+        }
+       },
+       "mistake": "halse/patenthalse",
+       "hold": 0.3,
+       "back": "raum"
+      }
+     ]
+    },
+    {
+     "id": "rund-achtern",
+     "kind": "command",
+     "text": { "de": "Die Schot ist dicht. Gib das Kommando zum Drehen.", "en": "The sheet is in. Give the command to turn.", "tr": "Iskota alındı. Dönüş komutunu ver." },
+     "manoeuvre": "halse",
+     "want": "rund-achtern",
+     "options": [
+      "ree",
+      "recht-so",
+      "ueber-die-fock"
+     ],
+     "quiet": [
+      "overtrimmed"
+     ]
+    },
+    {
+     "id": "heck-durch-den-wind",
+     "kind": "state",
+     "text": { "de": "Falle langsam ab, bis der Baum überkommt. Köpfe runter!", "en": "Bear away slowly until the boom comes over. Heads down!", "tr": "Bumba geçene kadar yavaşça dön. Başları eğin!" },
+     "when": {
+      "any": [
+       {
+        "event": "gybe",
+        "with": {
+         "controlled": true
+        }
+       },
+       {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "min": 100
+         }
+        ]
+       }
+      ]
+     },
+     "hold": 0,
+     "quiet": [
+      "overtrimmed",
+      "gybe-danger",
+      "patenthalse"
+     ],
+     "retryFrom": "raum",
+     "hint": { "de": "Pinne ruhig nach Luv, die Großschot bleibt dicht.", "en": "Tiller gently to windward, the mainsheet stays in.", "tr": "Yeke yavaşça rüzgârüstüne, ana ıskota alınmış kalır." },
+     "fails": [
+      {
+       "when": {
+        "event": "gybe",
+        "with": {
+         "controlled": false
+        }
+       },
+       "mistake": "halse/patenthalse",
+       "hold": 0.3,
+       "back": "raum"
+      }
+     ]
+    },
+    {
+     "id": "fier-auf",
+     "kind": "command",
+     "text": { "de": "Der Baum ist drüben. Was jetzt, und zwar schnell?", "en": "The boom is across. What now, and quickly?", "tr": "Bumba geçti. Şimdi hızlıca ne yapılır?" },
+     "manoeuvre": "halse",
+     "want": "fier-auf-grossschot",
+     "options": [
+      "hol-dicht-grossschot",
+      "klar-zur-halse",
+      "ree"
+     ],
+     "quiet": [
+      "overtrimmed"
+     ]
+    },
+    {
+     "id": "schot-auf",
+     "kind": "state",
+     "text": { "de": "Fiere die Großschot und halte den Kurs mit Stützruder.", "en": "Ease the main and hold the course with counter-rudder.", "tr": "Ana ıskotayı boşla, karşı dümenle rotayı tut." },
+     "when": {
+      "var": "main",
+      "min": 0.5
+     },
+     "hold": 0.8,
+     "retryFrom": "raum",
+     "fails": [
+      {
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "max": 60
+         },
+         {
+          "var": "stepTime",
+          "min": 1.5
+         },
+         {
+          "var": "main",
+          "max": 0.35
+         }
+        ]
+       },
+       "mistake": "halse/schot-bleibt-dicht",
+       "hold": 0.3
+      }
+     ]
+    },
+    {
+     "id": "fock",
+     "kind": "command",
+     "text": { "de": "Die Fock soll auf die neue Seite.", "en": "The jib has to go to the new side.", "tr": "Flok yeni tarafa geçmeli." },
+     "manoeuvre": "halse",
+     "want": "ueber-die-fock",
+     "options": [
+      "fock-back",
+      "klar-zur-halse",
+      "schoten-los"
+     ],
+     "effectsDone": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "id": "neuer-bug",
+     "kind": "state",
+     "text": { "de": "Raumschots auf dem neuen Bug weitersegeln.", "en": "Sail on on a broad reach on the new tack.", "tr": "Yeni kontrada geniş apazda devam et." },
+     "when": {
+      "all": [
+       {
+        "var": "tack",
+        "isNot": "$tack0"
+       },
+       {
+        "var": "absTwa",
+        "min": 95,
+        "max": 163
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "frage-segeln-297",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-297"
+    },
+    {
+     "id": "frage-segeln-282",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-282"
+    }
+   ]
+  },
+  {
+   "id": "q-wende",
+   "order": 10,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Q-Wende", "en": "Q-tack", "tr": "Q-tramola" },
+   "goal": { "de": "Du kommst ohne Halse auf den anderen Bug.", "en": "You get on to the other tack without a gybe.", "tr": "Kavança atmadan diğer kontraya geçersin." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 11,
+    "gust": 13
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 125,
+    "speed": 2.5,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "q-wende"
+   ],
+   "steps": [
+    {
+     "id": "raum",
+     "kind": "state",
+     "text": { "de": "Segle raumschots.", "en": "Sail a broad reach.", "tr": "Geniş apazda seyret." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 108,
+        "max": 160
+       },
+       {
+        "var": "speedKn",
+        "min": 1.8
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "klar-zur-q-wende",
+     "kind": "command",
+     "text": { "de": "Kündige die Q-Wende an.", "en": "Announce the Q-tack.", "tr": "Q-tramolayı haber ver." },
+     "manoeuvre": "q-wende",
+     "want": "klar-zur-q-wende",
+     "options": [
+      "klar-zur-halse",
+      "rund-achtern",
+      "klar-zum-beidrehen"
+     ],
+     "remember": {
+      "tack0": "tack"
+     }
+    },
+    {
+     "id": "anluven",
+     "kind": "state",
+     "text": { "de": "Luve an bis an den Wind, die Schoten kommen mit.", "en": "Head up to close-hauled, sheets come in too.", "tr": "Orsaya kadar çık, ıskotalar da alınsın." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "max": 62
+       },
+       {
+        "var": "speedKn",
+        "min": 0.8
+       }
+      ]
+     },
+     "hold": 0,
+     "retryFrom": "raum",
+     "fails": [
+      {
+       "when": {
+        "event": "gybe"
+       },
+       "mistake": "q-wende/gehalst",
+       "hold": 0.3,
+       "back": "raum"
+      }
+     ],
+     "doneWhen": {
+      "all": [
+       {
+        "var": "tack",
+        "isNot": "$tack0"
+       },
+       {
+        "var": "absTwa",
+        "max": 120
+       }
+      ]
+     }
+    },
+    {
+     "id": "ree",
+     "kind": "command",
+     "text": { "de": "Nicht stehen bleiben: das Kommando zum Drehen!", "en": "Do not stop: the command to turn!", "tr": "Durma: dönüş komutu!" },
+     "manoeuvre": "q-wende",
+     "want": "ree",
+     "options": [
+      "rund-achtern",
+      "recht-so",
+      "schoten-los"
+     ]
+    },
+    {
+     "id": "durch-den-wind",
+     "kind": "state",
+     "text": { "de": "Drehe ohne Pause durch den Wind.", "en": "Turn through the wind without a pause.", "tr": "Durmadan rüzgârdan geç." },
+     "when": {
+      "any": [
+       {
+        "event": "tack"
+       },
+       {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "min": 25,
+          "max": 120
+         }
+        ]
+       }
+      ]
+     },
+     "hold": 0,
+     "quiet": [
+      "no-go",
+      "jib-back",
+      "flapping",
+      "jib-flapping",
+      "irons"
+     ],
+     "retryFrom": "raum",
+     "keepJib": true,
+     "fails": [
+      {
+       "when": {
+        "event": "in-irons"
+       },
+       "mistake": "q-wende/zu-langsam",
+       "hold": 0.3,
+       "back": "raum"
+      },
+      {
+       "when": {
+        "event": "gybe"
+       },
+       "mistake": "q-wende/gehalst",
+       "hold": 0.3,
+       "back": "raum"
+      }
+     ]
+    },
+    {
+     "id": "fock",
+     "kind": "command",
+     "text": { "de": "Der Bug ist durch. Was macht die Fock?", "en": "The bow is through. What about the jib?", "tr": "Baş geçti. Flok ne olacak?" },
+     "manoeuvre": "q-wende",
+     "want": "ueber-die-fock",
+     "options": [
+      "klar-zur-halse",
+      "fock-back",
+      "klar-zur-q-wende"
+     ],
+     "quiet": [
+      "jib-back",
+      "no-go"
+     ]
+    },
+    {
+     "id": "abfallen",
+     "kind": "state",
+     "text": { "de": "Falle ab, bis du wieder raumschots segelst.", "en": "Bear away until you are on a broad reach again.", "tr": "Yeniden geniş apaza kadar kafayı aç." },
+     "when": {
+      "all": [
+       {
+        "var": "tack",
+        "isNot": "$tack0"
+       },
+       {
+        "var": "absTwa",
+        "min": 108,
+        "max": 160
+       }
+      ]
+     },
+     "hold": 4
+    },
+    {
+     "id": "frage-segeln-295",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-295"
+    }
+   ]
+  },
+  {
+   "id": "aufschiesser",
+   "order": 11,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Aufschießer zur Boje", "en": "Shooting up to a buoy", "tr": "Şamandıraya rüzgâra dönüş" },
+   "goal": { "de": "Du bleibst genau an der Boje stehen.", "en": "You stop exactly at the buoy.", "tr": "Tam şamandırada durursun." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 8,
+    "gust": 9
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 24,
+     "right": 70
+    },
+    "twa": -90,
+    "speed": 2,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "aufschiesser"
+   ],
+   "steps": [
+    {
+     "id": "bremse",
+     "kind": "info",
+     "text": { "de": "Ein Segelboot bremst nur im Wind.", "en": "A sailing boat only brakes head to wind.", "tr": "Yelkenli yalnız rüzgâra karşı yavaşlar." },
+     "detail": { "de": "Fahre in Lee der Boje vorbei. Etwa 3 Bootslängen darunter drehst du in den Wind.", "en": "Pass to leeward of the buoy. About 3 boat lengths below it you turn into the wind.", "tr": "Şamandıranın rüzgâraltından geç. 3 tekne boyu altında rüzgâra dön." },
+     "marker": "buoy:A"
+    },
+    {
+     "id": "lee",
+     "kind": "state",
+     "text": { "de": "Fahre in Lee der Boje, 2 bis 5 Bootslängen Abstand.", "en": "Sail to leeward of the buoy, 2 to 5 boat lengths off.", "tr": "Şamandıranın rüzgâraltına git, 2–5 tekne boyu." },
+     "when": {
+      "all": [
+       {
+        "downwind": "buoy:A",
+        "min": 9,
+        "max": 30
+       },
+       {
+        "dist": "buoy:A",
+        "max": 32
+       },
+       {
+        "var": "speedKn",
+        "min": 1.2
+       }
+      ]
+     },
+     "hold": 0,
+     "marker": "buoy:A",
+     "effects": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ],
+     "hintAfter": 25,
+     "hint": { "de": "Die Boje muss von dir aus in Windrichtung liegen, also in Luv.", "en": "Seen from you the buoy must lie towards the wind.", "tr": "Şamandıra senden rüzgâr yönünde kalmalı." }
+    },
+    {
+     "id": "klar-zum-aufschiessen",
+     "kind": "command",
+     "text": { "de": "Du bist in Lee. Kündige den Aufschießer an.", "en": "You are to leeward. Announce shooting up.", "tr": "Rüzgâraltındasın. Rüzgâra dönüşü haber ver." },
+     "manoeuvre": "aufschiesser",
+     "want": "klar-zum-aufschiessen",
+     "options": [
+      "klar-zur-halse",
+      "rund-achtern",
+      "recht-so"
+     ]
+    },
+    {
+     "id": "schoten-los",
+     "kind": "command",
+     "text": { "de": "Nimm den Druck aus den Segeln.", "en": "Take the power out of the sails.", "tr": "Yelkenlerin yükünü al." },
+     "manoeuvre": "aufschiesser",
+     "want": "schoten-los",
+     "options": [
+      "hol-dicht-grossschot",
+      "ueber-die-fock",
+      "heiss-auf-fock"
+     ]
+    },
+    {
+     "id": "ran",
+     "kind": "state",
+     "text": { "de": "Drehe in den Wind und bleib an der Boje stehen.", "en": "Turn into the wind and stop at the buoy.", "tr": "Rüzgâra dön ve şamandırada dur." },
+     "when": {
+      "all": [
+       {
+        "hull": "buoy:A",
+        "max": 1.8
+       },
+       {
+        "var": "moveKn",
+        "max": 1.2
+       },
+       {
+        "var": "absTwa",
+        "max": 60
+       }
+      ]
+     },
+     "hold": 0.6,
+     "marker": "buoy:A",
+     "retryFrom": "lee",
+     "quiet": [
+      "flapping",
+      "jib-flapping",
+      "no-go",
+      "irons",
+      "jib-back"
+     ],
+     "hint": { "de": "Drehe in den Wind und laufe aus. Fehlt Fahrt, falle kurz ab und hole die Schoten.", "en": "Turn into the wind and coast. Short of speed? Bear away briefly and sheet in.", "tr": "Rüzgâra dön ve kay. Hız azsa biraz kafayı aç ve ıskotaları al." },
+     "fails": [
+      {
+       "when": {
+        "all": [
+         {
+          "hull": "buoy:A",
+          "max": 1.26
+         },
+         {
+          "var": "speedKn",
+          "min": 2.4
+         }
+        ]
+       },
+       "mistake": "aufschiesser/zu-schnell",
+       "hold": 0.3,
+       "back": "lee"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "var": "speedKn",
+          "max": 0.35
+         },
+         {
+          "hull": "buoy:A",
+          "min": 3.3
+         },
+         {
+          "var": "stepTime",
+          "min": 8
+         }
+        ]
+       },
+       "mistake": "aufschiesser/zu-kurz",
+       "hold": 2,
+       "back": "lee"
+      }
+     ]
+    },
+    {
+     "id": "frage-segeln-296",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "segeln-296"
+    }
+   ]
+  },
+  {
+   "id": "mensch-ueber-bord",
+   "order": 12,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Mensch über Bord", "en": "Person overboard", "tr": "Denize adam düştü" },
+   "goal": { "de": "Du kommst sicher zurück und bleibst neben der Person stehen.", "en": "You come back safely and stop beside the person.", "tr": "Güvenle döner ve kişinin yanında durursun." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 8,
+    "gust": 9
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 40,
+     "right": -60
+    },
+    "twa": 90,
+    "speed": 2,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "boje-ueber-bord",
+    "q-wende",
+    "aufschiesser"
+   ],
+   "steps": [
+    {
+     "id": "normal",
+     "kind": "state",
+     "text": { "de": "Segle Halbwind, alles ist ruhig.", "en": "Sail a beam reach, all is calm.", "tr": "Apazda seyret, her şey sakin." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 70,
+        "max": 115
+       },
+       {
+        "var": "speedKn",
+        "min": 1.5
+       }
+      ]
+     },
+     "hold": 4,
+     "effects": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rettungsmittel",
+     "kind": "command",
+     "text": { "de": "Jemand ist im Wasser! Was befiehlst du sofort?", "en": "Somebody is in the water! What do you order at once?", "tr": "Biri suda! Hemen ne emredersin?" },
+     "manoeuvre": "boje-ueber-bord",
+     "want": "rettungsmittel",
+     "options": [
+      "schoten-los",
+      "klar-zur-halse",
+      "recht-so"
+     ],
+     "effects": [
+      {
+       "type": "mob"
+      }
+     ],
+     "marker": "mob",
+     "log": [
+      {
+       "who": "crew",
+       "de": "Boje über Bord!",
+       "en": "Buoy overboard!",
+       "tr": "Şamandıra denize düştü!"
+      }
+     ]
+    },
+    {
+     "id": "abstand",
+     "kind": "state",
+     "text": { "de": "Falle ab auf raumen Kurs und hole Abstand.", "en": "Bear away to a broad reach and get some distance.", "tr": "Geniş apaza in ve mesafe al." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 98,
+        "max": 162
+       },
+       {
+        "dist": "mob",
+        "min": 18
+       }
+      ]
+     },
+     "hold": 0,
+     "marker": "mob",
+     "hint": { "de": "Etwa 3 bis 5 Bootslängen. Eine Person zeigt immer auf die Person im Wasser.", "en": "About 3 to 5 boat lengths. One person keeps pointing at the person in the water.", "tr": "3–5 tekne boyu. Bir kişi sudakini hep eliyle göstersin." }
+    },
+    {
+     "id": "klar-zur-q-wende",
+     "kind": "command",
+     "text": { "de": "Kündige die Q-Wende an.", "en": "Announce the Q-tack.", "tr": "Q-tramolayı haber ver." },
+     "manoeuvre": "q-wende",
+     "want": "klar-zur-q-wende",
+     "options": [
+      "klar-zur-halse",
+      "rund-achtern",
+      "klar-zum-beidrehen"
+     ],
+     "remember": {
+      "tack0": "tack"
+     },
+     "marker": "mob"
+    },
+    {
+     "id": "anluven",
+     "kind": "state",
+     "text": { "de": "Luve an bis an den Wind, die Schoten kommen mit.", "en": "Head up to close-hauled, sheets come in too.", "tr": "Orsaya kadar çık, ıskotalar da alınsın." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "max": 62
+       },
+       {
+        "var": "speedKn",
+        "min": 0.8
+       }
+      ]
+     },
+     "hold": 0,
+     "retryFrom": "abstand",
+     "fails": [
+      {
+       "when": {
+        "event": "gybe"
+       },
+       "mistake": "q-wende/gehalst",
+       "hold": 0.3,
+       "back": "abstand"
+      }
+     ],
+     "doneWhen": {
+      "all": [
+       {
+        "var": "tack",
+        "isNot": "$tack0"
+       },
+       {
+        "var": "absTwa",
+        "max": 120
+       }
+      ]
+     },
+     "marker": "mob"
+    },
+    {
+     "id": "ree",
+     "kind": "command",
+     "text": { "de": "Nicht stehen bleiben: das Kommando zum Drehen!", "en": "Do not stop: the command to turn!", "tr": "Durma: dönüş komutu!" },
+     "manoeuvre": "q-wende",
+     "want": "ree",
+     "options": [
+      "rund-achtern",
+      "recht-so",
+      "schoten-los"
+     ],
+     "marker": "mob"
+    },
+    {
+     "id": "durch-den-wind",
+     "kind": "state",
+     "text": { "de": "Drehe ohne Pause durch den Wind.", "en": "Turn through the wind without a pause.", "tr": "Durmadan rüzgârdan geç." },
+     "when": {
+      "any": [
+       {
+        "event": "tack"
+       },
+       {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "min": 25,
+          "max": 120
+         }
+        ]
+       }
+      ]
+     },
+     "hold": 0,
+     "quiet": [
+      "no-go",
+      "jib-back",
+      "flapping",
+      "jib-flapping",
+      "irons"
+     ],
+     "retryFrom": "abstand",
+     "keepJib": true,
+     "fails": [
+      {
+       "when": {
+        "event": "in-irons"
+       },
+       "mistake": "q-wende/zu-langsam",
+       "hold": 0.3,
+       "back": "abstand"
+      },
+      {
+       "when": {
+        "event": "gybe"
+       },
+       "mistake": "q-wende/gehalst",
+       "hold": 0.3,
+       "back": "abstand"
+      }
+     ],
+     "marker": "mob"
+    },
+    {
+     "id": "fock",
+     "kind": "command",
+     "text": { "de": "Der Bug ist durch. Was macht die Fock?", "en": "The bow is through. What about the jib?", "tr": "Baş geçti. Flok ne olacak?" },
+     "manoeuvre": "q-wende",
+     "want": "ueber-die-fock",
+     "options": [
+      "klar-zur-halse",
+      "fock-back",
+      "klar-zur-q-wende"
+     ],
+     "quiet": [
+      "jib-back",
+      "no-go"
+     ],
+     "marker": "mob"
+    },
+    {
+     "id": "lee",
+     "kind": "state",
+     "text": { "de": "Fahre nach Lee der Person, bis sie in Luv liegt.", "en": "Sail to leeward of the person until they are to windward.", "tr": "Kişi rüzgârüstünde kalana dek rüzgâraltına geç." },
+     "when": {
+      "all": [
+       {
+        "downwind": "mob",
+        "min": 9,
+        "max": 45
+       },
+       {
+        "dist": "mob",
+        "max": 38
+       },
+       {
+        "var": "speedKn",
+        "min": 1.2
+       }
+      ]
+     },
+     "hold": 0,
+     "marker": "mob",
+     "effects": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ],
+     "hintAfter": 20,
+     "hint": { "de": "Nie von Luv kommen: Das Boot würde auf die Person treiben.", "en": "Never come from windward: the boat would drift on to the person.", "tr": "Asla rüzgârüstünden gelme: tekne kişinin üstüne sürüklenir." }
+    },
+    {
+     "id": "klar-zum-aufschiessen",
+     "kind": "command",
+     "text": { "de": "Du bist in Lee. Kündige den Aufschießer an.", "en": "You are to leeward. Announce shooting up.", "tr": "Rüzgâraltındasın. Rüzgâra dönüşü haber ver." },
+     "manoeuvre": "aufschiesser",
+     "want": "klar-zum-aufschiessen",
+     "options": [
+      "klar-zur-halse",
+      "rund-achtern",
+      "recht-so"
+     ]
+    },
+    {
+     "id": "schoten-los",
+     "kind": "command",
+     "text": { "de": "Nimm den Druck aus den Segeln.", "en": "Take the power out of the sails.", "tr": "Yelkenlerin yükünü al." },
+     "manoeuvre": "aufschiesser",
+     "want": "schoten-los",
+     "options": [
+      "hol-dicht-grossschot",
+      "ueber-die-fock",
+      "heiss-auf-fock"
+     ]
+    },
+    {
+     "id": "ran",
+     "kind": "state",
+     "text": { "de": "Drehe in den Wind und halte neben der Person.", "en": "Turn into the wind and stop beside the person.", "tr": "Rüzgâra dön ve kişinin yanında dur." },
+     "when": {
+      "all": [
+       {
+        "hull": "mob",
+        "max": 1.8
+       },
+       {
+        "var": "moveKn",
+        "max": 1.2
+       },
+       {
+        "var": "absTwa",
+        "max": 60
+       }
+      ]
+     },
+     "hold": 0.6,
+     "marker": "mob",
+     "retryFrom": "lee",
+     "quiet": [
+      "flapping",
+      "jib-flapping",
+      "no-go",
+      "irons",
+      "jib-back"
+     ],
+     "hint": { "de": "Drehe in den Wind und laufe aus. Fehlt Fahrt, falle kurz ab und hole die Schoten.", "en": "Turn into the wind and coast. Short of speed? Bear away briefly and sheet in.", "tr": "Rüzgâra dön ve kay. Hız azsa biraz kafayı aç ve ıskotaları al." },
+     "fails": [
+      {
+       "when": {
+        "all": [
+         {
+          "hull": "mob",
+          "max": 1.26
+         },
+         {
+          "var": "speedKn",
+          "min": 2.4
+         }
+        ]
+       },
+       "mistake": "boje-ueber-bord/zu-schnell",
+       "hold": 0.3,
+       "back": "lee"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "var": "speedKn",
+          "max": 0.35
+         },
+         {
+          "hull": "mob",
+          "min": 3.3
+         },
+         {
+          "var": "stepTime",
+          "min": 8
+         }
+        ]
+       },
+       "mistake": "aufschiesser/zu-kurz",
+       "hold": 2,
+       "back": "lee"
+      }
+     ]
+    },
+    {
+     "id": "bergen",
+     "kind": "checklist",
+     "text": { "de": "Hole die Person an Bord.", "en": "Get the person aboard.", "tr": "Kişiyi tekneye al." },
+     "items": [
+      {
+       "id": "kontakt",
+       "de": "Ansprechen und Leine geben",
+       "en": "Talk to them and pass a line",
+       "tr": "Konuş ve halat ver"
+      },
+      {
+       "id": "sichern",
+       "de": "Person am Boot sichern",
+       "en": "Secure the person to the boat",
+       "tr": "Kişiyi tekneye bağla",
+       "after": [
+        "kontakt"
+       ]
+      },
+      {
+       "id": "an-bord",
+       "de": "Über Heck oder Badeleiter bergen",
+       "en": "Recover over the stern or ladder",
+       "tr": "Kıçtan ya da merdivenden al",
+       "after": [
+        "sichern"
+       ],
+       "reply": { "de": "Person ist an Bord!", "en": "Person is aboard!", "tr": "Kişi teknede!" }
+      },
+      {
+       "id": "waerme",
+       "de": "Warm halten, bei Bedarf Notruf",
+       "en": "Keep warm, call for help if needed",
+       "tr": "Sıcak tut, gerekirse yardım çağır",
+       "after": [
+        "an-bord"
+       ]
+      }
+     ],
+     "quiet": [
+      "flapping",
+      "jib-flapping",
+      "no-go",
+      "irons",
+      "jib-back"
+     ],
+     "effectsDone": [
+      {
+       "type": "mob",
+       "clear": true
+      },
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "id": "frage-see-276",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "see-276"
+    }
+   ]
+  },
+  {
+   "id": "beidrehen",
+   "order": 13,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Beidrehen", "en": "Heaving to", "tr": "Faça edip bekleme" },
+   "goal": { "de": "Du parkst das Boot auf dem Wasser.", "en": "You park the boat on the water.", "tr": "Tekneyi suda park edersin." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 9,
+    "gust": 10
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 50,
+    "speed": 2.5,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "beidrehen"
+   ],
+   "steps": [
+    {
+     "id": "am-wind",
+     "kind": "state",
+     "text": { "de": "Segle am Wind mit guter Fahrt.", "en": "Sail close-hauled with good speed.", "tr": "Orsada iyi hızla seyret." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 38,
+        "max": 62
+       },
+       {
+        "var": "speedKn",
+        "min": 1.8
+       }
+      ]
+     },
+     "hold": 4,
+     "effects": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "id": "klar",
+     "kind": "command",
+     "text": { "de": "Kündige das Beidrehen an.", "en": "Announce heaving to.", "tr": "Bekleme manevrasını haber ver." },
+     "manoeuvre": "beidrehen",
+     "want": "klar-zum-beidrehen",
+     "options": [
+      "klar-zur-halse",
+      "schoten-los",
+      "klar-zum-reffen"
+     ],
+     "remember": {
+      "tack0": "tack"
+     }
+    },
+    {
+     "id": "fock-bleibt",
+     "kind": "command",
+     "text": { "de": "Drehen, aber die Fock bleibt, wo sie ist.", "en": "Turn, but the jib stays where it is.", "tr": "Dön ama flok olduğu yerde kalsın." },
+     "manoeuvre": "beidrehen",
+     "want": "ree-fock-back",
+     "options": [
+      "ueber-die-fock",
+      "rund-achtern",
+      "recht-so"
+     ]
+    },
+    {
+     "id": "drehen",
+     "kind": "state",
+     "text": { "de": "Drehe langsam durch den Wind.", "en": "Turn slowly through the wind.", "tr": "Yavaşça rüzgârdan geç." },
+     "when": {
+      "any": [
+       {
+        "event": "tack"
+       },
+       {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "min": 25,
+          "max": 120
+         }
+        ]
+       }
+      ]
+     },
+     "hold": 0,
+     "retryFrom": "am-wind",
+     "keepJib": true,
+     "quiet": [
+      "no-go",
+      "jib-back",
+      "flapping",
+      "jib-flapping",
+      "irons"
+     ],
+     "fails": [
+      {
+       "when": {
+        "event": "in-irons"
+       },
+       "mistake": "wende/zu-langsam",
+       "hold": 0.3,
+       "back": "am-wind"
+      }
+     ]
+    },
+    {
+     "id": "fier-auf",
+     "kind": "command",
+     "text": { "de": "Das Groß soll nicht mehr ziehen.", "en": "The main should stop pulling.", "tr": "Ana yelken artık çekmesin." },
+     "manoeuvre": "beidrehen",
+     "want": "fier-auf-grossschot",
+     "options": [
+      "ueber-die-fock",
+      "hol-dicht-grossschot",
+      "klar-zur-wende"
+     ],
+     "quiet": [
+      "jib-back"
+     ],
+     "effectsDone": [
+      {
+       "type": "set",
+       "controls": {
+        "main": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "id": "ruhe",
+     "kind": "state",
+     "text": { "de": "Pinne nach Lee und dort lassen. Warte, bis es ruhig ist.", "en": "Tiller to leeward and leave it. Wait until it is calm.", "tr": "Yeke rüzgâraltına, orada bırak. Sakinleşmesini bekle." },
+     "when": {
+      "all": [
+       {
+        "var": "jibBacked",
+        "is": true
+       },
+       {
+        "var": "absSpeedKn",
+        "max": 1.5
+       },
+       {
+        "var": "absTwa",
+        "min": 30,
+        "max": 100
+       }
+      ]
+     },
+     "hold": 6,
+     "keepJib": true,
+     "retryFrom": "am-wind",
+     "quiet": [
+      "jib-back",
+      "flapping",
+      "jib-flapping",
+      "irons",
+      "no-go",
+      "overtrimmed"
+     ],
+     "hint": { "de": "Fock back drückt den Bug weg, das Ruder dreht ihn zurück. So steht das Boot.", "en": "The backed jib pushes the bow off, the rudder brings it back. So the boat stays.", "tr": "Ters flok başı iter, dümen geri getirir. Tekne böyle durur." }
+    },
+    {
+     "id": "nutzen",
+     "kind": "info",
+     "text": { "de": "So kannst du pausieren, reffen oder helfen.", "en": "Now you can rest, reef or help somebody.", "tr": "Böylece dinlenebilir, camadan vurabilir ya da yardım edebilirsin." },
+     "detail": { "de": "Das Boot treibt langsam nach Lee. Halte dort genug Platz frei.", "en": "The boat drifts slowly to leeward. Keep enough room there.", "tr": "Tekne yavaşça rüzgâraltına sürüklenir. Orada yer bırak." },
+     "quiet": [
+      "jib-back",
+      "flapping",
+      "jib-flapping",
+      "irons",
+      "no-go"
+     ]
+    },
+    {
+     "id": "weiter",
+     "kind": "command",
+     "text": { "de": "Du willst weitersegeln. Was zuerst?", "en": "You want to sail on. What first?", "tr": "Seyre devam etmek istiyorsun. Önce ne?" },
+     "manoeuvre": "beidrehen",
+     "want": "ueber-die-fock",
+     "options": [
+      "fock-back",
+      "klar-zum-beidrehen",
+      "schoten-los"
+     ],
+     "quiet": [
+      "jib-back"
+     ],
+     "effectsDone": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fahrt",
+     "kind": "state",
+     "text": { "de": "Falle ab und nimm wieder Fahrt auf.", "en": "Bear away and gather speed again.", "tr": "Kafayı aç ve yeniden hızlan." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 40
+       },
+       {
+        "var": "speedKn",
+        "min": 1.6
+       }
+      ]
+     },
+     "hold": 2
+    }
+   ]
+  },
+  {
+   "id": "im-wind-stecken",
+   "order": 14,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Im Wind stecken geblieben", "en": "Stuck head to wind", "tr": "Rüzgârda kalmak" },
+   "goal": { "de": "Du befreist dich mit der backen Fock.", "en": "You free yourself with the backed jib.", "tr": "Ters flokla kurtulursun." },
+   "confirmed": false,
+   "autoTrim": false,
+   "wind": {
+    "dir": 240,
+    "speed": 9,
+    "gust": 10
+   },
+   "start": {
+    "at": "buoy:A",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 8,
+    "speed": 0,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.8,
+    "jib": 0.3,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "wende"
+   ],
+   "steps": [
+    {
+     "id": "steht",
+     "kind": "info",
+     "text": { "de": "Das Boot steht im Wind. Ohne Fahrt hilft das Ruder nicht.", "en": "The boat is stuck head to wind. Without speed the rudder does nothing.", "tr": "Tekne rüzgârda kaldı. Hızsız dümen işe yaramaz." },
+     "detail": { "de": "Das passiert jedem nach einer zu langsamen Wende. Bleib ruhig, die Fock hilft.", "en": "This happens to everyone after a slow tack. Stay calm, the jib will help.", "tr": "Yavaş bir tramoladan sonra herkesin başına gelir. Sakin ol, flok yardım eder." },
+     "quiet": [
+      "irons",
+      "no-go",
+      "flapping",
+      "jib-flapping"
+     ]
+    },
+    {
+     "id": "fock-back",
+     "kind": "command",
+     "text": { "de": "Welches Kommando dreht den Bug aus dem Wind?", "en": "Which command turns the bow out of the wind?", "tr": "Hangi komut başı rüzgârdan çıkarır?" },
+     "manoeuvre": "wende",
+     "want": "fock-back",
+     "options": [
+      "hol-dicht-grossschot",
+      "ree",
+      "klar-zur-halse"
+     ],
+     "quiet": [
+      "irons",
+      "no-go",
+      "flapping",
+      "jib-flapping"
+     ]
+    },
+    {
+     "id": "bug-dreht",
+     "kind": "state",
+     "text": { "de": "Warte, bis der Wind mindestens 50 Grad von der Seite kommt.", "en": "Wait until the wind is at least 50 degrees off the bow.", "tr": "Rüzgâr baştan en az 50 derece açılana kadar bekle." },
+     "when": {
+      "var": "absTwa",
+      "min": 50
+     },
+     "hold": 0.5,
+     "keepJib": true,
+     "quiet": [
+      "irons",
+      "no-go",
+      "flapping",
+      "jib-flapping",
+      "jib-back"
+     ],
+     "hint": { "de": "Die Großschot bleibt lose. Treibt das Boot rückwärts, wirkt das Ruder umgekehrt.", "en": "Keep the mainsheet loose. While drifting astern the rudder works the other way.", "tr": "Ana ıskota boş kalsın. Geri giderken dümen ters çalışır." }
+    },
+    {
+     "id": "fock-ueber",
+     "kind": "command",
+     "text": { "de": "Der Bug ist weg. Jetzt soll die Fock ziehen.", "en": "The bow is off. Now the jib should pull.", "tr": "Baş açıldı. Şimdi flok çeksin." },
+     "manoeuvre": "wende",
+     "want": "ueber-die-fock",
+     "options": [
+      "fock-back",
+      "klar-zur-wende",
+      "schoten-los"
+     ],
+     "quiet": [
+      "jib-back"
+     ],
+     "effectsDone": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fahrt",
+     "kind": "state",
+     "text": { "de": "Hole Fahrt auf Halbwind.", "en": "Gather speed on a beam reach.", "tr": "Apazda hızlan." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 45,
+        "max": 130
+       },
+       {
+        "var": "speedKn",
+        "min": 1.8
+       }
+      ]
+     },
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "anlegen-segel",
+   "order": 15,
+   "group": "sailing-manoeuvres",
+   "boat": "jolle",
+   "title": { "de": "Anlegen unter Segel", "en": "Berthing under sail", "tr": "Yelkenle yanaşma" },
+   "goal": { "de": "Du legst mit einem Aufschießer am Übungssteg an.", "en": "You berth at the practice jetty by shooting up into the wind.", "tr": "Eğitim iskelesine rüzgâra dönerek yanaşırsın." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 20,
+    "speed": 7,
+    "gust": 8
+   },
+   "targets": {
+    "dock": {
+     "type": "jetty",
+     "wall": "uebungssteg",
+     "mode": "sail"
+    }
+   },
+   "start": {
+    "at": "dock",
+    "offset": {
+     "down": 45,
+     "out": 45
+    },
+    "twa": 80,
+    "speed": 1.5,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "anlegen-segel",
+    "aufschiesser",
+    "segel-bergen"
+   ],
+   "steps": [
+    {
+     "id": "plan",
+     "kind": "info",
+     "text": { "de": "Erst schauen: Woher kommt der Wind am Steg?", "en": "Look first: where is the wind at the jetty?", "tr": "Önce bak: iskelede rüzgâr nereden?" },
+     "detail": { "de": "Wir legen in Lee vom Steg an, gegen den Wind. Passt es nicht, segeln wir einfach weiter.", "en": "We berth on the lee side, against the wind. If it does not fit we simply sail on.", "tr": "Rüzgâraltına, rüzgâra karşı yanaşırız. Olmazsa seyre devam ederiz." },
+     "marker": "dock"
+    },
+    {
+     "id": "vorbereiten",
+     "kind": "checklist",
+     "text": { "de": "Bereite Boot und Crew vor.", "en": "Prepare boat and crew.", "tr": "Tekneyi ve ekibi hazırla." },
+     "items": [
+      {
+       "id": "fender",
+       "de": "Fender raus",
+       "en": "Fenders out",
+       "tr": "Usturmaçalar dışarı",
+       "effects": [
+        {
+         "type": "flags",
+         "flags": {
+          "fenders": true
+         }
+        }
+       ],
+       "doneWhen": {
+        "var": "fenders",
+        "is": true
+       }
+      },
+      {
+       "id": "leinen",
+       "de": "Vorleine und Achterleine klar",
+       "en": "Bow and stern line ready",
+       "tr": "Baş ve kıç halatı hazır"
+      },
+      {
+       "id": "platz",
+       "de": "Platz und Fluchtweg anschauen",
+       "en": "Look at the spot and the way out",
+       "tr": "Yere ve çıkış yoluna bak"
+      }
+     ],
+     "marker": "dock"
+    },
+    {
+     "id": "klar-zum-anlegen",
+     "kind": "command",
+     "text": { "de": "Kündige das Anlegen an.", "en": "Announce berthing.", "tr": "Yanaşmayı haber ver." },
+     "manoeuvre": "anlegen-segel",
+     "want": "klar-zum-anlegen",
+     "options": [
+      "klar-zum-ablegen",
+      "klar-zur-halse",
+      "recht-so"
+     ],
+     "marker": "dock"
+    },
+    {
+     "id": "lee",
+     "kind": "state",
+     "text": { "de": "Fahre in Lee vor den Liegeplatz, 2 bis 5 Bootslängen.", "en": "Sail to leeward of the berth, 2 to 5 boat lengths off.", "tr": "Yerin rüzgâraltına git, 2–5 tekne boyu." },
+     "when": {
+      "all": [
+       {
+        "downwind": "dock",
+        "min": 8,
+        "max": 28
+       },
+       {
+        "dist": "dock",
+        "max": 32
+       },
+       {
+        "jetty": "uebungssteg",
+        "min": 4
+       },
+       {
+        "var": "speedKn",
+        "min": 1.2
+       }
+      ]
+     },
+     "hold": 0,
+     "marker": "dock",
+     "effects": [
+      {
+       "type": "set",
+       "controls": {
+        "autoTrim": true,
+        "jibSide": "auto"
+       }
+      }
+     ],
+     "hintAfter": 25,
+     "hint": { "de": "Der Liegeplatz muss von dir aus genau in Windrichtung liegen.", "en": "The berth must lie straight to windward of you.", "tr": "Yer senden tam rüzgâr yönünde kalmalı." }
+    },
+    {
+     "id": "schoten-los",
+     "kind": "command",
+     "text": { "de": "Nimm die Fahrt heraus.", "en": "Take the speed off.", "tr": "Hızı düşür." },
+     "manoeuvre": "anlegen-segel",
+     "want": "schoten-los",
+     "options": [
+      "hol-dicht-grossschot",
+      "heiss-auf-fock",
+      "rund-achtern"
+     ],
+     "marker": "dock"
+    },
+    {
+     "id": "ran",
+     "kind": "state",
+     "text": { "de": "Drehe in den Wind und laufe am Steg aus.", "en": "Turn into the wind and coast to the jetty.", "tr": "Rüzgâra dön ve iskeleye kay." },
+     "when": {
+      "all": [
+       {
+        "jetty": "uebungssteg",
+        "max": 1.6
+       },
+       {
+        "var": "moveKn",
+        "max": 1.1
+       }
+      ]
+     },
+     "hold": 0.5,
+     "marker": "dock",
+     "retryFrom": "lee",
+     "quiet": [
+      "flapping",
+      "jib-flapping",
+      "no-go",
+      "irons",
+      "jib-back",
+      "hart-angestossen"
+     ],
+     "fails": [
+      {
+       "when": {
+        "var": "impact",
+        "min": 0.8
+       },
+       "mistake": "anlegen-segel/zu-schnell",
+       "hold": 0,
+       "back": "lee"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "var": "speedKn",
+          "max": 0.3
+         },
+         {
+          "jetty": "uebungssteg",
+          "min": 3
+         },
+         {
+          "var": "stepTime",
+          "min": 8
+         }
+        ]
+       },
+       "mistake": "anlegen-segel/zu-kurz",
+       "hold": 2,
+       "back": "lee"
+      }
+     ]
+    },
+    {
+     "id": "vorleine",
+     "kind": "command",
+     "text": { "de": "Du stehst am Steg. Welche Leine hält gegen den Wind?", "en": "You are at the jetty. Which line holds against the wind?", "tr": "İskeledesin. Rüzgâra karşı hangi halat tutar?" },
+     "manoeuvre": "anlegen-segel",
+     "want": "vorleine-fest",
+     "options": [
+      "vorleine-los",
+      "schoten-los",
+      "recht-so"
+     ],
+     "quiet": [
+      "irons",
+      "no-go",
+      "flapping",
+      "jib-flapping"
+     ]
+    },
+    {
+     "id": "achterleine",
+     "kind": "command",
+     "text": { "de": "Und jetzt?", "en": "And now?", "tr": "Ya şimdi?" },
+     "manoeuvre": "anlegen-segel",
+     "want": "achterleine-fest",
+     "options": [
+      "achterleine-los",
+      "heiss-auf-gross",
+      "fender-rein"
+     ],
+     "quiet": [
+      "irons",
+      "no-go",
+      "flapping",
+      "jib-flapping"
+     ]
+    },
+    {
+     "id": "segel-runter",
+     "kind": "checklist",
+     "text": { "de": "Berge die Segel.", "en": "Lower the sails.", "tr": "Yelkenleri indir." },
+     "items": [
+      {
+       "id": "fock",
+       "de": "Fock bergen",
+       "en": "Lower the jib",
+       "tr": "Floku indir",
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "jibHoist": 0
+         }
+        }
+       ]
+      },
+      {
+       "id": "gross",
+       "de": "Großsegel bergen",
+       "en": "Lower the mainsail",
+       "tr": "Ana yelkeni indir",
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "mainHoist": 0
+         }
+        }
+       ]
+      }
+     ],
+     "quiet": [
+      "irons",
+      "no-go",
+      "flapping",
+      "jib-flapping"
+     ]
+    },
+    {
+     "id": "frage-basis-40",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-40"
+    }
+   ]
+  },
+  {
+   "id": "fahren-stoppen",
+   "order": 16,
+   "group": "engine",
+   "boat": "yacht",
+   "title": { "de": "Fahren, stoppen, Radeffekt", "en": "Driving, stopping, prop walk", "tr": "İlerleme, durma, pervane etkisi" },
+   "goal": { "de": "Du kennst Bremsweg und Radeffekt deiner Yacht.", "en": "You know the stopping distance and prop walk of your yacht.", "tr": "Yatının durma yolunu ve pervane etkisini bilirsin." },
+   "confirmed": false,
+   "autoTrim": false,
+   "wind": {
+    "dir": 240,
+    "speed": 6,
+    "gust": 7
+   },
+   "start": {
+    "at": {
+     "x": 0,
+     "z": 170
+    },
+    "twa": 60,
+    "speed": 0,
+    "engine": {
+     "on": true
+    },
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "steps": [
+    {
+     "id": "voraus",
+     "kind": "state",
+     "text": { "de": "Gib langsam Gas bis 3 Knoten.", "en": "Throttle up slowly to 3 knots.", "tr": "Yavaşça gaz ver, 3 knota çık." },
+     "when": {
+      "var": "speedKn",
+      "min": 2.8
+     },
+     "hold": 2
+    },
+    {
+     "id": "auskuppeln",
+     "kind": "state",
+     "text": { "de": "Auskuppeln und beobachten, wie weit das Boot rollt.", "en": "Go to neutral and see how far the boat coasts.", "tr": "Boşa al ve teknenin ne kadar kaydığını izle." },
+     "when": {
+      "all": [
+       {
+        "var": "throttle",
+        "min": -0.05,
+        "max": 0.05
+       },
+       {
+        "var": "stepTime",
+        "min": 6
+       }
+      ]
+     },
+     "hold": 1,
+     "hint": { "de": "Ein Boot hat keine Bremse. Merke dir diesen Weg für den Steg.", "en": "A boat has no brake. Remember this distance for the jetty.", "tr": "Teknede fren yoktur. Bu yolu iskele için aklında tut." }
+    },
+    {
+     "id": "voraus-2",
+     "kind": "state",
+     "text": { "de": "Noch einmal voraus, 3 Knoten.", "en": "Ahead once more, 3 knots.", "tr": "Bir kez daha ileri, 3 knot." },
+     "when": {
+      "var": "speedKn",
+      "min": 2.8
+     },
+     "hold": 1
+    },
+    {
+     "id": "aufstoppen",
+     "kind": "state",
+     "text": { "de": "Stoppe jetzt mit Rückwärtsgas.", "en": "Now stop with reverse.", "tr": "Şimdi tornistanla dur." },
+     "when": {
+      "all": [
+       {
+        "var": "absSpeedKn",
+        "max": 0.4
+       },
+       {
+        "var": "stepTime",
+        "min": 1
+       }
+      ]
+     },
+     "hold": 0.3,
+     "hint": { "de": "Kurz auskuppeln, dann rückwärts. Steht das Boot, wieder auskuppeln.", "en": "Pause in neutral, then reverse. Once stopped, back to neutral.", "tr": "Kısa boşa al, sonra tornistan. Durunca yeniden boşa al." }
+    },
+    {
+     "id": "radeffekt",
+     "kind": "state",
+     "text": { "de": "Rückwärts mit Ruder mittschiffs: Das Heck geht nach Backbord.", "en": "Astern with rudder amidships: the stern goes to port.", "tr": "Dümen ortada geri: kıç iskeleye gider." },
+     "when": {
+      "all": [
+       {
+        "var": "throttle",
+        "max": -0.2
+       },
+       {
+        "var": "absRudder",
+        "max": 0.25
+       },
+       {
+        "var": "turned",
+        "min": 12
+       }
+      ]
+     },
+     "hold": 0,
+     "hint": { "de": "Ruder in die Mitte, kräftig rückwärts, und auf den Kompass schauen.", "en": "Rudder amidships, firm reverse, and watch the compass.", "tr": "Dümen ortada, güçlü tornistan ve pusulaya bak." },
+     "hintAfter": 3
+    },
+    {
+     "id": "wenden",
+     "kind": "state",
+     "text": { "de": "Drehe jetzt auf engem Raum um 170 Grad nach Steuerbord.", "en": "Now turn 170 degrees to starboard in a tight space.", "tr": "Şimdi dar alanda 170 derece sancağa dön." },
+     "when": {
+      "var": "turned",
+      "min": 170
+     },
+     "hold": 0,
+     "hintAfter": 3,
+     "hint": { "de": "Hart Steuerbord. Kurz voraus, kurz zurück: Schraubenstrom und Radeffekt helfen.", "en": "Hard to starboard. Short bursts ahead and astern: wash and prop walk help.", "tr": "Tam sancak. Kısa ileri, kısa geri: pervane suyu ve etkisi yardım eder." }
+    },
+    {
+     "id": "frage-basis-41",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-41"
+    },
+    {
+     "id": "frage-basis-46",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-46"
+    },
+    {
+     "id": "frage-basis-51",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-51"
+    }
+   ]
+  },
+  {
+   "id": "ablegen",
+   "order": 17,
+   "group": "engine",
+   "boat": "yacht",
+   "title": { "de": "Ablegen", "en": "Casting off", "tr": "Avara" },
+   "goal": { "de": "Du legst mit klaren Kommandos ab, Leinen in der richtigen Reihenfolge.", "en": "You cast off with clear commands, lines in the right order.", "tr": "Net komutlarla, halatları doğru sırayla çözerek ayrılırsın." },
+   "confirmed": false,
+   "autoTrim": false,
+   "wind": {
+    "dir": 20,
+    "speed": 8,
+    "gust": 10
+   },
+   "targets": {
+    "dock": {
+     "type": "jetty",
+     "wall": "uebungssteg",
+     "mode": "engine"
+    }
+   },
+   "start": {
+    "at": "dock",
+    "speed": 0,
+    "engine": {
+     "on": false
+    },
+    "flags": {
+     "lifejackets": true,
+     "fenders": true,
+     "lines": {
+      "bow": true,
+      "stern": true
+     }
+    }
+   },
+   "manoeuvres": [
+    "ablegen-motor"
+   ],
+   "steps": [
+    {
+     "id": "motor-an",
+     "kind": "checklist",
+     "text": { "de": "Starte den Motor.", "en": "Start the engine.", "tr": "Motoru çalıştır." },
+     "items": [
+      {
+       "id": "leerlauf",
+       "de": "Schalthebel auf Leerlauf",
+       "en": "Lever to neutral",
+       "tr": "Kol boşta",
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "throttle": 0
+         }
+        }
+       ]
+      },
+      {
+       "id": "starten",
+       "de": "Motor starten",
+       "en": "Start the engine",
+       "tr": "Motoru çalıştır",
+       "after": [
+        "leerlauf"
+       ],
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "engine": true
+         }
+        }
+       ],
+       "doneWhen": {
+        "var": "engine",
+        "is": true
+       }
+      },
+      {
+       "id": "kuehlwasser",
+       "de": "Kommt Kühlwasser aus dem Auspuff?",
+       "en": "Is cooling water coming out of the exhaust?",
+       "tr": "Egzozdan soğutma suyu geliyor mu?",
+       "after": [
+        "starten"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "umschauen",
+     "kind": "info",
+     "text": { "de": "Schau dich um: Ist hinter und neben dir frei?", "en": "Look round: is it clear behind and beside you?", "tr": "Etrafa bak: arkan ve yanın boş mu?" },
+     "detail": { "de": "Schau auch auf den Wind. Er sagt dir, welche Leine das Boot hält.", "en": "Look at the wind too. It tells you which line is holding the boat.", "tr": "Rüzgâra da bak. Tekneyi hangi halatın tuttuğunu söyler." },
+     "fails": [
+      {
+       "when": {
+        "all": [
+         {
+          "any": [
+           {
+            "var": "lineBow",
+            "is": true
+           },
+           {
+            "var": "lineStern",
+            "is": true
+           }
+          ]
+         },
+         {
+          "any": [
+           {
+            "var": "throttle",
+            "min": 0.2
+           },
+           {
+            "var": "throttle",
+            "max": -0.2
+           }
+          ]
+         }
+        ]
+       },
+       "mistake": "ablegen-motor/leine-fest",
+       "hold": 0.5
+      }
+     ]
+    },
+    {
+     "id": "klar-zum-ablegen",
+     "kind": "command",
+     "text": { "de": "Kündige das Ablegen an.", "en": "Announce casting off.", "tr": "Ayrılmayı haber ver." },
+     "manoeuvre": "ablegen-motor",
+     "want": "klar-zum-ablegen",
+     "options": [
+      "klar-zum-anlegen",
+      "fender-rein",
+      "recht-so"
+     ]
+    },
+    {
+     "id": "erste-leine",
+     "kind": "command",
+     "text": { "de": "Welche Leine ist lose und kommt zuerst weg?", "en": "Which line is slack and goes first?", "tr": "Hangi halat boş ve önce çözülür?" },
+     "manoeuvre": "ablegen-motor",
+     "want": [
+      {
+       "when": {
+        "var": "absTwa",
+        "max": 90
+       },
+       "id": "achterleine-los"
+      },
+      {
+       "id": "vorleine-los"
+      }
+     ],
+     "options": [
+      "vorleine-los",
+      "achterleine-los",
+      "fender-rein",
+      "vorleine-fest"
+     ],
+     "either": {
+      "var": "absTwa",
+      "min": 70,
+      "max": 110
+     },
+     "wrong": {
+      "vorleine-los": { "de": "Der Wind kommt von vorn. Die Vorleine hält das Boot, sie bleibt bis zuletzt.", "en": "The wind is from ahead. The bow line holds the boat, it stays until last.", "tr": "Rüzgâr önden. Tekneyi baş halatı tutar, en son çözülür." },
+      "achterleine-los": { "de": "Der Wind kommt von achtern. Die Achterleine hält das Boot, sie bleibt bis zuletzt.", "en": "The wind is from astern. The stern line holds the boat, it stays until last.", "tr": "Rüzgâr arkadan. Tekneyi kıç halatı tutar, en son çözülür." }
+     }
+    },
+    {
+     "id": "zweite-leine",
+     "kind": "command",
+     "text": { "de": "Jetzt die letzte Leine.", "en": "Now the last line.", "tr": "Şimdi son halat." },
+     "manoeuvre": "ablegen-motor",
+     "want": [
+      {
+       "when": {
+        "var": "lineBow",
+        "is": true
+       },
+       "id": "vorleine-los"
+      },
+      {
+       "id": "achterleine-los"
+      }
+     ],
+     "options": [
+      "fender-rein",
+      "klar-zum-anlegen",
+      "maschine-stopp"
+     ]
+    },
+    {
+     "id": "frei",
+     "kind": "state",
+     "text": { "de": "Fahre langsam und flach vom Steg weg.", "en": "Move off slowly at a shallow angle.", "tr": "İskeleden yavaşça, dar açıyla açıl." },
+     "when": {
+      "jetty": "uebungssteg",
+      "min": 8
+     },
+     "hold": 0,
+     "hint": { "de": "Wenig Gas, wenig Ruder. Das Heck schwenkt beim Drehen zum Steg.", "en": "Little throttle, little rudder. The stern swings to the jetty as you turn.", "tr": "Az gaz, az dümen. Dönerken kıç iskeleye savrulur." },
+     "fails": [
+      {
+       "when": {
+        "var": "impact",
+        "min": 0.5
+       },
+       "mistake": "ablegen-motor/viel-ruder",
+       "hold": 0
+      }
+     ],
+     "quiet": [
+      "hart-angestossen"
+     ]
+    },
+    {
+     "id": "fender",
+     "kind": "command",
+     "text": { "de": "Du bist frei. Was räumt die Crew auf?", "en": "You are clear. What does the crew tidy up?", "tr": "Açıldın. Ekip neyi toplar?" },
+     "manoeuvre": "ablegen-motor",
+     "want": "fender-rein",
+     "options": [
+      "fender-raus",
+      "vorleine-fest",
+      "klar-zum-anlegen"
+     ]
+    },
+    {
+     "id": "frage-basis-47",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-47"
+    }
+   ]
+  },
+  {
+   "id": "anlegen",
+   "order": 18,
+   "group": "engine",
+   "boat": "yacht",
+   "title": { "de": "Anlegen längsseits", "en": "Berthing alongside", "tr": "Bordadan yanaşma" },
+   "goal": { "de": "Du legst sanft und gegen den Wind an.", "en": "You berth gently and against the wind.", "tr": "Rüzgâra karşı yumuşakça yanaşırsın." },
+   "confirmed": false,
+   "autoTrim": false,
+   "wind": {
+    "dir": 20,
+    "speed": 7,
+    "gust": 9
+   },
+   "targets": {
+    "dock": {
+     "type": "jetty",
+     "wall": "uebungssteg",
+     "mode": "engine"
+    }
+   },
+   "start": {
+    "at": "dock",
+    "approach": {
+     "back": 50,
+     "out": 9
+    },
+    "speed": 2,
+    "engine": {
+     "on": true,
+     "throttle": 0.15
+    },
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "anlegen-motor"
+   ],
+   "steps": [
+    {
+     "id": "fender",
+     "kind": "command",
+     "text": { "de": "Bereite das Boot vor. Was muss nach außen?", "en": "Prepare the boat. What has to go outside?", "tr": "Tekneyi hazırla. Dışarı ne sarkıtılır?" },
+     "manoeuvre": "anlegen-motor",
+     "want": "fender-raus",
+     "options": [
+      "fender-rein",
+      "schoten-los",
+      "vorleine-los"
+     ],
+     "marker": "dock"
+    },
+    {
+     "id": "klar-zum-anlegen",
+     "kind": "command",
+     "text": { "de": "Kündige das Anlegen an.", "en": "Announce berthing.", "tr": "Yanaşmayı haber ver." },
+     "manoeuvre": "anlegen-motor",
+     "want": "klar-zum-anlegen",
+     "options": [
+      "klar-zum-ablegen",
+      "klar-zur-wende",
+      "recht-so"
+     ],
+     "marker": "dock"
+    },
+    {
+     "id": "anfahren",
+     "kind": "state",
+     "text": { "de": "Fahre langsam gegen den Wind zum Liegeplatz.", "en": "Approach the berth slowly, against the wind.", "tr": "Yere yavaşça, rüzgâra karşı yaklaş." },
+     "when": {
+      "dist": "dock",
+      "max": 16
+     },
+     "hold": 0,
+     "marker": "dock",
+     "hintAfter": 20,
+     "hint": { "de": "Spitzer Winkel, wenig Gas, immer wieder auskuppeln.", "en": "Shallow angle, little throttle, neutral again and again.", "tr": "Dar açı, az gaz, sık sık boşa al." },
+     "fails": [
+      {
+       "when": {
+        "all": [
+         {
+          "var": "wallGap",
+          "max": 10
+         },
+         {
+          "var": "speedKn",
+          "min": 3.5
+         }
+        ]
+       },
+       "mistake": "anlegen-motor/zu-schnell",
+       "hold": 0.3
+      }
+     ]
+    },
+    {
+     "id": "laengsseits",
+     "kind": "state",
+     "text": { "de": "Parallel zum Steg drehen und aufstoppen.", "en": "Turn parallel to the jetty and stop.", "tr": "İskeleye paralel dön ve dur." },
+     "when": {
+      "all": [
+       {
+        "jetty": "uebungssteg",
+        "max": 1.3
+       },
+       {
+        "headingNear": [
+         0,
+         180
+        ],
+        "tol": 18
+       },
+       {
+        "var": "moveKn",
+        "max": 0.7
+       }
+      ]
+     },
+     "hold": 0.8,
+     "marker": "dock",
+     "retryFrom": "anfahren",
+     "quiet": [
+      "hart-angestossen"
+     ],
+     "hintAfter": 12,
+     "hint": { "de": "Kurz vor dem Stillstand rückwärts, dann auskuppeln. Das Heck geht dabei nach Backbord.", "en": "A short burst astern, then neutral. The stern moves to port.", "tr": "Kısa tornistan, sonra boş. Kıç iskele yönüne kayar." },
+     "fails": [
+      {
+       "when": {
+        "var": "impact",
+        "min": 0.6
+       },
+       "mistake": "anlegen-motor/zu-schnell",
+       "hold": 0
+      }
+     ]
+    },
+    {
+     "id": "erste-fest",
+     "kind": "command",
+     "text": { "de": "Du stehst. Welche Leine hält gegen den Wind?", "en": "You are stopped. Which line holds against the wind?", "tr": "Durdun. Rüzgâra karşı hangi halat tutar?" },
+     "manoeuvre": "anlegen-motor",
+     "want": [
+      {
+       "when": {
+        "var": "absTwa",
+        "max": 90
+       },
+       "id": "vorleine-fest"
+      },
+      {
+       "id": "achterleine-fest"
+      }
+     ],
+     "options": [
+      "vorleine-fest",
+      "achterleine-fest",
+      "fender-rein",
+      "klar-zum-ablegen"
+     ],
+     "either": {
+      "var": "absTwa",
+      "min": 70,
+      "max": 110
+     },
+     "wrong": {
+      "vorleine-fest": { "de": "Der Wind kommt von achtern. Zuerst die Achterleine, sie hält das Boot.", "en": "The wind is from astern. Stern line first, it holds the boat.", "tr": "Rüzgâr arkadan. Önce kıç halatı, tekneyi o tutar." },
+      "achterleine-fest": { "de": "Der Wind kommt von vorn. Zuerst die Vorleine, sie hält das Boot.", "en": "The wind is from ahead. Bow line first, it holds the boat.", "tr": "Rüzgâr önden. Önce baş halatı, tekneyi o tutar." }
+     }
+    },
+    {
+     "id": "zweite-fest",
+     "kind": "command",
+     "text": { "de": "Jetzt die andere Leine.", "en": "Now the other line.", "tr": "Şimdi diğer halat." },
+     "manoeuvre": "anlegen-motor",
+     "want": [
+      {
+       "when": {
+        "var": "lineBow",
+        "is": true
+       },
+       "id": "achterleine-fest"
+      },
+      {
+       "id": "vorleine-fest"
+      }
+     ],
+     "options": [
+      "vorleine-los",
+      "fender-rein",
+      "recht-so"
+     ]
+    },
+    {
+     "id": "motor-aus",
+     "kind": "checklist",
+     "text": { "de": "Motor erst abstellen, wenn beide Leinen fest sind.", "en": "Stop the engine only when both lines are fast.", "tr": "Motoru ancak iki halat bağlıyken durdur." },
+     "items": [
+      {
+       "id": "leerlauf",
+       "de": "Leerlauf",
+       "en": "Neutral",
+       "tr": "Boş",
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "throttle": 0
+         }
+        }
+       ]
+      },
+      {
+       "id": "aus",
+       "de": "Motor aus",
+       "en": "Engine off",
+       "tr": "Motor dur",
+       "after": [
+        "leerlauf"
+       ],
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "engine": false
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "frage-basis-35",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-35"
+    },
+    {
+     "id": "frage-basis-48",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "basis-48"
+    }
+   ]
+  },
+  {
+   "id": "mob-motor",
+   "order": 19,
+   "group": "engine",
+   "boat": "yacht",
+   "title": { "de": "Mensch über Bord unter Motor", "en": "Person overboard under engine", "tr": "Motorla denize adam düştü" },
+   "goal": { "de": "Auskuppeln, Abstand, gegen den Wind zurück, ohne Propeller aufnehmen.", "en": "Neutral, distance, back against the wind, pick up with the propeller stopped.", "tr": "Boşa al, uzaklaş, rüzgâra karşı dön, pervane dururken al." },
+   "confirmed": false,
+   "autoTrim": false,
+   "wind": {
+    "dir": 240,
+    "speed": 7,
+    "gust": 8
+   },
+   "start": {
+    "at": {
+     "x": 0,
+     "z": 170
+    },
+    "twa": 75,
+    "speed": 3,
+    "engine": {
+     "on": true,
+     "throttle": 0.35
+    },
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "manoeuvres": [
+    "mob-motor"
+   ],
+   "steps": [
+    {
+     "id": "fahrt",
+     "kind": "state",
+     "text": { "de": "Fahre ruhig mit etwa 3 Knoten.", "en": "Motor calmly at about 3 knots.", "tr": "Yaklaşık 3 knotla sakin ilerle." },
+     "when": {
+      "var": "speedKn",
+      "min": 2.3,
+      "max": 4.5
+     },
+     "hold": 4
+    },
+    {
+     "id": "auskuppeln",
+     "kind": "command",
+     "text": { "de": "Jemand ist im Wasser! Was zuerst am Motor?", "en": "Somebody is in the water! Engine first: what?", "tr": "Biri suda! Motorda önce ne?" },
+     "manoeuvre": "mob-motor",
+     "want": "maschine-stopp",
+     "options": [
+      "recht-so",
+      "klar-zum-ablegen",
+      "fender-raus"
+     ],
+     "marker": "mob",
+     "effects": [
+      {
+       "type": "mob"
+      }
+     ],
+     "log": [
+      {
+       "who": "crew",
+       "de": "Mensch über Bord!",
+       "en": "Person overboard!",
+       "tr": "Denize adam düştü!"
+      }
+     ]
+    },
+    {
+     "id": "heck-weg",
+     "kind": "info",
+     "text": { "de": "Ruder zur Seite der Person: Das Heck schwenkt weg.", "en": "Steer to the person’s side: the stern swings away.", "tr": "Dümeni kişinin tarafına kır: kıç uzaklaşır." },
+     "detail": { "de": "Der Propeller sitzt hinten. Darum muss das Heck von der Person weg.", "en": "The propeller is at the stern, so the stern has to move away from the person.", "tr": "Pervane kıçtadır, bu yüzden kıç kişiden uzaklaşmalı." },
+     "marker": "mob"
+    },
+    {
+     "id": "rettungsmittel",
+     "kind": "command",
+     "text": { "de": "Und für die Person im Wasser?", "en": "And for the person in the water?", "tr": "Ya sudaki kişi için?" },
+     "manoeuvre": "mob-motor",
+     "want": "rettungsmittel",
+     "options": [
+      "fender-raus",
+      "recht-so",
+      "vorleine-los"
+     ],
+     "marker": "mob"
+    },
+    {
+     "id": "abstand",
+     "kind": "state",
+     "text": { "de": "Fahre nach Lee, 2 bis 5 Bootslängen von der Person weg.", "en": "Go to leeward, 2 to 5 boat lengths from the person.", "tr": "Rüzgâraltına git, kişiden 2–5 tekne boyu." },
+     "when": {
+      "all": [
+       {
+        "downwind": "mob",
+        "min": 18,
+        "max": 60
+       },
+       {
+        "dist": "mob",
+        "max": 65
+       }
+      ]
+     },
+     "hold": 0,
+     "marker": "mob",
+     "hintAfter": 15,
+     "hint": { "de": "In Lee heißt: Der Wind weht von der Person zu dir.", "en": "To leeward means: the wind blows from the person to you.", "tr": "Rüzgâraltı: rüzgâr kişiden sana doğru eser." }
+    },
+    {
+     "id": "in-den-wind",
+     "kind": "state",
+     "text": { "de": "Drehe in den Wind, die Person liegt voraus.", "en": "Turn into the wind with the person ahead.", "tr": "Rüzgâra dön, kişi önünde olsun." },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "max": 45
+       },
+       {
+        "aim": "mob",
+        "tol": 30
+       }
+      ]
+     },
+     "hold": 1,
+     "marker": "mob"
+    },
+    {
+     "id": "ran",
+     "kind": "state",
+     "text": { "de": "Langsam ran, eine Bootslänge vorher auskuppeln.", "en": "Approach slowly, neutral one boat length before.", "tr": "Yavaş yaklaş, bir tekne boyu kala boşa al." },
+     "when": {
+      "all": [
+       {
+        "hull": "mob",
+        "max": 2
+       },
+       {
+        "var": "moveKn",
+        "max": 1.4
+       },
+       {
+        "var": "throttle",
+        "min": -0.05,
+        "max": 0.05
+       }
+      ]
+     },
+     "hold": 0.6,
+     "marker": "mob",
+     "retryFrom": "abstand",
+     "fails": [
+      {
+       "when": {
+        "all": [
+         {
+          "hull": "mob",
+          "max": 2.5
+         },
+         {
+          "any": [
+           {
+            "var": "throttle",
+            "min": 0.05
+           },
+           {
+            "var": "throttle",
+            "max": -0.05
+           }
+          ]
+         }
+        ]
+       },
+       "mistake": "mob-motor/schraube",
+       "hold": 0.6
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "hull": "mob",
+          "max": 1.5
+         },
+         {
+          "var": "speedKn",
+          "min": 2.6
+         }
+        ]
+       },
+       "mistake": "mob-motor/zu-schnell",
+       "hold": 0.3,
+       "back": "abstand"
+      }
+     ]
+    },
+    {
+     "id": "bergen",
+     "kind": "checklist",
+     "text": { "de": "Hole die Person an Bord.", "en": "Get the person aboard.", "tr": "Kişiyi tekneye al." },
+     "items": [
+      {
+       "id": "motor-aus",
+       "de": "Motor aus",
+       "en": "Engine off",
+       "tr": "Motor dur",
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "engine": false,
+          "throttle": 0
+         }
+        }
+       ]
+      },
+      {
+       "id": "sichern",
+       "de": "Leine geben und sichern",
+       "en": "Pass a line and secure",
+       "tr": "Halat ver ve bağla"
+      },
+      {
+       "id": "an-bord",
+       "de": "Über Badeleiter bergen",
+       "en": "Recover by the ladder",
+       "tr": "Merdivenden al",
+       "after": [
+        "motor-aus",
+        "sichern"
+       ],
+       "reply": { "de": "Person ist an Bord!", "en": "Person is aboard!", "tr": "Kişi teknede!" }
+      }
+     ],
+     "effectsDone": [
+      {
+       "type": "mob",
+       "clear": true
+      }
+     ]
+    },
+    {
+     "id": "frage-see-276",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "see-276"
+    }
+   ]
+  },
+  {
+   "id": "kurs-halten",
+   "order": 20,
+   "group": "engine",
+   "boat": "yacht",
+   "title": { "de": "Kurs halten", "en": "Holding a course", "tr": "Rota tutma" },
+   "goal": { "de": "Du steuerst nach Kompass und nach einer Marke.", "en": "You steer by compass and by a mark.", "tr": "Pusulaya ve bir işarete göre dümen tutarsın." },
+   "confirmed": false,
+   "autoTrim": false,
+   "wind": {
+    "dir": 240,
+    "speed": 7,
+    "gust": 9
+   },
+   "start": {
+    "at": {
+     "x": 0,
+     "z": 120
+    },
+    "speed": 2.5,
+    "engine": {
+     "on": true,
+     "throttle": 0.4
+    },
+    "flags": {
+     "lifejackets": true
+    },
+    "heading": 180
+   },
+   "steps": [
+    {
+     "id": "kurs-150",
+     "kind": "state",
+     "text": { "de": "Steuere Kurs 150 Grad und halte ihn.", "en": "Steer 150 degrees and hold it.", "tr": "150 dereceye gir ve koru." },
+     "when": {
+      "all": [
+       {
+        "headingNear": [
+         150
+        ],
+        "tol": 7
+       },
+       {
+        "var": "speedKn",
+        "min": 2
+       }
+      ]
+     },
+     "hold": 10,
+     "hint": { "de": "Kleine Ruderlagen. Stütze, bevor der Kurs erreicht ist.", "en": "Small rudder angles. Meet her before you reach the course.", "tr": "Küçük dümen açıları. Rotaya varmadan karşıla." }
+    },
+    {
+     "id": "kurs-210",
+     "kind": "state",
+     "text": { "de": "Neuer Kurs: 210 Grad.", "en": "New course: 210 degrees.", "tr": "Yeni rota: 210 derece." },
+     "when": {
+      "all": [
+       {
+        "headingNear": [
+         210
+        ],
+        "tol": 7
+       },
+       {
+        "var": "speedKn",
+        "min": 2
+       }
+      ]
+     },
+     "hold": 10
+    },
+    {
+     "id": "marke",
+     "kind": "state",
+     "text": { "de": "Steuere genau auf Boje B zu.", "en": "Steer straight for buoy B.", "tr": "Tam B şamandırasına doğru dümen tut." },
+     "when": {
+      "all": [
+       {
+        "aim": "buoy:B",
+        "tol": 7
+       },
+       {
+        "var": "speedKn",
+        "min": 2
+       }
+      ]
+     },
+     "hold": 10,
+     "marker": "buoy:B"
+    },
+    {
+     "id": "versetzung",
+     "kind": "info",
+     "text": { "de": "Der Wind schiebt dich seitlich weg.", "en": "The wind pushes you sideways.", "tr": "Rüzgâr seni yana iter." },
+     "detail": { "de": "Schau auf ein Ziel dahinter: Wandert es, halte etwas gegen den Wind vor.", "en": "Watch something behind the mark: if it moves, steer a little into the wind.", "tr": "İşaretin arkasındaki bir noktaya bak: kayıyorsa biraz rüzgâra doğru tut." },
+     "marker": "buoy:B"
+    },
+    {
+     "id": "frage-see-246",
+     "kind": "question",
+     "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+     "question": "see-246"
+    }
+   ]
+  },
+  {
+   "id": "kaltstart",
+   "order": 21,
+   "group": "scenario",
+   "boat": "yacht",
+   "title": { "de": "Kaltstart: der ganze Törn", "en": "Cold start: the whole trip", "tr": "Soğuk başlangıç: bütün seyir" },
+   "goal": { "de": "Vom festen Boot am Steg einmal hinaus, segeln und sicher zurück.", "en": "From the moored boat out, sailing, and safely back.", "tr": "Bağlı tekneden denize, yelkenle seyir ve güvenle dönüş." },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 40,
+    "speed": 9,
+    "gust": 11
+   },
+   "stages": [
+    {
+     "id": "vorbereiten",
+     "title": { "de": "Boot vorbereiten", "en": "Prepare the boat", "tr": "Tekneyi hazırla" },
+     "start": {
+      "at": "berth:home",
+      "speed": 0,
+      "flags": {
+       "fenders": true,
+       "lines": {
+        "bow": true,
+        "stern": true
+       }
+      }
+     },
+     "steps": [
+      {
+       "id": "frage-basis-1",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-1"
+      },
+      {
+       "id": "sicherheit",
+       "kind": "checklist",
+       "text": { "de": "Zuerst die Sicherheit.", "en": "Safety first.", "tr": "Önce güvenlik." },
+       "items": [
+        {
+         "id": "westen",
+         "de": "Rettungswesten für alle anlegen",
+         "en": "Life jackets on for everybody",
+         "tr": "Herkes can yeleği giysin",
+         "effects": [
+          {
+           "type": "flags",
+           "flags": {
+            "lifejackets": true
+           }
+          }
+         ],
+         "doneWhen": {
+          "var": "lifejackets",
+          "is": true
+         }
+        },
+        {
+         "id": "rettung",
+         "de": "Rettungsmittel und Feuerlöscher prüfen",
+         "en": "Check lifebuoy and fire extinguisher",
+         "tr": "Can simidi ve yangın tüpünü kontrol et"
+        },
+        {
+         "id": "einweisung",
+         "de": "Crew einweisen",
+         "en": "Brief the crew",
+         "tr": "Ekibi bilgilendir"
+        }
+       ]
+      },
+      {
+       "id": "frage-see-78",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "see-78"
+      },
+      {
+       "id": "frage-basis-68",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-68"
+      },
+      {
+       "id": "sturmwarnung",
+       "kind": "info",
+       "text": { "de": "Bodensee: Schau auf die Sturmwarnleuchten am Ufer.", "en": "Lake Constance: look at the storm warning lights ashore.", "tr": "Bodensee: kıyıdaki fırtına ışıklarına bak." },
+       "detail": { "de": "40 Blitze pro Minute: Starkwind, Böen ab 25 Knoten. 90 Blitze: Sturm, Böen ab 34 Knoten.", "en": "40 flashes a minute: strong wind, gusts from 25 knots. 90 flashes: storm, gusts from 34 knots.", "tr": "Dakikada 40 çakma: kuvvetli rüzgâr, 25 knottan hamleler. 90 çakma: fırtına, 34 knottan." },
+       "scope": "bodensee",
+       "source": "bsoh",
+       "effects": [
+        {
+         "type": "sky",
+         "warning": 40
+        }
+       ],
+       "effectsDone": [
+        {
+         "type": "sky",
+         "warning": 0
+        }
+       ]
+      },
+      {
+       "id": "frage-see-267",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "see-267"
+      },
+      {
+       "id": "frage-binnen-217",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "binnen-217"
+      },
+      {
+       "id": "patent",
+       "kind": "info",
+       "text": { "de": "Bodensee: Hier brauchst du das Bodenseeschifferpatent.", "en": "Lake Constance: you need the Bodenseeschifferpatent here.", "tr": "Bodensee: burada Bodenseeschifferpatent gerekir." },
+       "detail": { "de": "Ab 4,4 kW Motorleistung oder 12 m² Segelfläche. Der SBF allein reicht dafür nicht.", "en": "Above 4.4 kW engine power or 12 m² of sail. The SBF alone is not enough for that.", "tr": "4,4 kW motor gücü ya da 12 m² yelken üstünde. SBF tek başına yetmez." },
+       "scope": "bodensee",
+       "source": "patent"
+      },
+      {
+       "id": "technik",
+       "kind": "checklist",
+       "text": { "de": "Prüfe Technik und Deck.", "en": "Check the systems and the deck.", "tr": "Teknik donanımı ve güverteyi kontrol et." },
+       "items": [
+        {
+         "id": "wetter",
+         "de": "Wetterbericht lesen",
+         "en": "Read the weather forecast",
+         "tr": "Hava raporunu oku"
+        },
+        {
+         "id": "strom",
+         "de": "Hauptschalter an, Batterie prüfen",
+         "en": "Main switch on, check the battery",
+         "tr": "Ana şalter açık, aküyü kontrol et"
+        },
+        {
+         "id": "lueften",
+         "de": "Motorraum lüften, Bilge prüfen",
+         "en": "Ventilate engine room, check the bilge",
+         "tr": "Motor dairesini havalandır, sintineye bak"
+        },
+        {
+         "id": "kraftstoff",
+         "de": "Kraftstoff und Öl prüfen",
+         "en": "Check fuel and oil",
+         "tr": "Yakıt ve yağı kontrol et"
+        },
+        {
+         "id": "seeventil",
+         "de": "Seeventil für Kühlwasser öffnen",
+         "en": "Open the cooling water seacock",
+         "tr": "Soğutma suyu vanasını aç"
+        },
+        {
+         "id": "schoten",
+         "de": "Schoten und Fallen klar, nichts im Wasser",
+         "en": "Sheets and halyards clear, nothing in the water",
+         "tr": "Iskota ve mandarlar neta, suda halat yok"
+        },
+        {
+         "id": "fender",
+         "de": "Fender kontrollieren",
+         "en": "Check the fenders",
+         "tr": "Usturmaçaları kontrol et",
+         "effects": [
+          {
+           "type": "flags",
+           "flags": {
+            "fenders": true
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "frage-basis-53",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-53"
+      },
+      {
+       "id": "frage-segeln-267",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "segeln-267"
+      }
+     ]
+    },
+    {
+     "id": "motor",
+     "title": { "de": "Motor starten", "en": "Start the engine", "tr": "Motoru çalıştır" },
+     "start": {
+      "at": "berth:home",
+      "speed": 0,
+      "flags": {
+       "lifejackets": true,
+       "fenders": true,
+       "lines": {
+        "bow": true,
+        "stern": true
+       }
+      }
+     },
+     "steps": [
+      {
+       "id": "starten",
+       "kind": "checklist",
+       "text": { "de": "Starte den Motor in der richtigen Reihenfolge.", "en": "Start the engine in the right order.", "tr": "Motoru doğru sırayla çalıştır." },
+       "items": [
+        {
+         "id": "leerlauf",
+         "de": "Schalthebel auf Leerlauf",
+         "en": "Lever to neutral",
+         "tr": "Kol boşta",
+         "effects": [
+          {
+           "type": "set",
+           "controls": {
+            "throttle": 0
+           }
+          }
+         ]
+        },
+        {
+         "id": "starten-knopf",
+         "de": "Motor starten",
+         "en": "Start the engine",
+         "tr": "Motoru çalıştır",
+         "after": [
+          "leerlauf"
+         ],
+         "effects": [
+          {
+           "type": "set",
+           "controls": {
+            "engine": true
+           }
+          }
+         ],
+         "doneWhen": {
+          "var": "engine",
+          "is": true
+         },
+         "reply": { "de": "Motor läuft!", "en": "Engine is running!", "tr": "Motor çalışıyor!" }
+        },
+        {
+         "id": "kuehlwasser",
+         "de": "Kühlwasser am Auspuff prüfen",
+         "en": "Check cooling water at the exhaust",
+         "tr": "Egzozda soğutma suyunu kontrol et",
+         "after": [
+          "starten-knopf"
+         ]
+        },
+        {
+         "id": "kontrolle",
+         "de": "Öldruck und Ladekontrolle prüfen",
+         "en": "Check oil pressure and charge light",
+         "tr": "Yağ basıncı ve şarj ışığını kontrol et",
+         "after": [
+          "starten-knopf"
+         ]
+        }
+       ],
+       "fails": [
+        {
+         "when": {
+          "all": [
+           {
+            "any": [
+             {
+              "var": "lineBow",
+              "is": true
+             },
+             {
+              "var": "lineStern",
+              "is": true
+             }
+            ]
+           },
+           {
+            "any": [
+             {
+              "var": "throttle",
+              "min": 0.2
+             },
+             {
+              "var": "throttle",
+              "max": -0.2
+             }
+            ]
+           }
+          ]
+         },
+         "mistake": "ablegen-motor/leine-fest",
+         "hold": 0.5
+        }
+       ]
+      },
+      {
+       "id": "frage-basis-52",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-52"
+      },
+      {
+       "id": "frage-basis-54",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-54"
+      }
+     ]
+    },
+    {
+     "id": "ablegen",
+     "title": { "de": "Ablegen", "en": "Cast off", "tr": "Avara" },
+     "start": {
+      "at": "berth:home",
+      "speed": 0,
+      "engine": {
+       "on": true
+      },
+      "flags": {
+       "lifejackets": true,
+       "fenders": true,
+       "lines": {
+        "bow": true,
+        "stern": true
+       }
+      }
+     },
+     "steps": [
+      {
+       "id": "frage-basis-41",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-41"
+      },
+      {
+       "id": "umschauen",
+       "kind": "info",
+       "text": { "de": "Schau dich um: Ist hinter und neben dir frei?", "en": "Look round: is it clear behind and beside you?", "tr": "Etrafa bak: arkan ve yanın boş mu?" },
+       "detail": { "de": "Schau auch auf den Wind. Er sagt dir, welche Leine das Boot hält.", "en": "Look at the wind too. It tells you which line is holding the boat.", "tr": "Rüzgâra da bak. Tekneyi hangi halatın tuttuğunu söyler." },
+       "fails": [
+        {
+         "when": {
+          "all": [
+           {
+            "any": [
+             {
+              "var": "lineBow",
+              "is": true
+             },
+             {
+              "var": "lineStern",
+              "is": true
+             }
+            ]
+           },
+           {
+            "any": [
+             {
+              "var": "throttle",
+              "min": 0.2
+             },
+             {
+              "var": "throttle",
+              "max": -0.2
+             }
+            ]
+           }
+          ]
+         },
+         "mistake": "ablegen-motor/leine-fest",
+         "hold": 0.5
+        }
+       ]
+      },
+      {
+       "id": "klar-zum-ablegen",
+       "kind": "command",
+       "text": { "de": "Kündige das Ablegen an.", "en": "Announce casting off.", "tr": "Ayrılmayı haber ver." },
+       "manoeuvre": "ablegen-motor",
+       "want": "klar-zum-ablegen",
+       "options": [
+        "klar-zum-anlegen",
+        "fender-rein",
+        "recht-so"
+       ]
+      },
+      {
+       "id": "erste-leine",
+       "kind": "command",
+       "text": { "de": "Welche Leine ist lose und kommt zuerst weg?", "en": "Which line is slack and goes first?", "tr": "Hangi halat boş ve önce çözülür?" },
+       "manoeuvre": "ablegen-motor",
+       "want": [
+        {
+         "when": {
+          "var": "absTwa",
+          "max": 90
+         },
+         "id": "achterleine-los"
+        },
+        {
+         "id": "vorleine-los"
+        }
+       ],
+       "options": [
+        "vorleine-los",
+        "achterleine-los",
+        "fender-rein",
+        "vorleine-fest"
+       ],
+       "either": {
+        "var": "absTwa",
+        "min": 70,
+        "max": 110
+       },
+       "wrong": {
+        "vorleine-los": { "de": "Der Wind kommt von vorn. Die Vorleine hält das Boot, sie bleibt bis zuletzt.", "en": "The wind is from ahead. The bow line holds the boat, it stays until last.", "tr": "Rüzgâr önden. Tekneyi baş halatı tutar, en son çözülür." },
+        "achterleine-los": { "de": "Der Wind kommt von achtern. Die Achterleine hält das Boot, sie bleibt bis zuletzt.", "en": "The wind is from astern. The stern line holds the boat, it stays until last.", "tr": "Rüzgâr arkadan. Tekneyi kıç halatı tutar, en son çözülür." }
+       }
+      },
+      {
+       "id": "zweite-leine",
+       "kind": "command",
+       "text": { "de": "Jetzt die letzte Leine.", "en": "Now the last line.", "tr": "Şimdi son halat." },
+       "manoeuvre": "ablegen-motor",
+       "want": [
+        {
+         "when": {
+          "var": "lineBow",
+          "is": true
+         },
+         "id": "vorleine-los"
+        },
+        {
+         "id": "achterleine-los"
+        }
+       ],
+       "options": [
+        "fender-rein",
+        "klar-zum-anlegen",
+        "maschine-stopp"
+       ]
+      },
+      {
+       "id": "frei",
+       "kind": "state",
+       "text": { "de": "Fahre langsam und flach vom Steg weg.", "en": "Move off slowly at a shallow angle.", "tr": "İskeleden yavaşça, dar açıyla açıl." },
+       "when": {
+        "jetty": "steg-b",
+        "min": 3.5
+       },
+       "hold": 0,
+       "hint": { "de": "Wenig Gas, wenig Ruder. Das Heck schwenkt beim Drehen zum Steg.", "en": "Little throttle, little rudder. The stern swings to the jetty as you turn.", "tr": "Az gaz, az dümen. Dönerken kıç iskeleye savrulur." },
+       "fails": [
+        {
+         "when": {
+          "var": "impact",
+          "min": 0.5
+         },
+         "mistake": "ablegen-motor/viel-ruder",
+         "hold": 0
+        }
+       ],
+       "quiet": [
+        "hart-angestossen"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "auslaufen",
+     "title": { "de": "Hafen verlassen", "en": "Leave the harbour", "tr": "Limandan çık" },
+     "start": {
+      "at": {
+       "x": 22,
+       "z": -36
+      },
+      "heading": 185,
+      "speed": 1,
+      "engine": {
+       "on": true,
+       "throttle": 0.15
+      },
+      "flags": {
+       "lifejackets": true,
+       "fenders": true
+      }
+     },
+     "steps": [
+      {
+       "id": "zur-ausfahrt",
+       "kind": "state",
+       "text": { "de": "Fahre langsam zur Ausfahrt, höchstens 4 Knoten.", "en": "Motor slowly to the exit, 4 knots at most.", "tr": "Çıkışa yavaş git, en çok 4 knot." },
+       "when": {
+        "all": [
+         {
+          "dist": "entrance",
+          "max": 24
+         },
+         {
+          "var": "speedKn",
+          "max": 4.2
+         }
+        ]
+       },
+       "hold": 0,
+       "marker": "entrance",
+       "fails": [
+        {
+         "when": {
+          "all": [
+           {
+            "var": "inHarbour",
+            "is": true
+           },
+           {
+            "var": "speedKn",
+            "min": 4.5
+           }
+          ]
+         },
+         "mistake": "common/hafen-zu-schnell",
+         "hold": 1
+        }
+       ]
+      },
+      {
+       "id": "signal",
+       "kind": "checklist",
+       "text": { "de": "Die Ausfahrt ist schlecht zu sehen. Gib ein Signal.", "en": "The exit is hard to see. Give a signal.", "tr": "Çıkış iyi görünmüyor. Ses işareti ver." },
+       "items": [
+        {
+         "id": "langer-ton",
+         "de": "Ein langer Ton (4 bis 6 Sekunden)",
+         "en": "One long blast (4 to 6 seconds)",
+         "tr": "Bir uzun düdük (4–6 saniye)",
+         "effects": [
+          {
+           "type": "sound",
+           "id": "horn-long",
+           "blasts": [
+            "long"
+           ]
+          }
+         ]
+        }
+       ],
+       "marker": "entrance",
+       "detail": { "de": "Auf dem Bodensee gibt ihn, wer ausfährt, wenn andere gefährdet sein können. Ausfahrende haben Vorrang.", "en": "On Lake Constance the departing boat gives it if others may be in danger. Departing boats have priority.", "tr": "Bodensee’de tehlike olabilecekse çıkan tekne verir. Çıkanların önceliği vardır." },
+       "scope": "bodensee",
+       "source": "bso610"
+      },
+      {
+       "id": "frage-basis-5",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-5"
+      },
+      {
+       "id": "hinaus",
+       "kind": "state",
+       "text": { "de": "Fahre in der Mitte durch die Einfahrt hinaus.", "en": "Go out through the middle of the entrance.", "tr": "Girişin ortasından dışarı çık." },
+       "when": {
+        "var": "z",
+        "min": 30
+       },
+       "hold": 0,
+       "marker": "entrance"
+      },
+      {
+       "id": "fender-rein",
+       "kind": "command",
+       "text": { "de": "Der Hafen liegt hinter dir. Was räumt ihr auf?", "en": "The harbour is behind you. What do you tidy up?", "tr": "Liman arkanda. Neyi toplarsınız?" },
+       "manoeuvre": "ablegen-motor",
+       "want": "fender-rein",
+       "options": [
+        "fender-raus",
+        "klar-zum-anlegen",
+        "achterleine-fest"
+       ]
+      },
+      {
+       "id": "frage-basis-15",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-15"
+      }
+     ]
+    },
+    {
+     "id": "segel-setzen",
+     "title": { "de": "Segel setzen", "en": "Hoist the sails", "tr": "Yelken bas" },
+     "start": {
+      "at": {
+       "x": 0,
+       "z": 140
+      },
+      "twa": 60,
+      "speed": 2,
+      "engine": {
+       "on": true,
+       "throttle": 0.25
+      },
+      "flags": {
+       "lifejackets": true
+      }
+     },
+     "steps": [
+      {
+       "id": "in-den-wind",
+       "kind": "state",
+       "text": { "de": "Drehe mit langsamer Fahrt in den Wind.", "en": "Turn into the wind at slow speed.", "tr": "Yavaş hızla rüzgâra dön." },
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "max": 18
+         },
+         {
+          "var": "speedKn",
+          "min": 0.4,
+          "max": 3.5
+         }
+        ]
+       },
+       "hold": 2
+      },
+      {
+       "id": "klar",
+       "kind": "command",
+       "text": { "de": "Kündige das Segelsetzen an.", "en": "Announce hoisting.", "tr": "Yelken basmayı haber ver." },
+       "manoeuvre": "segel-setzen",
+       "want": "klar-zum-segelsetzen",
+       "options": [
+        "klar-zum-segelbergen",
+        "klar-zur-wende",
+        "schoten-los"
+       ],
+       "effectsDone": [
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": false,
+          "main": 1,
+          "jib": 0.6
+         }
+        }
+       ]
+      },
+      {
+       "id": "gross",
+       "kind": "command",
+       "text": { "de": "Welches Segel kommt zuerst?", "en": "Which sail goes first?", "tr": "Önce hangi yelken?" },
+       "manoeuvre": "segel-setzen",
+       "want": "heiss-auf-gross",
+       "options": [
+        "heiss-auf-fock",
+        "hol-nieder-gross",
+        "fier-auf-grossfall"
+       ],
+       "wrong": {
+        "heiss-auf-fock": { "de": "Das Großsegel zuerst: Es hält den Bug im Wind. Die Fock würde ihn wegdrücken.", "en": "Mainsail first: it keeps the bow to the wind. The jib would push it off.", "tr": "Önce ana yelken: başı rüzgârda tutar. Flok onu iterdi." }
+       }
+      },
+      {
+       "id": "gross-oben",
+       "kind": "state",
+       "text": { "de": "Halte den Bug im Wind, bis das Großsegel oben ist.", "en": "Keep the bow to the wind until the mainsail is up.", "tr": "Ana yelken çıkana kadar başı rüzgârda tut." },
+       "when": {
+        "var": "mainHoist",
+        "min": 0.97
+       },
+       "hold": 0,
+       "quiet": [
+        "no-go",
+        "flapping",
+        "irons"
+       ],
+       "fails": [
+        {
+         "when": {
+          "all": [
+           {
+            "var": "absTwa",
+            "min": 40
+           },
+           {
+            "var": "mainHoist",
+            "max": 0.9
+           }
+          ]
+         },
+         "mistake": "segel-setzen/nicht-im-wind",
+         "hold": 1.5
+        }
+       ]
+      },
+      {
+       "id": "fock",
+       "kind": "command",
+       "text": { "de": "Und jetzt?", "en": "And now?", "tr": "Ya şimdi?" },
+       "manoeuvre": "segel-setzen",
+       "want": "heiss-auf-fock",
+       "options": [
+        "hol-nieder-fock",
+        "heiss-auf-gross",
+        "ueber-die-fock"
+       ],
+       "quiet": [
+        "no-go",
+        "flapping",
+        "irons"
+       ],
+       "effectsDone": [
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": true
+         }
+        }
+       ]
+      },
+      {
+       "id": "abfallen",
+       "kind": "state",
+       "text": { "de": "Falle ab, bis die Segel ziehen.", "en": "Bear away until the sails pull.", "tr": "Yelkenler çekene kadar kafayı aç." },
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "min": 45,
+          "max": 120
+         },
+         {
+          "var": "jibHoist",
+          "min": 0.95
+         }
+        ]
+       },
+       "hold": 2,
+       "quiet": [
+        "no-go",
+        "flapping",
+        "irons",
+        "jib-flapping"
+       ]
+      },
+      {
+       "id": "motor-aus",
+       "kind": "checklist",
+       "text": { "de": "Du segelst. Der Motor darf aus.", "en": "You are sailing. The engine can stop.", "tr": "Yelkendesin. Motor durabilir." },
+       "items": [
+        {
+         "id": "leerlauf",
+         "de": "Auskuppeln",
+         "en": "Neutral",
+         "tr": "Boşa al",
+         "effects": [
+          {
+           "type": "set",
+           "controls": {
+            "throttle": 0
+           }
+          }
+         ]
+        },
+        {
+         "id": "aus",
+         "de": "Motor aus",
+         "en": "Engine off",
+         "tr": "Motor dur",
+         "after": [
+          "leerlauf"
+         ],
+         "effects": [
+          {
+           "type": "set",
+           "controls": {
+            "engine": false
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "frage-basis-6",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-6"
+      },
+      {
+       "id": "frage-basis-7",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-7"
+      }
+     ]
+    },
+    {
+     "id": "segeln",
+     "title": { "de": "Alle Kurse segeln", "en": "Sail every course", "tr": "Bütün seyirler" },
+     "start": {
+      "at": "buoy:A",
+      "offset": {
+       "down": 0,
+       "right": 0
+      },
+      "twa": 90,
+      "speed": 3.5,
+      "hoist": {
+       "main": 1,
+       "jib": 1
+      },
+      "main": 0.4,
+      "jib": 0.4,
+      "autoTrim": true,
+      "flags": {
+       "lifejackets": true
+      }
+     },
+     "steps": [
+      {
+       "id": "halbwind",
+       "kind": "state",
+       "text": { "de": "Segle Halbwind.", "en": "Sail a beam reach.", "tr": "Apazda seyret." },
+       "when": {
+        "all": [
+         {
+          "var": "course",
+          "is": "halbwind"
+         },
+         {
+          "var": "speedKn",
+          "min": 2
+         }
+        ]
+       },
+       "hold": 6
+      },
+      {
+       "id": "am-wind",
+       "kind": "state",
+       "text": { "de": "Luve an auf „am Wind“.", "en": "Head up to close-hauled.", "tr": "Orsaya çık." },
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "min": 38,
+          "max": 62
+         },
+         {
+          "var": "speedKn",
+          "min": 2
+         }
+        ]
+       },
+       "hold": 6
+      },
+      {
+       "id": "frage-segeln-278",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "segeln-278"
+      },
+      {
+       "id": "klar-zur-wende",
+       "kind": "command",
+       "text": { "de": "Kündige die Wende an.", "en": "Announce the tack.", "tr": "Tramolayı haber ver." },
+       "manoeuvre": "wende",
+       "want": "klar-zur-wende",
+       "options": [
+        "ree",
+        "klar-zur-halse",
+        "schoten-los"
+       ],
+       "remember": {
+        "tack0": "tack"
+       },
+       "needs": {
+        "var": "speedKn",
+        "min": 1
+       },
+       "needsText": { "de": "Noch zu wenig Fahrt. Erst schneller werden.", "en": "Not enough speed yet. Get faster first.", "tr": "Hız henüz az. Önce hızlan." },
+       "fails": [
+        {
+         "when": {
+          "event": "tack"
+         },
+         "mistake": "wende/ohne-kommando",
+         "hold": 0.3,
+         "back": "am-wind"
+        }
+       ]
+      },
+      {
+       "id": "ree",
+       "kind": "command",
+       "text": { "de": "Die Crew ist klar. Gib das Kommando zum Drehen.", "en": "The crew is ready. Give the command to turn.", "tr": "Ekip hazır. Dönüş komutunu ver." },
+       "manoeuvre": "wende",
+       "want": "ree",
+       "options": [
+        "ueber-die-fock",
+        "rund-achtern",
+        "recht-so"
+       ]
+      },
+      {
+       "id": "durch-den-wind",
+       "kind": "state",
+       "text": { "de": "Pinne nach Lee: Drehe den Bug durch den Wind.", "en": "Tiller to leeward: turn the bow through the wind.", "tr": "Yeke rüzgâraltına: başı rüzgârdan geçir." },
+       "when": {
+        "any": [
+         {
+          "event": "tack"
+         },
+         {
+          "all": [
+           {
+            "var": "tack",
+            "isNot": "$tack0"
+           },
+           {
+            "var": "absTwa",
+            "min": 25,
+            "max": 120
+           }
+          ]
+         }
+        ]
+       },
+       "hold": 0,
+       "quiet": [
+        "no-go",
+        "jib-back",
+        "flapping",
+        "jib-flapping",
+        "irons"
+       ],
+       "retryFrom": "am-wind",
+       "keepJib": true,
+       "hint": { "de": "Lege die Pinne ruhig und ganz nach Lee, bis der Bug durch den Wind ist.", "en": "Put the tiller fully to leeward, calmly, until the bow is through the wind.", "tr": "Baş rüzgârdan geçene kadar yekeyi sakince tam rüzgâraltına ver." },
+       "fails": [
+        {
+         "when": {
+          "any": [
+           {
+            "event": "in-irons"
+           },
+           {
+            "all": [
+             {
+              "var": "stepTime",
+              "min": 20
+             },
+             {
+              "var": "speedKn",
+              "max": 0.4
+             }
+            ]
+           }
+          ]
+         },
+         "mistake": "wende/zu-langsam",
+         "hold": 0.3,
+         "back": "am-wind"
+        },
+        {
+         "when": {
+          "event": "gybe"
+         },
+         "mistake": "q-wende/gehalst",
+         "hold": 0.3,
+         "back": "am-wind"
+        }
+       ]
+      },
+      {
+       "id": "ueber-die-fock",
+       "kind": "command",
+       "text": { "de": "Die Fock steht back. Welches Kommando kommt jetzt?", "en": "The jib is backed. Which command comes now?", "tr": "Flok ters dolu. Şimdi hangi komut gelir?" },
+       "manoeuvre": "wende",
+       "want": "ueber-die-fock",
+       "options": [
+        "klar-zur-wende",
+        "schoten-los",
+        "fock-back"
+       ],
+       "quiet": [
+        "jib-back",
+        "no-go"
+       ]
+      },
+      {
+       "id": "neuer-bug",
+       "kind": "state",
+       "text": { "de": "Am Wind auf dem neuen Bug.", "en": "Close-hauled on the new tack.", "tr": "Yeni kontrada orsa." },
+       "when": {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "min": 38,
+          "max": 65
+         },
+         {
+          "var": "speedKn",
+          "min": 1.5
+         }
+        ]
+       },
+       "hold": 4
+      },
+      {
+       "id": "frage-binnen-144",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "binnen-144"
+      },
+      {
+       "id": "raum",
+       "kind": "state",
+       "text": { "de": "Falle ab auf raumschots.", "en": "Bear away to a broad reach.", "tr": "Geniş apaza in." },
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "min": 115,
+          "max": 163
+         },
+         {
+          "var": "speedKn",
+          "min": 1.5
+         }
+        ]
+       },
+       "hold": 5,
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": true,
+          "jibSide": "auto"
+         }
+        }
+       ]
+      },
+      {
+       "id": "h-klar-zur-halse",
+       "kind": "command",
+       "text": { "de": "Kündige die Halse an.", "en": "Announce the gybe.", "tr": "Kavançayı haber ver." },
+       "manoeuvre": "halse",
+       "want": "klar-zur-halse",
+       "options": [
+        "klar-zur-wende",
+        "rund-achtern",
+        "schoten-los"
+       ],
+       "remember": {
+        "tack0": "tack"
+       }
+      },
+      {
+       "id": "h-hol-dicht",
+       "kind": "command",
+       "text": { "de": "Was muss vor dem Drehen passieren?", "en": "What has to happen before you turn?", "tr": "Dönmeden önce ne olmalı?" },
+       "manoeuvre": "halse",
+       "want": "hol-dicht-grossschot",
+       "options": [
+        "fier-auf-grossschot",
+        "rund-achtern",
+        "ree"
+       ],
+       "effectsDone": [
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": false
+         }
+        }
+       ]
+      },
+      {
+       "id": "h-schot-dicht",
+       "kind": "state",
+       "text": { "de": "Hole die Großschot ganz dicht.", "en": "Sheet the main right in.", "tr": "Ana ıskotayı tamamen al." },
+       "when": {
+        "var": "main",
+        "max": 0.2
+       },
+       "hold": 0.8,
+       "quiet": [
+        "overtrimmed",
+        "patenthalse"
+       ],
+       "retryFrom": "raum",
+       "hint": { "de": "Mit dichter Schot hat der Baum nur einen kurzen Weg.", "en": "With the sheet in, the boom has only a short way to go.", "tr": "Iskota alınmışken bumbanın yolu kısadır." },
+       "fails": [
+        {
+         "when": {
+          "event": "gybe",
+          "with": {
+           "controlled": false
+          }
+         },
+         "mistake": "halse/patenthalse",
+         "hold": 0.3,
+         "back": "raum"
+        }
+       ]
+      },
+      {
+       "id": "h-rund-achtern",
+       "kind": "command",
+       "text": { "de": "Die Schot ist dicht. Gib das Kommando zum Drehen.", "en": "The sheet is in. Give the command to turn.", "tr": "Iskota alındı. Dönüş komutunu ver." },
+       "manoeuvre": "halse",
+       "want": "rund-achtern",
+       "options": [
+        "ree",
+        "recht-so",
+        "ueber-die-fock"
+       ],
+       "quiet": [
+        "overtrimmed"
+       ]
+      },
+      {
+       "id": "h-heck-durch-den-wind",
+       "kind": "state",
+       "text": { "de": "Falle langsam ab, bis der Baum überkommt. Köpfe runter!", "en": "Bear away slowly until the boom comes over. Heads down!", "tr": "Bumba geçene kadar yavaşça dön. Başları eğin!" },
+       "when": {
+        "any": [
+         {
+          "event": "gybe",
+          "with": {
+           "controlled": true
+          }
+         },
+         {
+          "all": [
+           {
+            "var": "tack",
+            "isNot": "$tack0"
+           },
+           {
+            "var": "absTwa",
+            "min": 100
+           }
+          ]
+         }
+        ]
+       },
+       "hold": 0,
+       "quiet": [
+        "overtrimmed",
+        "gybe-danger",
+        "patenthalse"
+       ],
+       "retryFrom": "raum",
+       "hint": { "de": "Pinne ruhig nach Luv, die Großschot bleibt dicht.", "en": "Tiller gently to windward, the mainsheet stays in.", "tr": "Yeke yavaşça rüzgârüstüne, ana ıskota alınmış kalır." },
+       "fails": [
+        {
+         "when": {
+          "event": "gybe",
+          "with": {
+           "controlled": false
+          }
+         },
+         "mistake": "halse/patenthalse",
+         "hold": 0.3,
+         "back": "raum"
+        }
+       ]
+      },
+      {
+       "id": "h-fier-auf",
+       "kind": "command",
+       "text": { "de": "Der Baum ist drüben. Was jetzt, und zwar schnell?", "en": "The boom is across. What now, and quickly?", "tr": "Bumba geçti. Şimdi hızlıca ne yapılır?" },
+       "manoeuvre": "halse",
+       "want": "fier-auf-grossschot",
+       "options": [
+        "hol-dicht-grossschot",
+        "klar-zur-halse",
+        "ree"
+       ],
+       "quiet": [
+        "overtrimmed"
+       ]
+      },
+      {
+       "id": "h-schot-auf",
+       "kind": "state",
+       "text": { "de": "Fiere die Großschot und halte den Kurs mit Stützruder.", "en": "Ease the main and hold the course with counter-rudder.", "tr": "Ana ıskotayı boşla, karşı dümenle rotayı tut." },
+       "when": {
+        "var": "main",
+        "min": 0.5
+       },
+       "hold": 0.8,
+       "retryFrom": "raum",
+       "fails": [
+        {
+         "when": {
+          "all": [
+           {
+            "var": "absTwa",
+            "max": 60
+           },
+           {
+            "var": "stepTime",
+            "min": 1.5
+           },
+           {
+            "var": "main",
+            "max": 0.35
+           }
+          ]
+         },
+         "mistake": "halse/schot-bleibt-dicht",
+         "hold": 0.3
+        }
+       ]
+      },
+      {
+       "id": "h-fock",
+       "kind": "command",
+       "text": { "de": "Die Fock soll auf die neue Seite.", "en": "The jib has to go to the new side.", "tr": "Flok yeni tarafa geçmeli." },
+       "manoeuvre": "halse",
+       "want": "ueber-die-fock",
+       "options": [
+        "fock-back",
+        "klar-zur-halse",
+        "schoten-los"
+       ],
+       "effectsDone": [
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": true,
+          "jibSide": "auto"
+         }
+        }
+       ]
+      },
+      {
+       "id": "raum-neu",
+       "kind": "state",
+       "text": { "de": "Raumschots auf dem neuen Bug.", "en": "Broad reach on the new tack.", "tr": "Yeni kontrada geniş apaz." },
+       "when": {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "min": 100,
+          "max": 163
+         }
+        ]
+       },
+       "hold": 4
+      },
+      {
+       "id": "frage-segeln-297",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "segeln-297"
+      }
+     ]
+    },
+    {
+     "id": "mob",
+     "title": { "de": "Mensch über Bord", "en": "Person overboard", "tr": "Denize adam düştü" },
+     "start": {
+      "at": "buoy:A",
+      "offset": {
+       "down": 30,
+       "right": -40
+      },
+      "twa": 90,
+      "speed": 3.5,
+      "hoist": {
+       "main": 1,
+       "jib": 1
+      },
+      "main": 0.4,
+      "jib": 0.4,
+      "autoTrim": true,
+      "flags": {
+       "lifejackets": true
+      }
+     },
+     "steps": [
+      {
+       "id": "normal",
+       "kind": "state",
+       "text": { "de": "Segle Halbwind, alles ist ruhig.", "en": "Sail a beam reach, all is calm.", "tr": "Apazda seyret, her şey sakin." },
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "min": 70,
+          "max": 115
+         },
+         {
+          "var": "speedKn",
+          "min": 1.5
+         }
+        ]
+       },
+       "hold": 4,
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": true,
+          "jibSide": "auto"
+         }
+        }
+       ]
+      },
+      {
+       "id": "rettungsmittel",
+       "kind": "command",
+       "text": { "de": "Jemand ist im Wasser! Was befiehlst du sofort?", "en": "Somebody is in the water! What do you order at once?", "tr": "Biri suda! Hemen ne emredersin?" },
+       "manoeuvre": "boje-ueber-bord",
+       "want": "rettungsmittel",
+       "options": [
+        "schoten-los",
+        "klar-zur-halse",
+        "recht-so"
+       ],
+       "effects": [
+        {
+         "type": "mob"
+        }
+       ],
+       "marker": "mob",
+       "log": [
+        {
+         "who": "crew",
+         "de": "Boje über Bord!",
+         "en": "Buoy overboard!",
+         "tr": "Şamandıra denize düştü!"
+        }
+       ]
+      },
+      {
+       "id": "abstand",
+       "kind": "state",
+       "text": { "de": "Falle ab auf raumen Kurs und hole Abstand.", "en": "Bear away to a broad reach and get some distance.", "tr": "Geniş apaza in ve mesafe al." },
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "min": 98,
+          "max": 162
+         },
+         {
+          "dist": "mob",
+          "min": 28
+         }
+        ]
+       },
+       "hold": 0,
+       "marker": "mob",
+       "hint": { "de": "Etwa 3 bis 5 Bootslängen. Eine Person zeigt immer auf die Person im Wasser.", "en": "About 3 to 5 boat lengths. One person keeps pointing at the person in the water.", "tr": "3–5 tekne boyu. Bir kişi sudakini hep eliyle göstersin." }
+      },
+      {
+       "id": "klar-zur-q-wende",
+       "kind": "command",
+       "text": { "de": "Kündige die Q-Wende an.", "en": "Announce the Q-tack.", "tr": "Q-tramolayı haber ver." },
+       "manoeuvre": "q-wende",
+       "want": "klar-zur-q-wende",
+       "options": [
+        "klar-zur-halse",
+        "rund-achtern",
+        "klar-zum-beidrehen"
+       ],
+       "remember": {
+        "tack0": "tack"
+       },
+       "marker": "mob"
+      },
+      {
+       "id": "anluven",
+       "kind": "state",
+       "text": { "de": "Luve an bis an den Wind, die Schoten kommen mit.", "en": "Head up to close-hauled, sheets come in too.", "tr": "Orsaya kadar çık, ıskotalar da alınsın." },
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "max": 62
+         },
+         {
+          "var": "speedKn",
+          "min": 0.8
+         }
+        ]
+       },
+       "hold": 0,
+       "retryFrom": "abstand",
+       "fails": [
+        {
+         "when": {
+          "event": "gybe"
+         },
+         "mistake": "q-wende/gehalst",
+         "hold": 0.3,
+         "back": "abstand"
+        }
+       ],
+       "doneWhen": {
+        "all": [
+         {
+          "var": "tack",
+          "isNot": "$tack0"
+         },
+         {
+          "var": "absTwa",
+          "max": 120
+         }
+        ]
+       },
+       "marker": "mob"
+      },
+      {
+       "id": "ree",
+       "kind": "command",
+       "text": { "de": "Nicht stehen bleiben: das Kommando zum Drehen!", "en": "Do not stop: the command to turn!", "tr": "Durma: dönüş komutu!" },
+       "manoeuvre": "q-wende",
+       "want": "ree",
+       "options": [
+        "rund-achtern",
+        "recht-so",
+        "schoten-los"
+       ],
+       "marker": "mob"
+      },
+      {
+       "id": "durch-den-wind",
+       "kind": "state",
+       "text": { "de": "Drehe ohne Pause durch den Wind.", "en": "Turn through the wind without a pause.", "tr": "Durmadan rüzgârdan geç." },
+       "when": {
+        "any": [
+         {
+          "event": "tack"
+         },
+         {
+          "all": [
+           {
+            "var": "tack",
+            "isNot": "$tack0"
+           },
+           {
+            "var": "absTwa",
+            "min": 25,
+            "max": 120
+           }
+          ]
+         }
+        ]
+       },
+       "hold": 0,
+       "quiet": [
+        "no-go",
+        "jib-back",
+        "flapping",
+        "jib-flapping",
+        "irons"
+       ],
+       "retryFrom": "abstand",
+       "keepJib": true,
+       "fails": [
+        {
+         "when": {
+          "event": "in-irons"
+         },
+         "mistake": "q-wende/zu-langsam",
+         "hold": 0.3,
+         "back": "abstand"
+        },
+        {
+         "when": {
+          "event": "gybe"
+         },
+         "mistake": "q-wende/gehalst",
+         "hold": 0.3,
+         "back": "abstand"
+        }
+       ],
+       "marker": "mob"
+      },
+      {
+       "id": "fock",
+       "kind": "command",
+       "text": { "de": "Der Bug ist durch. Was macht die Fock?", "en": "The bow is through. What about the jib?", "tr": "Baş geçti. Flok ne olacak?" },
+       "manoeuvre": "q-wende",
+       "want": "ueber-die-fock",
+       "options": [
+        "klar-zur-halse",
+        "fock-back",
+        "klar-zur-q-wende"
+       ],
+       "quiet": [
+        "jib-back",
+        "no-go"
+       ],
+       "marker": "mob"
+      },
+      {
+       "id": "lee",
+       "kind": "state",
+       "text": { "de": "Fahre nach Lee der Person, bis sie in Luv liegt.", "en": "Sail to leeward of the person until they are to windward.", "tr": "Kişi rüzgârüstünde kalana dek rüzgâraltına geç." },
+       "when": {
+        "all": [
+         {
+          "downwind": "mob",
+          "min": 16,
+          "max": 45
+         },
+         {
+          "dist": "mob",
+          "max": 55
+         },
+         {
+          "var": "speedKn",
+          "min": 1.2
+         }
+        ]
+       },
+       "hold": 0,
+       "marker": "mob",
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": true,
+          "jibSide": "auto"
+         }
+        }
+       ],
+       "hintAfter": 20,
+       "hint": { "de": "Nie von Luv kommen: Das Boot würde auf die Person treiben.", "en": "Never come from windward: the boat would drift on to the person.", "tr": "Asla rüzgârüstünden gelme: tekne kişinin üstüne sürüklenir." }
+      },
+      {
+       "id": "klar-zum-aufschiessen",
+       "kind": "command",
+       "text": { "de": "Du bist in Lee. Kündige den Aufschießer an.", "en": "You are to leeward. Announce shooting up.", "tr": "Rüzgâraltındasın. Rüzgâra dönüşü haber ver." },
+       "manoeuvre": "aufschiesser",
+       "want": "klar-zum-aufschiessen",
+       "options": [
+        "klar-zur-halse",
+        "rund-achtern",
+        "recht-so"
+       ]
+      },
+      {
+       "id": "schoten-los",
+       "kind": "command",
+       "text": { "de": "Nimm den Druck aus den Segeln.", "en": "Take the power out of the sails.", "tr": "Yelkenlerin yükünü al." },
+       "manoeuvre": "aufschiesser",
+       "want": "schoten-los",
+       "options": [
+        "hol-dicht-grossschot",
+        "ueber-die-fock",
+        "heiss-auf-fock"
+       ]
+      },
+      {
+       "id": "ran",
+       "kind": "state",
+       "text": { "de": "Drehe in den Wind und halte neben der Person.", "en": "Turn into the wind and stop beside the person.", "tr": "Rüzgâra dön ve kişinin yanında dur." },
+       "when": {
+        "all": [
+         {
+          "hull": "mob",
+          "max": 1.8
+         },
+         {
+          "var": "moveKn",
+          "max": 1.2
+         },
+         {
+          "var": "absTwa",
+          "max": 60
+         }
+        ]
+       },
+       "hold": 0.6,
+       "marker": "mob",
+       "retryFrom": "lee",
+       "quiet": [
+        "flapping",
+        "jib-flapping",
+        "no-go",
+        "irons",
+        "jib-back"
+       ],
+       "hint": { "de": "Drehe in den Wind und laufe aus. Fehlt Fahrt, falle kurz ab und hole die Schoten.", "en": "Turn into the wind and coast. Short of speed? Bear away briefly and sheet in.", "tr": "Rüzgâra dön ve kay. Hız azsa biraz kafayı aç ve ıskotaları al." },
+       "fails": [
+        {
+         "when": {
+          "all": [
+           {
+            "hull": "mob",
+            "max": 1.26
+           },
+           {
+            "var": "speedKn",
+            "min": 2.4
+           }
+          ]
+         },
+         "mistake": "boje-ueber-bord/zu-schnell",
+         "hold": 0.3,
+         "back": "lee"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "var": "speedKn",
+            "max": 0.35
+           },
+           {
+            "hull": "mob",
+            "min": 3.3
+           },
+           {
+            "var": "stepTime",
+            "min": 8
+           }
+          ]
+         },
+         "mistake": "aufschiesser/zu-kurz",
+         "hold": 2,
+         "back": "lee"
+        }
+       ]
+      },
+      {
+       "id": "bergen",
+       "kind": "checklist",
+       "text": { "de": "Hole die Person an Bord.", "en": "Get the person aboard.", "tr": "Kişiyi tekneye al." },
+       "items": [
+        {
+         "id": "kontakt",
+         "de": "Ansprechen und Leine geben",
+         "en": "Talk to them and pass a line",
+         "tr": "Konuş ve halat ver"
+        },
+        {
+         "id": "sichern",
+         "de": "Person am Boot sichern",
+         "en": "Secure the person to the boat",
+         "tr": "Kişiyi tekneye bağla",
+         "after": [
+          "kontakt"
+         ]
+        },
+        {
+         "id": "an-bord",
+         "de": "Über Heck oder Badeleiter bergen",
+         "en": "Recover over the stern or ladder",
+         "tr": "Kıçtan ya da merdivenden al",
+         "after": [
+          "sichern"
+         ],
+         "reply": { "de": "Person ist an Bord!", "en": "Person is aboard!", "tr": "Kişi teknede!" }
+        },
+        {
+         "id": "waerme",
+         "de": "Warm halten, bei Bedarf Notruf",
+         "en": "Keep warm, call for help if needed",
+         "tr": "Sıcak tut, gerekirse yardım çağır",
+         "after": [
+          "an-bord"
+         ]
+        }
+       ],
+       "quiet": [
+        "flapping",
+        "jib-flapping",
+        "no-go",
+        "irons",
+        "jib-back"
+       ],
+       "effectsDone": [
+        {
+         "type": "mob",
+         "clear": true
+        },
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": true,
+          "jibSide": "auto"
+         }
+        }
+       ]
+      },
+      {
+       "id": "frage-see-276",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "see-276"
+      }
+     ]
+    },
+    {
+     "id": "rueckkehr",
+     "title": { "de": "Segel bergen und einlaufen", "en": "Sails down and enter", "tr": "Yelkenleri indir ve gir" },
+     "start": {
+      "at": {
+       "x": 0,
+       "z": 150
+      },
+      "twa": 60,
+      "speed": 2.5,
+      "hoist": {
+       "main": 1,
+       "jib": 1
+      },
+      "main": 0.4,
+      "jib": 0.4,
+      "autoTrim": true,
+      "flags": {
+       "lifejackets": true
+      }
+     },
+     "steps": [
+      {
+       "id": "motor-an",
+       "kind": "checklist",
+       "text": { "de": "Motor an, bevor die Segel fallen.", "en": "Engine on before the sails come down.", "tr": "Yelkenler inmeden motor çalışsın." },
+       "items": [
+        {
+         "id": "leinen",
+         "de": "Keine Leine im Wasser?",
+         "en": "No line in the water?",
+         "tr": "Suda halat yok mu?"
+        },
+        {
+         "id": "starten",
+         "de": "Motor starten",
+         "en": "Start the engine",
+         "tr": "Motoru çalıştır",
+         "after": [
+          "leinen"
+         ],
+         "effects": [
+          {
+           "type": "set",
+           "controls": {
+            "engine": true,
+            "throttle": 0
+           }
+          }
+         ],
+         "doneWhen": {
+          "var": "engine",
+          "is": true
+         }
+        }
+       ]
+      },
+      {
+       "id": "in-den-wind",
+       "kind": "state",
+       "text": { "de": "Drehe mit Motor in den Wind.", "en": "Turn into the wind with the engine.", "tr": "Motorla rüzgâra dön." },
+       "when": {
+        "all": [
+         {
+          "var": "absTwa",
+          "max": 20
+         },
+         {
+          "var": "engine",
+          "is": true
+         }
+        ]
+       },
+       "hold": 1.5,
+       "effects": [
+        {
+         "type": "set",
+         "controls": {
+          "autoTrim": false,
+          "main": 0.8,
+          "jib": 0.6
+         }
+        }
+       ],
+       "quiet": [
+        "no-go",
+        "irons",
+        "flapping",
+        "jib-flapping",
+        "jib-back"
+       ]
+      },
+      {
+       "id": "klar",
+       "kind": "command",
+       "text": { "de": "Kündige das Segelbergen an.", "en": "Announce lowering the sails.", "tr": "Yelken indirmeyi haber ver." },
+       "manoeuvre": "segel-bergen",
+       "want": "klar-zum-segelbergen",
+       "options": [
+        "klar-zum-segelsetzen",
+        "klar-zur-halse",
+        "recht-so"
+       ],
+       "quiet": [
+        "no-go",
+        "irons",
+        "flapping",
+        "jib-flapping"
+       ]
+      },
+      {
+       "id": "fock-runter",
+       "kind": "command",
+       "text": { "de": "Welches Segel zuerst?", "en": "Which sail first?", "tr": "Önce hangi yelken?" },
+       "manoeuvre": "segel-bergen",
+       "want": "hol-nieder-fock",
+       "options": [
+        "hol-nieder-gross",
+        "heiss-auf-fock",
+        "fock-back"
+       ],
+       "quiet": [
+        "no-go",
+        "irons",
+        "flapping",
+        "jib-flapping"
+       ],
+       "wrong": {
+        "hol-nieder-gross": { "de": "Zuerst die Fock. Das Groß hält das Boot noch im Wind.", "en": "Jib first. The main still keeps the boat to the wind.", "tr": "Önce flok. Ana yelken tekneyi hâlâ rüzgârda tutar." }
+       }
+      },
+      {
+       "id": "gross-runter",
+       "kind": "command",
+       "text": { "de": "Und jetzt?", "en": "And now?", "tr": "Ya şimdi?" },
+       "manoeuvre": "segel-bergen",
+       "want": "hol-nieder-gross",
+       "options": [
+        "heiss-auf-gross",
+        "hol-nieder-fock",
+        "klar-zum-reffen"
+       ],
+       "quiet": [
+        "no-go",
+        "irons",
+        "flapping",
+        "jib-flapping"
+       ]
+      },
+      {
+       "id": "unten",
+       "kind": "state",
+       "text": { "de": "Halte im Wind, bis beide Segel unten sind.", "en": "Stay head to wind until both sails are down.", "tr": "İki yelken inene kadar rüzgârda kal." },
+       "when": {
+        "all": [
+         {
+          "var": "mainHoist",
+          "max": 0.05
+         },
+         {
+          "var": "jibHoist",
+          "max": 0.05
+         }
+        ]
+       },
+       "hold": 0,
+       "quiet": [
+        "no-go",
+        "irons",
+        "flapping",
+        "jib-flapping"
+       ]
+      },
+      {
+       "id": "fender",
+       "kind": "command",
+       "text": { "de": "Vor der Einfahrt: Was muss nach außen?", "en": "Before the entrance: what goes outside?", "tr": "Girişten önce: dışarı ne sarkıtılır?" },
+       "manoeuvre": "anlegen-motor",
+       "want": "fender-raus",
+       "options": [
+        "fender-rein",
+        "vorleine-los",
+        "klar-zur-wende"
+       ]
+      },
+      {
+       "id": "leinen-klar",
+       "kind": "checklist",
+       "text": { "de": "Leinen bereitlegen.", "en": "Get the lines ready.", "tr": "Halatları hazırla." },
+       "items": [
+        {
+         "id": "vorleine",
+         "de": "Vorleine klar am Bug",
+         "en": "Bow line ready forward",
+         "tr": "Baş halatı başta hazır"
+        },
+        {
+         "id": "achterleine",
+         "de": "Achterleine klar am Heck",
+         "en": "Stern line ready aft",
+         "tr": "Kıç halatı kıçta hazır"
+        }
+       ]
+      },
+      {
+       "id": "frage-binnen-197",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "binnen-197"
+      },
+      {
+       "id": "einlaufen",
+       "kind": "state",
+       "text": { "de": "Laufe langsam in der Mitte der Einfahrt ein.", "en": "Enter slowly through the middle of the entrance.", "tr": "Girişin ortasından yavaşça gir." },
+       "when": {
+        "all": [
+         {
+          "var": "inHarbour",
+          "is": true
+         },
+         {
+          "var": "z",
+          "max": -10
+         },
+         {
+          "var": "speedKn",
+          "max": 4
+         }
+        ]
+       },
+       "hold": 0,
+       "marker": "entrance",
+       "hintAfter": 20,
+       "hint": { "de": "Ausfahrende Boote haben am Bodensee Vorrang. Warte im Zweifel draußen.", "en": "On Lake Constance departing boats have priority. If in doubt wait outside.", "tr": "Bodensee’de çıkan tekneler önceliklidir. Emin değilsen dışarıda bekle." },
+       "fails": [
+        {
+         "when": {
+          "all": [
+           {
+            "var": "inHarbour",
+            "is": true
+           },
+           {
+            "var": "speedKn",
+            "min": 4.5
+           }
+          ]
+         },
+         "mistake": "common/hafen-zu-schnell",
+         "hold": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "anlegen",
+     "title": { "de": "Anlegen", "en": "Berth", "tr": "Yanaş" },
+     "start": {
+      "at": {
+       "x": 2,
+       "z": -12
+      },
+      "heading": 20,
+      "speed": 1.5,
+      "engine": {
+       "on": true,
+       "throttle": 0.1
+      },
+      "flags": {
+       "lifejackets": true,
+       "fenders": true
+      }
+     },
+     "steps": [
+      {
+       "id": "klar-zum-anlegen",
+       "kind": "command",
+       "text": { "de": "Kündige das Anlegen an.", "en": "Announce berthing.", "tr": "Yanaşmayı haber ver." },
+       "manoeuvre": "anlegen-motor",
+       "want": "klar-zum-anlegen",
+       "options": [
+        "klar-zum-ablegen",
+        "klar-zum-segelsetzen",
+        "recht-so"
+       ],
+       "marker": "berth:home"
+      },
+      {
+       "id": "anfahren",
+       "kind": "state",
+       "text": { "de": "Fahre langsam gegen den Wind zum Liegeplatz.", "en": "Approach the berth slowly, against the wind.", "tr": "Yere yavaşça, rüzgâra karşı yaklaş." },
+       "when": {
+        "dist": "berth:home",
+        "max": 16
+       },
+       "hold": 0,
+       "marker": "berth:home",
+       "hintAfter": 20,
+       "hint": { "de": "Spitzer Winkel, wenig Gas, immer wieder auskuppeln.", "en": "Shallow angle, little throttle, neutral again and again.", "tr": "Dar açı, az gaz, sık sık boşa al." },
+       "fails": [
+        {
+         "when": {
+          "all": [
+           {
+            "var": "wallGap",
+            "max": 10
+           },
+           {
+            "var": "speedKn",
+            "min": 3.5
+           }
+          ]
+         },
+         "mistake": "anlegen-motor/zu-schnell",
+         "hold": 0.3
+        }
+       ]
+      },
+      {
+       "id": "laengsseits",
+       "kind": "state",
+       "text": { "de": "Parallel zum Steg drehen und aufstoppen.", "en": "Turn parallel to the jetty and stop.", "tr": "İskeleye paralel dön ve dur." },
+       "when": {
+        "all": [
+         {
+          "jetty": "steg-b",
+          "max": 1.3
+         },
+         {
+          "headingNear": [
+           0,
+           180
+          ],
+          "tol": 18
+         },
+         {
+          "var": "moveKn",
+          "max": 0.7
+         }
+        ]
+       },
+       "hold": 0.8,
+       "marker": "berth:home",
+       "retryFrom": "anfahren",
+       "quiet": [
+        "hart-angestossen"
+       ],
+       "hintAfter": 12,
+       "hint": { "de": "Kurz vor dem Stillstand rückwärts, dann auskuppeln. Das Heck geht dabei nach Backbord.", "en": "A short burst astern, then neutral. The stern moves to port.", "tr": "Kısa tornistan, sonra boş. Kıç iskele yönüne kayar." },
+       "fails": [
+        {
+         "when": {
+          "var": "impact",
+          "min": 0.6
+         },
+         "mistake": "anlegen-motor/zu-schnell",
+         "hold": 0
+        }
+       ]
+      },
+      {
+       "id": "erste-fest",
+       "kind": "command",
+       "text": { "de": "Du stehst. Welche Leine hält gegen den Wind?", "en": "You are stopped. Which line holds against the wind?", "tr": "Durdun. Rüzgâra karşı hangi halat tutar?" },
+       "manoeuvre": "anlegen-motor",
+       "want": [
+        {
+         "when": {
+          "var": "absTwa",
+          "max": 90
+         },
+         "id": "vorleine-fest"
+        },
+        {
+         "id": "achterleine-fest"
+        }
+       ],
+       "options": [
+        "vorleine-fest",
+        "achterleine-fest",
+        "fender-rein",
+        "klar-zum-ablegen"
+       ],
+       "either": {
+        "var": "absTwa",
+        "min": 70,
+        "max": 110
+       },
+       "wrong": {
+        "vorleine-fest": { "de": "Der Wind kommt von achtern. Zuerst die Achterleine, sie hält das Boot.", "en": "The wind is from astern. Stern line first, it holds the boat.", "tr": "Rüzgâr arkadan. Önce kıç halatı, tekneyi o tutar." },
+        "achterleine-fest": { "de": "Der Wind kommt von vorn. Zuerst die Vorleine, sie hält das Boot.", "en": "The wind is from ahead. Bow line first, it holds the boat.", "tr": "Rüzgâr önden. Önce baş halatı, tekneyi o tutar." }
+       }
+      },
+      {
+       "id": "zweite-fest",
+       "kind": "command",
+       "text": { "de": "Jetzt die andere Leine.", "en": "Now the other line.", "tr": "Şimdi diğer halat." },
+       "manoeuvre": "anlegen-motor",
+       "want": [
+        {
+         "when": {
+          "var": "lineBow",
+          "is": true
+         },
+         "id": "achterleine-fest"
+        },
+        {
+         "id": "vorleine-fest"
+        }
+       ],
+       "options": [
+        "vorleine-los",
+        "fender-rein",
+        "recht-so"
+       ]
+      },
+      {
+       "id": "frage-basis-40",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-40"
+      }
+     ]
+    },
+    {
+     "id": "abschluss",
+     "title": { "de": "Boot verlassen", "en": "Leave the boat", "tr": "Tekneyi bırak" },
+     "start": {
+      "at": "berth:home",
+      "speed": 0,
+      "engine": {
+       "on": true
+      },
+      "flags": {
+       "lifejackets": true,
+       "fenders": true,
+       "lines": {
+        "bow": true,
+        "stern": true
+       }
+      }
+     },
+     "steps": [
+      {
+       "id": "motor-aus",
+       "kind": "checklist",
+       "text": { "de": "Motor abstellen.", "en": "Stop the engine.", "tr": "Motoru durdur." },
+       "items": [
+        {
+         "id": "leerlauf",
+         "de": "Leerlauf",
+         "en": "Neutral",
+         "tr": "Boş",
+         "effects": [
+          {
+           "type": "set",
+           "controls": {
+            "throttle": 0
+           }
+          }
+         ]
+        },
+        {
+         "id": "aus",
+         "de": "Motor aus",
+         "en": "Engine off",
+         "tr": "Motor dur",
+         "after": [
+          "leerlauf"
+         ],
+         "effects": [
+          {
+           "type": "set",
+           "controls": {
+            "engine": false
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "klarschiff",
+       "kind": "checklist",
+       "text": { "de": "Klar Schiff machen.", "en": "Tidy up and close down.", "tr": "Tekneyi topla ve kapat." },
+       "items": [
+        {
+         "id": "springs",
+         "de": "Leinen prüfen, Springs ausbringen",
+         "en": "Check lines, add springs",
+         "tr": "Halatları kontrol et, spring ver"
+        },
+        {
+         "id": "segel",
+         "de": "Segel festmachen, Persenning drauf",
+         "en": "Secure the sails, cover on",
+         "tr": "Yelkenleri bağla, örtüyü ser"
+        },
+        {
+         "id": "seeventile",
+         "de": "Seeventile schließen",
+         "en": "Close the seacocks",
+         "tr": "Deniz vanalarını kapat"
+        },
+        {
+         "id": "hauptschalter",
+         "de": "Hauptschalter aus",
+         "en": "Main switch off",
+         "tr": "Ana şalteri kapat"
+        },
+        {
+         "id": "muell",
+         "de": "Müll mitnehmen, Logbuch schreiben",
+         "en": "Take the rubbish, write the log",
+         "tr": "Çöpü al, jurnali yaz"
+        },
+        {
+         "id": "westen",
+         "de": "Westen aus, Boot abschließen",
+         "en": "Life jackets off, lock the boat",
+         "tr": "Yelekleri çıkar, tekneyi kilitle",
+         "effects": [
+          {
+           "type": "flags",
+           "flags": {
+            "lifejackets": false
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "frage-basis-60",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "basis-60"
+      },
+      {
+       "id": "frage-binnen-213",
+       "kind": "question",
+       "text": { "de": "Prüfungsfrage: Was ist richtig?", "en": "Exam question: what is right?", "tr": "Sınav sorusu: hangisi doğru?" },
+       "question": "binnen-213"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

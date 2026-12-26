@@ -1,0 +1,30 @@
+{
+  "note": "Training harbour, invented. Metres, x east, z south, origin in the middle of the entrance. Not a map of a real harbour.",
+  "basin": { "x0": -60, "x1": 60, "z0": -95, "z1": 0, "depth": 3 },
+  "entrance": { "x0": -9, "x1": 9, "z": 0 },
+  "walls": [
+    { "id": "breakwater-west", "a": [-60, 0], "b": [-9, 0], "width": 3, "kind": "breakwater" },
+    { "id": "breakwater-east", "a": [9, 0], "b": [60, 0], "width": 3, "kind": "breakwater" },
+    { "id": "mole-west", "a": [-60, 0], "b": [-60, -95], "width": 3, "kind": "breakwater" },
+    { "id": "mole-east", "a": [60, 0], "b": [60, -95], "width": 3, "kind": "breakwater" },
+    { "id": "quay", "a": [-60, -95], "b": [60, -95], "width": 3, "kind": "quay" },
+    { "id": "steg-a", "a": [-30, -95], "b": [-30, -32], "width": 2.4, "kind": "jetty" },
+    { "id": "steg-b", "a": [30, -95], "b": [30, -32], "width": 2.4, "kind": "jetty" },
+    { "id": "uebungssteg", "a": [140, -25], "b": [140, 80], "width": 3, "kind": "jetty" }
+  ],
+  "lights": [
+    { "id": "entrance-west", "at": [-9, 0], "colour": "red" },
+    { "id": "entrance-east", "at": [9, 0], "colour": "green" }
+  ],
+  "berths": {
+    "home": { "name": "Steg B, west side, alongside", "x": 27.1, "z": -46, "heading": 180, "side": "port" },
+    "practice-west": { "name": "Übungssteg, west side", "x": 136.8, "z": 55, "heading": 0, "side": "starboard" },
+    "practice-east": { "name": "Übungssteg, east side", "x": 143.2, "z": 55, "heading": 0, "side": "port" }
+  },
+  "buoys": [
+    { "id": "A", "at": [0, 260], "colour": "yellow" },
+    { "id": "B", "at": [-170, 430], "colour": "yellow" },
+    { "id": "C", "at": [170, 430], "colour": "yellow" }
+  ],
+  "shoreZ": -25
+}

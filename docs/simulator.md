@@ -1,0 +1,92 @@
+# Simulator design
+
+A 3D sailing trainer on the Bodensee at `/sim/`. Training, not a game: no score, no clock, no racing. It must be realistic. Static files, native ES modules, no build step, no network except live weather (Open-Meteo), nothing stored (no cookies, localStorage, accounts).
+
+Reference for look and feel: Poyraz (third-person view of the boat, wind dial bottom left with speed, trim gauge bottom right, goal list top right). All code and assets here are our own.
+
+## Files and owners
+
+| File | What |
+|---|---|
+| `site/sim/index.html`, `main.js`, `ui.js`, `sim.css`, `weather.js` | page, menu, instruments, input, loop (lead) |
+| `site/sim/physics.js`, `data/boats.json` | boat motion and wind, boat values |
+| `site/sim/world.js`, `data/terrain*`, `data/harbour.json` | lake, mountains, sky, water, harbour |
+| `site/sim/coach.js`, `data/manoeuvres.json`, `data/lessons.json` | coach engine, manoeuvres once as data, lessons |
+| `site/sim/dinghy.js` | training dinghy model with crew |
+| `site/models/yacht.js` | keel yacht (made by the parts trainer) |
+| `tests/*.test.mjs` | `node --test tests/` |
+
+`three` and `three/addons/` come from an import map to `/vendor/three/`. Only world.js, dinghy.js, main.js may import three. physics.js and coach.js run in Node without DOM.
+
+## Conventions
+
+- Metres, seconds, m/s internally; knots (kn) only for display. World: x east, y up, z south. North is -z. Origin: middle of the harbour entrance.
+- Headings: compass degrees 0..360, clockwise. Boat models point to -z, starboard +x, so `group.rotation.y = -heading` (radians). Boat origin: waterline midships.
+- Wind direction = where it comes FROM, compass degrees.
+- Signed angles relative to the boat (awa, twa, boom, jib, rudder): positive = starboard. awa/twa -180..180, positive when the wind comes from starboard. Heel positive = to starboard (starboard side goes down).
+- Boom positive = boom out to starboard. All angles in state are DEGREES; the model `rig.set` takes radians.
+
+## physics.js
+
+```js
+export function createWind({dir, speed, gust, shiftiness=.., seed})   // speed, gust m/s
+  // .at(x,z,t) -> {dir, speed}   smooth moving gust cells and small shifts; .set({...}) changes it live, eased
+export function createBoat(boatSettings, {x,z,heading,speed=0}) // -> boat
+boat.controls = {
+  rudder:0,        // -1..1, positive = boat turns to starboard when going ahead (tiller goes to port)
+  main:0.5,        // mainsheet 0 = fully in, 1 = fully out
+  jib:0.5,         // jib sheet 0 = in, 1 = out
+  jibSide:'auto',  // 'auto' | 'port' | 'starboard' : side the jib is sheeted to (to hold it aback)
+  mainHoist:1, jibHoist:1,   // targets 0..1, sails move there over some seconds
+  reef:0,          // 0,1,2
+  board:1,         // centreboard 0..1 down (dinghy only)
+  throttle:0,      // -1..1, works only when engine on
+  engine:false,
+  hike:'auto',     // 'auto' or -1..1
+  autoTrim:false } // physics sets main/jib to good trim itself (writes back to controls.main/jib)
+boat.step(dt, env)  // any dt up to 0.1, substeps inside
+  // env = {t, wind, current:{x,z}, depthAt(x,z), walls:[harbour walls], lines:[{id, boat:[x,z in boat frame], shore:[x,z], length}], fenders:bool}
+boat.state = { x,z,heading, speed (surge m/s), sway, yawRate, sog, cog, heel, pitch,
+  boom, jib (sheet angle), side (lee side the sail bellies to, +1 stbd / -1 port),
+  mainHoist, jibHoist, reef, rudderAngle, board, crew (-1..1 crew weight position, + = starboard),
+  tws, twd, twa, aws, awa, leeway,
+  course: 'im-wind'|'am-wind'|'halbwind'|'raumschots'|'vorm-wind', tack:'port'|'starboard' (side the wind comes from),
+  mainTrim, jibTrim: 'flapping'|'ease'|'good'|'sheet-in'|'stalled'|'backed'|'down'  // advice: what to do; 'ease' = too tight
+  mainIdeal, jibIdeal: 0..1 best sheet position now,
+  flapMain, flapJib: 0..1, rpm, engine, aground, capsized,
+  impact: speed of last wall contact this step or 0, touching: wall id or null, held: bool (made fast by lines) }
+boat.takeEvents() // -> array of {type, ...}: 'tack','gybe' ({controlled, force}), 'in-irons','impact' ({speed, wall}),'aground','capsize'
+```
+
+## world.js
+
+```js
+export async function createWorld({renderer, scene, camera, quality:'low'|'high', base:'/sim/'})
+world.update(t, dt, {windDir, windSpeed, focus:Vector3})   // waves follow wind; focus = boat
+world.setSky({hour:0..24, cloud:0..1, warning:0|40|90})    // sun, haze, clouds, storm warning lights flashing per minute
+world.waveAt(x,z,t) -> {y, nx, nz}  // same waves as drawn
+world.depthAt(x,z) -> metres of water, negative on land
+world.harbour        // parsed harbour.json
+world.addBuoy(x,z,opts), world.setMob(x,z)|clearMob()     // person in the water with life jacket
+world.overview       // canvas image + bounds for the 2D mini map: {canvas, x0,z0,x1,z1}
+world.dispose()
+```
+
+## Boat models (dinghy.js, models/yacht.js)
+
+`createDinghy()` / `createYacht()` return `{group, parts, rig, dims}`. `rig.set({boom, jib, side, main, jibOut, rudder, luff, time})`: radians, positive to starboard; `main`, `jibOut` 0 down to 1 full (reef about 0.8); `rudder` positive turns the blade to starboard, tiller the other way; `luff` 0..1 flaps the sails. `rig.harbour(bool)` shows fenders and mooring lines. The dinghy also has `rig.crew({side:-1..1, hike:0..1, count})` and `rig.board(0..1)`.
+
+## coach.js, manoeuvres.json, lessons.json
+
+```js
+export function createCoach({lesson, manoeuvres, questions})
+coach.update(dt, snapshot)  // snapshot = {t, state, controls, events, world:{...}, flags:{fenders, lines:{bow,stern}, lifejackets,...}}
+coach.command(id)           // user gave a spoken command (button or key)
+coach.answer(index)         // answer to the open exam question
+coach.action(id)            // user did a checklist action
+coach.view -> { title, steps:[{id,text:{de,en,tr},status:'todo'|'active'|'done', progress}], hint:{de,en,tr}|null, 
+                commands:[{id,de,en,tr}] choices offered now, actions:[...], question|null, log:[{who,de,en,tr}], finished, mistakes:[{de,en,tr}] }
+coach.effects() // things the sim must do now, drained: {type:'set', controls:{...}}, {type:'wind',...}, {type:'mob'}, {type:'say', who, de}, {type:'sound', ...}
+```
+
+A manoeuvre is described once in manoeuvres.json (German commands, who says them, when, what the boat must do, typical mistakes) and lessons refer to it by id. Every text has `de`, `en`, `tr`. Turkish is only shown when the page is opened at `/sim/tr`. Everything not confirmed by the instructor carries `"confirmed": false`; nothing is confirmed yet. Bodensee-only rules carry `"scope": "bodensee"`.
