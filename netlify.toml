@@ -2,3 +2,9 @@
 [build]
   publish = "site"
   command = ""
+
+# Same page with Turkish help switched on (see TR in site/app.js).
+[[redirects]]
+  from = "/tr"
+  to = "/index.html"
+  status = 200

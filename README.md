@@ -1,6 +1,6 @@
 # SBF training
 
-Theory training for the German boating licences SBF See and SBF Binnen (engine and sail). All 513 official questions by topic, with the answer and short help in English and Turkish. Tests are optional and have no clock. Nothing is stored: no accounts, sessions or saved progress.
+Theory training for the German boating licences SBF See and SBF Binnen (engine and sail). All 513 official questions by topic, with the answer and short help in English and Turkish. Tests are optional and have no clock. Turkish help shows only at `/tr`; the main address shows English. Nothing is stored: no accounts, sessions or saved progress.
 
 - `site/` is the finished website. Netlify publishes this folder, with no build step.
 - `content/topics.txt` sorts the questions into topics. `content/help/` holds the English and Turkish help, one line per question.

@@ -84,3 +84,4 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bot
 /* Netlify's free-plan badge is fixed over the bottom right corner (64px high): keep buttons and footer clear of it */
 body:has(#nl-badge-frame) .nav{padding-bottom:66px}
 body:has(#nl-badge-frame){padding-bottom:64px}
+[hidden]{display:none!important}

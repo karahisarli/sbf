@@ -6,16 +6,17 @@ const el=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[
 const CAT={basis:'Basic questions',see:'SBF See',binnen:'SBF Binnen',segeln:'SBF Binnen, sailing'};
 const FILTER={all:['All',['basis','see','binnen','segeln']],see:['SBF See',['basis','see']],binnen:['SBF Binnen',['basis','binnen']],segeln:['Sailing',['segeln']]};
 let Q,T,H,test=null;
-const ui={en:true,tr:true,filter:'all',think:false,find:''};   // kept in memory only
+const TR=/^\/tr\/?$/.test(location.pathname);   // Turkish help shows only at /tr
+const ui={en:true,tr:TR,filter:'all',think:false,find:''};   // kept in memory only
 const inSet=id=>FILTER[ui.filter][1].includes(Q.get(id).cat);
 const topicIds=t=>t.q.filter(inSet);
 const plain=s=>s.map(x=>typeof x==='string'?x:'').join(' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const inline=(seg,first)=>seg.map(x=>typeof x==='string'?x:el('span',{class:'in'},el('img',{src:x.img,alt:'Signal'})));
+const inline=(seg,first)=>seg.map(x=>typeof x==='string'?x:el('span',{class:'in'},el('img',{src:'/'+x.img,alt:'Signal'})));
 function question(seg){ // pictures after the text go below it, pictures inside a sentence stay in it
   let cut=seg.length;while(cut&&typeof seg[cut-1]!=='string')cut--;
   const pics=seg.slice(cut);
-  return[el('h2',{lang:'de'},inline(seg.slice(0,cut))),pics.length?el('div',{class:'pic'},pics.map((p,i)=>el('span',{},el('img',{src:p.img,alt:'Picture '+(i+1)+' for this question'})))):null];
+  return[el('h2',{lang:'de'},inline(seg.slice(0,cut))),pics.length?el('div',{class:'pic'},pics.map((p,i)=>el('span',{},el('img',{src:'/'+p.img,alt:'Picture '+(i+1)+' for this question'})))):null];
 }
 const option=(seg,letter,cls,tag)=>el('div',{class:'opt '+(cls||'')},el('i',{},letter),el('span',{lang:'de'},inline(seg),tag?el('span',{class:'tag',lang:'en'},tag):null));
 function help(id){
@@ -121,6 +122,7 @@ function render(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',()=>{render();app.focus({preventScroll:true})});
+if(TR){$('#tr').hidden=false;$('#helpnote').textContent='English and Turkish help'}
 for(const l of['en','tr'])$('#'+l).addEventListener('click',e=>{ui[l]=!ui[l];e.currentTarget.setAttribute('aria-pressed',String(ui[l]));if(!location.hash.startsWith('#/test')){const y=scrollY;render();scrollTo(0,y)}});
-Promise.all(['questions','topics','help'].map(n=>fetch(`data/${n}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}))).then(([q,t,h])=>{Q=new Map(q.questions.map(x=>[x.id,x]));T=t;H=h;render()}).catch(()=>app.replaceChildren(el('p',{class:'wrap'},'The questions could not be loaded. Check your connection and reload the page.')));
+Promise.all(['questions','topics','help'].map(n=>fetch(`/data/${n}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}))).then(([q,t,h])=>{Q=new Map(q.questions.map(x=>[x.id,x]));T=t;H=h;render()}).catch(()=>app.replaceChildren(el('p',{class:'wrap'},'The questions could not be loaded. Check your connection and reload the page.')));
 }
