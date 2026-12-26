@@ -24,7 +24,23 @@ for f in glob.glob(f'{R}/content/help_de/*.txt'):
     for l in open(f,encoding='utf-8'):
         if l.strip(): n,de=l.rstrip('\n').split('|'); H[f'{c}-{n}'].append(de)
 assert all(len(v)==3 for v in H.values()),'German help missing'
-for n,d in(('topics',T),('help',H)): json.dump(d,open(f'{R}/site/data/{n}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+# English questions: content/en/*.txt, number|question|a|b|c|d, with [1] for the first picture in that text
+D={i['id']:i for i in json.load(open(f'{R}/site/data/questions.json',encoding='utf-8'))['questions']}; E={}
+def seg(t,src):
+    pics=[x for x in src if not isinstance(x,str)]; out=[]; seen=[]
+    for x in re.split(r'(\[\d\])',t):
+        if re.fullmatch(r'\[\d\]',x): seen.append(int(x[1])); out.append(pics[seen[-1]-1])
+        elif x.strip(): out.append(x)
+    assert sorted(seen)==list(range(1,len(pics)+1)),t
+    return out
+for f in glob.glob(f'{R}/content/en/*.txt'):
+    c=os.path.basename(f)[:-4]
+    for l in open(f,encoding='utf-8'):
+        if l.strip():
+            n,*t=l.rstrip('\n').split('|'); k=f'{c}-{n}'; assert len(t)==5 and k not in E,k
+            E[k]=dict(q=seg(t[0],D[k]['q']),a=[seg(x,y) for x,y in zip(t[1:],D[k]['a'])])
+assert set(E)==set(q),'English questions missing'
+for n,d in(('topics',T),('help',H),('en',E)): json.dump(d,open(f'{R}/site/data/{n}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(T),'topics',len(q),'questions',len(H),'with help; missing:',[x for x in q if x not in H][:10])
 
 # parts of the yacht: content/boat.txt -> site/data/boat.json
