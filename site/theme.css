@@ -9,7 +9,7 @@
 /* Colours and type sizes for every page of the site: training, 3D boats, simulator.
    Lake at depth, white sails, one signal orange. Red and green stay reserved for lights, buoys and right/wrong. */
 :root{color-scheme:light dark;
---lake:light-dark(#0a4166,#062338);--lake2:light-dark(#062c48,#041826);--onlake:#fff;--onlake-soft:#c5dce9; /* header and hero */
+--lake:light-dark(#0a4166,#0c4c75);--lake2:light-dark(#062c48,#07304b);--onlake:#fff;--onlake-soft:#c5dce9; /* header and hero */
 --deep:light-dark(#fff,#0b1f2d);--panel:light-dark(#fff,#122c3e);        /* page and cards */
 --mid:light-dark(#e4f3f1,#143c48);--shoal:light-dark(#9ed6d2,#1b5560);     /* shallow turquoise: fills, water in drawings */
 --land:light-dark(#e9dcc0,#4b412c);
