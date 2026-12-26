@@ -1,0 +1,24 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2);unicode-range:U+100-2BA,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-ext-500-normal.woff2);unicode-range:U+100-2BA,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2);unicode-range:U+100-2BA,U+1E00-1EFF}
+@font-face{font-family:Semi;font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2)}
+@font-face{font-family:Semi;font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-ext-700-normal.woff2);unicode-range:U+100-2BA,U+1E00-1EFF}
+/* Colours and type sizes for every page of the site: training, 3D boats, simulator.
+   Lake at depth, white sails, one signal orange. Red and green stay reserved for lights, buoys and right/wrong. */
+:root{color-scheme:light dark;
+--lake:light-dark(#0a4166,#062338);--lake2:light-dark(#062c48,#041826);--onlake:#fff;--onlake-soft:#c5dce9; /* header and hero */
+--deep:light-dark(#fff,#0b1f2d);--panel:light-dark(#fff,#122c3e);        /* page and cards */
+--mid:light-dark(#e4f3f1,#143c48);--shoal:light-dark(#9ed6d2,#1b5560);     /* shallow turquoise: fills, water in drawings */
+--land:light-dark(#e9dcc0,#4b412c);
+--ink:light-dark(#0b2536,#eaf3f7);--soft:light-dark(#4a6270,#a7bfcb);--line:light-dark(#cddbe1,#2c4b5d);
+--mag:light-dark(#0b5f96,#86cbf4);--onmag:light-dark(#fff,#04202f);       /* action: buttons, links, selection */
+--wind:light-dark(#cf4710,#ff9159);--sail:#d9500f;                        /* wind and sails in the drawings */
+--windboat:light-dark(#1c7fae,#6cc4ee);
+--ok:light-dark(#e1f3e4,#123f2a);--okline:light-dark(#1c7541,#62d08d);--no:light-dark(#fde8e4,#4c1f1c);--noline:light-dark(#bd3421,#ff9a88);
+--t-s:14px;--t-m:16px;--t-l:18px;--t-xl:22px;--t-h2:24px;--t-h1:clamp(26px,2.6vw,32px);--t-hero:clamp(32px,4vw,50px); /* type sizes */
+--gut:max(5vw,16px,(100% - 1240px)/2)}                                    /* side margin: content is at most 1240px wide */
+/* the 3D boat keeps the sky and water it was tuned for */
+.boatstage{--mid:light-dark(#d5edf7,#0e3143);--shoal:light-dark(#a8d8ee,#123f55)}

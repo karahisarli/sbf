@@ -47,8 +47,9 @@ function home(){
       return;
     }
     const tries=topicIds(TRY).length;
-    if(tries)out.append(el('a',{class:'try',href:'#/learn/try'},el('span',{},el('strong',{},title(TRY)),TR?el('small',{},under(TRY)):null,el('span',{},tx('Tippe an, wer ausweicht, schalte die Lichter ein und dreh das Boot im Wind.','Tap the boat that gives way, switch on the lights, turn the boat in the wind.'))),el('b',{'aria-label':tries+tx(' Fragen',' questions')},String(tries))));
-    out.append(el('a',{class:'try',href:'#/boat'},el('span',{},el('strong',{},TR?'Die Teile des Bootes':tx('Die Teile des Bootes','Parts of the boat')),TR?el('small',{},[ui.en&&'Parts of the boat',ui.tr&&'Teknenin parçaları'].filter(Boolean).join(' · ')||'Parts of the boat'):null,el('span',{},tx('Dreh ein Boot in 3D, zoom heran und tippe Segel, Leinen und Beschläge an, um ihre Namen zu sehen.','Turn a boat in 3D, zoom in, and tap sails, lines and fittings to see their names.'))),el('b',{},'3D')));
+    const big=el('div',{class:'tries'});out.append(big);
+    if(tries)big.append(el('a',{class:'try',href:'#/learn/try'},el('span',{},el('strong',{},title(TRY)),TR?el('small',{},under(TRY)):null,el('span',{},tx('Tippe an, wer ausweicht, schalte die Lichter ein und dreh das Boot im Wind.','Tap the boat that gives way, switch on the lights, turn the boat in the wind.'))),el('b',{'aria-label':tries+tx(' Fragen',' questions')},String(tries))));
+    big.append(el('a',{class:'try',href:'#/boat'},el('span',{},el('strong',{},TR?'Die Teile des Bootes':tx('Die Teile des Bootes','Parts of the boat')),TR?el('small',{},[ui.en&&'Parts of the boat',ui.tr&&'Teknenin parçaları'].filter(Boolean).join(' · ')||'Parts of the boat'):null,el('span',{},tx('Dreh ein Boot in 3D, zoom heran und tippe Segel, Leinen und Beschläge an, um ihre Namen zu sehen.','Turn a boat in 3D, zoom in, and tap sails, lines and fittings to see their names.'))),el('b',{},'3D')));
     for(const g of new Set(T.map(t=>t.group))){
       const ts=T.filter(t=>t.group===g&&topicIds(t).length);if(!ts.length)continue;
       out.append(el('section',{class:'group'},el('h2',{},tx(g,ts[0].groupEn)),el('ul',{class:'topics'},ts.map(t=>el('li',{},el('a',{href:`#/learn/${t.id}`},el('strong',{},title(t)),TR?el('small',{},under(t)):null,el('b',{'aria-label':topicIds(t).length+tx(' Fragen',' questions')},String(topicIds(t).length))))))));
@@ -59,17 +60,8 @@ function home(){
 }
 function chart(){
   const h=el('section',{class:'hero'});
-  h.innerHTML=`<svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<path d="M560-20C500 90 640 150 610 250S700 400 660 450H1240V-20Z" fill="var(--deep)"/>
-<path d="M930-20c-30 60 40 110 100 120s90 70 200 60V-20Z" fill="var(--shoal)"/><path d="M1000-20c0 40 50 70 100 74s70 40 140 34V-20Z" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
-<path d="M840 450c10-70 90-110 180-100s130-50 220-40v140Z" fill="var(--shoal)"/><path d="M930 450c10-40 70-64 140-56s100-30 170-26v82Z" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
-<g fill="none" stroke="var(--line)" stroke-width="1.5"><path d="M700-20c-50 110 60 170 40 260s40 140 20 210"/></g>
-<g fill="var(--soft)" font-family="Barlow,sans-serif" font-size="17"><text x="700" y="80">24</text><text x="800" y="150">18</text><text x="690" y="330">31</text><text x="790" y="300">22</text><text x="1010" y="280">12</text><text x="960" y="150">9</text><text x="1150" y="230">11</text></g>
-<path d="M700 390 905 215 1130 190" fill="none" stroke="var(--mag)" stroke-width="2.5" stroke-dasharray="12 8"/>
-<g stroke="var(--ink)" stroke-width="2"><path d="m1068 142 11-24 11 24Z" fill="#1f9a55"/><path d="M1066 142h26l4 9h-34Z" fill="#1f9a55"/><rect x="1070" y="234" width="20" height="24" fill="#d6312b"/><path d="M1062 258h36l-4 9h-28Z" fill="#d6312b"/></g>
-<g class="boat"><g transform="translate(872 232) rotate(52)"><path d="M0-62C22-30 24 14 15 46H-15C-24 14-22-30 0-62Z" fill="#fff" stroke="#12313f" stroke-width="2.5"/><path d="M0-34C11-16 12 8 9 32H-9C-12 8-11-16 0-34Z" fill="#e3b96f"/><path d="M0-22Q26 8 24 48" fill="none" stroke="#a3126e" stroke-width="7" stroke-linecap="round"/><path d="M0-60Q17-40 13-18" fill="none" stroke="#a3126e" stroke-width="5" stroke-linecap="round"/><circle cy="-22" r="4" fill="#12313f"/></g></g>
-<g transform="translate(760 70) rotate(-38)" fill="var(--mag)"><path d="M-5-34H5V14H16L0 40-16 14H-5Z"/></g><text x="792" y="66" fill="var(--mag)" font-family="Barlow,sans-serif" font-weight="600" font-size="18">Wind</text></svg>`;
-  h.append(el('div',{class:'wrap'},el('h1',{},tx('Die SBF-Theorie in deinem Tempo lernen','Learn the SBF theory at your own pace')),el('p',{},tx(`${Q.size} amtliche Fragen für SBF See und SBF Binnen, mit Antwort und kurzer Erklärung. Ohne Uhr, ohne Konto.`,`${Q.size} official questions for SBF See and SBF Binnen, with the answer and a short explanation. No clock, no account.`)),el('div',{class:'row'},el('a',{class:'btn main',href:'#/learn/wind'},tx('Mit Wind und Kursen beginnen','Start with wind and courses')),el('a',{class:'btn',href:'#/boat'},tx('Boote in 3D','Boats in 3D')),el('a',{class:'btn',href:'#/test'},tx('Teste mich','Test me')))));
+  h.append(el('div',{class:'wrap'},el('div',{class:'say1'},el('h1',{},tx('Die SBF-Theorie in deinem Tempo lernen','Learn the SBF theory at your own pace')),el('p',{},tx(`${Q.size} amtliche Fragen für SBF See und SBF Binnen, mit Antwort und kurzer Erklärung. Ohne Uhr, ohne Konto.`,`${Q.size} official questions for SBF See and SBF Binnen, with the answer and a short explanation. No clock, no account.`)),el('div',{class:'row'},el('a',{class:'btn main',href:'#/learn/wind'},tx('Mit Wind und Kursen beginnen','Start with wind and courses')),el('a',{class:'btn',href:'#/boat'},tx('Boote in 3D','Boats in 3D')),el('a',{class:'btn',href:'#/test'},tx('Teste mich','Test me')))),el('img',{src:'/hero.webp',alt:'',width:625,height:1100})));
+  h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C120 14 210 14 330 32S560 50 690 30 930 14 1050 32 1160 40 1200 30V64H0Z" fill="var(--shoal)" opacity=".55"/><path d="M0 48C140 34 260 38 390 48S640 60 790 46 1040 36 1200 50V64H0Z" fill="var(--deep)"/></svg>');
   return h;
 }
 
@@ -100,7 +92,7 @@ function setup(tid){
   const note=el('p',{style:'margin:0','aria-live':'polite'}),start=el('button',{class:'main',onclick:()=>{test={ids:shuffle(pool()).slice(0,num),i:0,pick:{},order:{}};for(const id of test.ids)test.order[id]=shuffle([0,1,2,3]);location.hash='#/run'}},tx('Los geht’s','Start'));
   const count=()=>{const n=pool().length;start.disabled=!n;note.textContent=n?tx(`Du bekommst ${Math.min(n,num)} ${Math.min(n,num)>1?'Fragen':'Frage'}. Ohne Uhr. Die Antworten siehst du am Ende.`,`You get ${Math.min(n,num)} question${Math.min(n,num)>1?'s':''}. No clock. You see the answers at the end.`):tx('Dieses Thema hat keine Fragen für den gewählten Führerschein.','This topic has no questions for the licence you chose.')};
   const group=(label,items,cur,set)=>{const box=el('div',{class:'row chips'},items.map(([v,n])=>el('button',{type:'button','aria-pressed':String(v===cur),onclick:e=>{for(const b of box.children)b.setAttribute('aria-pressed',String(b===e.target));set(v);count()}},n)));return el('fieldset',{},el('legend',{},label),box)};
-  app.replaceChildren(el('div',{class:'wrap study'},el('h1',{style:'font-size:36px'},tx('Teste mich','Test me')),el('div',{class:'set'},
+  app.replaceChildren(el('div',{class:'wrap study'},el('h1',{style:'font-size:var(--t-h1)'},tx('Teste mich','Test me')),el('div',{class:'set'},
     el('div',{},el('label',{for:'topic',style:'font-weight:600;display:block;margin-bottom:8px'},tx('Thema','Topic')),sel),
     group(tx('Führerschein','Licence'),Object.entries(FILTER).map(([k,[n]])=>[k,n]),ui.filter,v=>ui.filter=v),
     group(tx('Anzahl der Fragen','Number of questions'),[[10,'10'],[20,'20'],[30,'30'],[1e9,tx('Alle','All')]],num,v=>num=v),note,el('div',{class:'row'},start,el('a',{class:'btn',href:'#/'},tx('Zurück zu den Themen','Back to topics'))))));
