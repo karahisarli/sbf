@@ -16,3 +16,13 @@ Theory training for the German boating licences SBF See and SBF Binnen (engine a
 Questions, answers and pictures come from [www.elwis.de](https://www.elwis.de) (catalogue of 1 August 2023). Their terms allow reuse if the content stays unchanged, the source is named and the use is not commercial. The fonts are Barlow, under the SIL Open Font License.
 
 The English translation of the questions and the help in all three languages are not official and have not been checked by an instructor.
+
+## Simulator
+
+A 3D sailing trainer on Lake Constance at `/sim` (German), `/en/sim` (English) and `/tr/sim` (English with Turkish help). Lessons, a guided "cold start" of a yacht and free sailing, from an invented training harbour or from Langenargen, Lindau or Konstanz. Wind comes from the lesson, from Open-Meteo or from the person. No score, no clock, nothing stored.
+
+- `site/sim/` holds the page. `docs/simulator.md` explains the parts and their interfaces.
+- Boat values are in `site/sim/data/boats.json`, manoeuvres with their commands in `manoeuvres.json`, lessons in `lessons.json`, right-of-way rules in `traffic.json`. Nothing in them has been confirmed by an instructor yet (`"confirmed": false`).
+- Tests: `node --test tests/*.test.mjs` (a few minutes; a scripted helmsman sails every lesson).
+- `tools/ports.py` and `tools/terrain.py` rebuild the ports and mountains from open data. Harbour and town data © OpenStreetMap contributors, Overture Maps Foundation (ODbL). Terrain credits are in `site/sim/world.js` and on the page.
+- Depths, buoys and the training harbour are invented. Not for navigation.

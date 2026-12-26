@@ -8,13 +8,13 @@ Reference for look and feel: Poyraz (third-person view of the boat, wind dial bo
 
 | File | What |
 |---|---|
-| `site/sim/index.html`, `main.js`, `ui.js`, `sim.css`, `weather.js` | page, menu, instruments, input, loop (lead) |
+| `site/sim/index.html`, `main.js`, `menu.js`, `hud.js`, `windview.js`, `bake.js`, `weather.js`, `lang.js`, `sim.css` | page, loop and input, menu, instruments, visible wind, live weather, language |
 | `site/sim/physics.js`, `data/boats.json` | boat motion and wind, boat values |
 | `site/sim/world.js`, `data/terrain*`, `data/harbour.json` | lake, mountains, sky, water, harbour |
 | `site/sim/coach.js`, `data/manoeuvres.json`, `data/lessons.json` | coach engine, manoeuvres once as data, lessons |
 | `site/sim/dinghy.js` | training dinghy model with crew |
 | `site/models/yacht.js` | keel yacht (made by the parts trainer) |
-| `tests/*.test.mjs` | `node --test tests/` |
+| `tests/*.test.mjs` | `node --test tests/*.test.mjs` |
 
 `three` and `three/addons/` come from an import map to `/vendor/three/`. Only world.js, dinghy.js, main.js may import three. physics.js and coach.js run in Node without DOM.
 
@@ -89,7 +89,7 @@ coach.view -> { title, steps:[{id,text:{de,en,tr},status:'todo'|'active'|'done',
 coach.effects() // things the sim must do now, drained: {type:'set', controls:{...}}, {type:'wind',...}, {type:'mob'}, {type:'say', who, de}, {type:'sound', ...}
 ```
 
-A manoeuvre is described once in manoeuvres.json (German commands, who says them, when, what the boat must do, typical mistakes) and lessons refer to it by id. Every text has `de`, `en`, `tr`. Turkish is only shown when the page is opened at `/sim/tr`. Everything not confirmed by the instructor carries `"confirmed": false`; nothing is confirmed yet. Bodensee-only rules carry `"scope": "bodensee"`.
+A manoeuvre is described once in manoeuvres.json (German commands, who says them, when, what the boat must do, typical mistakes) and lessons refer to it by id. Every text has `de`, `en`, `tr`. `/sim` shows only `de`, `/en/sim` only `en`, `/tr/sim` shows `en` with `tr` below. Everything not confirmed by the instructor carries `"confirmed": false`; nothing is confirmed yet. Bodensee-only rules carry `"scope": "bodensee"`.
 
 ## Ports (second round)
 
@@ -111,3 +111,10 @@ Levels: 0 none, 1 quiet, 2 normal, 3 busy summer weekend. Other boats also keep 
 ## traffic-models.js
 
 `createVessel(type, {seed, quality}) -> {group, set({boom, side, heel, time, speed, windSpeed}), dims}`; low triangle counts, geometry shared between vessels of a type.
+
+## Notes
+
+- Order each frame (main.js): coach.effects(), boat.step, traffic.update, coach.update, draw.
+- The clock stops while a question or a right-of-way choice is open (`view.pause`).
+- `run.track` keeps the sailed track in memory, one point a second; the chart draws it and a replay can use it later.
+- `window.sim` lets tests step the world without drawing.

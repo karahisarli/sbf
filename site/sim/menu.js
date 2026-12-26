@@ -67,7 +67,7 @@ export function createMenu(root, D, start) {
   side.addEventListener('toggle', e => { if (e.target.tagName === 'DETAILS') ui.keep = e.target.open; }, true);
   function begin() {
     note.hidden = true; const w = ui.wind === 'lesson' || ui.wind === 'live' && (!ui.live || ui.live.error) ? null : now();
-    start({ lesson: lesson(), stage: ui.tab === 'kaltstart' ? ui.stage : null, port: ui.port, boat: ui.boat, wind: w && { dir: w.dir, speed: w.speed, gust: w.gust }, hour: ui.hour, cloud: ui.wind === 'live' ? ui.live?.cloud : .3, warning: warningFor(now().gust), traffic: ui.traffic, berth: ui.berth, quality: ui.quality });
+    start({ lesson: lesson(), stage: ui.tab === 'kaltstart' ? ui.stage : null, port: ui.port, boat: ui.boat, wind: w && { dir: w.dir, speed: w.speed, gust: w.gust }, hour: ui.hour, cloud: ui.wind === 'live' ? ui.live?.cloud : .3, day: ui.wind === 'live' ? Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) : null, warning: warningFor(now().gust), traffic: ui.traffic, berth: ui.berth, quality: ui.quality });
   }
   function draw() { drawMain(); drawSide(); }
   menu.route = () => {

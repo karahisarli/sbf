@@ -67,7 +67,7 @@ async function start(o) { // o: {lesson, stage, port, boat, wind (knots) | null,
     r.traffic = createTraffic({ port, level: begin.traffic, seed: 5, depthAt: world.depthAt, wind });
     r.coach = createCoach({ lesson, manoeuvres: D.manoeuvres, questions: D.questions, common: D.lessons, harbour: port, start: begin, stage: begin.stage, boat: o.boat, dims });
     r.windView = createWindView(scene); world.setWindField(wind.at);
-    world.setSky({ hour: o.hour, cloud: o.cloud ?? .3, warning: o.warning ?? warningFor(begin.wind.gust * KN) });
+    world.setSky({ ...(o.day && { day: o.day }), hour: o.hour, cloud: o.cloud ?? .3, warning: o.warning ?? warningFor(begin.wind.gust * KN) });
     r.marker = makeMarker(); scene.add(r.marker);
     r.ratio = Math.min(devicePixelRatio || 1, o.quality === 'low' ? 1.25 : o.quality === 'medium' ? 1.5 : 2);
     resize(); hud.open(r); step(1 / 30); draw(0); busy('');
@@ -228,6 +228,8 @@ function ropes(r, g) { // mooring lines, from the deck to the jetty
 function look(r, s, g, dt) {
   const c = r.cam, cam = r.camera; let d = s.heading - c.yaw; d = ((d + 540) % 360) - 180; c.yaw += d * (dt ? 1 - Math.exp(-dt * 1.6) : 1);
   const tall = cam.aspect < .8 ? 1.45 : 1, yaw = c.yaw * RAD;
+  const mk = r.view?.marker; // a staged meeting: turn the view so that the other vessel can be seen, until the person turns it
+  if (mk?.name === 'meeting') { if (c.met == null) { c.met = true; } if (c.met === true && c.mode === 'chase') { let to = Math.atan2(mk.x - s.x, s.z - mk.z) + .28 - yaw - c.az; to = Math.atan2(Math.sin(to), Math.cos(to)); c.az += to * .07; } } else c.met = null;
   if (c.mode === 'chase') {
     const az = yaw + c.az, D = c.dist * tall; eye.set(s.x - Math.sin(az) * D * Math.cos(c.el), 1 + D * Math.sin(c.el), s.z + Math.cos(az) * D * Math.cos(c.el)); eye.y = Math.max(eye.y, r.world.waveAt(eye.x, eye.z, r.t).y + .8);
     aim.set(s.x, r.model.mast * .36, s.z);
@@ -263,7 +265,7 @@ addEventListener('keyup', e => run?.keys.delete(KEYS[e.code])); addEventListener
   v.addEventListener('pointermove', e => {
     const a = on.get(e.pointerId); if (!a || !run) return; const c = run.cam, dx = e.clientX - a[0], dy = e.clientY - a[1]; on.set(e.pointerId, [e.clientX, e.clientY]);
     if (on.size === 2) { const [p, q] = [...on.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch) zoom(pinch / d); pinch = d; return; }
-    if (c.mode === 'helm') { c.look = clamp(c.look - dx * .005, -2.8, 2.8); c.tilt = clamp(c.tilt + dy * .004, -.7, 1); } else { c.az += dx * .006; c.el = clamp(c.el + dy * .005, .02, 1.45); }
+    if (c.mode === 'helm') { c.look = clamp(c.look - dx * .005, -2.8, 2.8); c.tilt = clamp(c.tilt + dy * .004, -.7, 1); } else { if (c.met) c.met = 'mine'; c.az += dx * .006; c.el = clamp(c.el + dy * .005, .02, 1.45); }
   });
   for (const n of ['pointerup', 'pointercancel']) v.addEventListener(n, e => { on.delete(e.pointerId); pinch = 0; });
   const zoom = k => { const c = run.cam; c.dist = clamp(c.dist * k, run.dims.length * 1.1, 120); };
