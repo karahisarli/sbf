@@ -1,0 +1,213 @@
+73|KVR = collision rules (COLREGs). They apply on the high seas and all connected waters that sea-going ships can use.|KVR = denizde çatışmayı önleme kuralları. Açık denizde ve ona bağlı, deniz gemilerinin girebildiği sularda geçerlidir.
+74|The local rule wins: SeeSchStrO comes before the KVR.|Yerel kural üstündür: SeeSchStrO, KVR'den önce gelir.
+75|No licence needed without an engine, up to 11.03 kW (15 hp) with a combustion engine, or up to 7.5 kW electric.|Motorsuz, en fazla 11,03 kW (15 PS) içten yanmalı veya 7,5 kW elektrikli teknede ehliyet gerekmez.
+76|The skipper is responsible, or the person standing in for them.|Sorumlu olan kaptan veya vekilidir.
+77|Good seamanship: take precautions beyond the written rules when the situation needs it.|İyi gemicilik: durum gerektiriyorsa yazılı kuralların ötesinde önlem al.
+78|Before leaving, show everyone the safety gear and fire extinguishers, and explain how not to fall overboard. Lifejackets worn all the time help most.|Yola çıkmadan herkese güvenlik donanımını, yangın söndürücüyü ve denize düşmemeyi anlat. Sürekli can yeleği giymek en iyisidir.
+79|The last-moment manoeuvre is made by the stand-on vessel (Kurshalter), the one that normally keeps its course.|Son an manevrasını, normalde rotasını koruyan tekne (Kurshalter) yapar.
+80|When the give-way vessel alone can no longer prevent the collision.|Yol vermesi gereken tekne çatışmayı tek başına artık önleyemiyorsa.
+81|Overtaking = coming from more than 22.5° behind the beam. At night you see only its stern light.|Yetişen tekne = bordanın 22,5 dereceden fazla gerisinden gelen. Gece yalnız pupa fenerini görürsün.
+82|Unfähig = unable: something is broken, such as rudder or engine, so it cannot give way.|Unfähig = yapamaz: dümen veya motor arızası gibi bir durum var, yol veremez.
+83|Behindert = restricted: its work, such as dredging or laying cable, stops it giving way.|Behindert = kısıtlı: yaptığı iş (tarama, kablo döşeme) yüzünden yol veremez.
+84|Safe speed, sound signals, lights on, and a proper lookout.|Güvenli hız, ses işareti, fenerler açık ve iyi gözcülük.
+85|Three sets of rules: KVR, SeeSchStrO and EmsSchO.|Üç kural kitabı: KVR, SeeSchStrO ve EmsSchO.
+86|Only types approved by the BSH, or an equal approval from another EU country.|Yalnız BSH onaylı veya eşdeğer AB onaylı tipler.
+87|Shipping routes split into one-way lanes by lines or zones.|Çizgi veya bölgelerle tek yönlü şeritlere ayrılmış gemi yolları.
+88|Follow the lane's direction and keep to the right of the separation line or zone.|Şeridin yönünde, ayırma çizgisinin sağında git.
+89|In sight = you can see each other with your eyes. Radar does not count.|Görüş içinde = birbirini gözle görebilmek. Radar sayılmaz.
+90|Slow enough for the traffic and visibility, so you can stop at any time.|Trafiğe ve görüşe uygun, her an durabilecek hız.
+91|One white masthead light plus sidelights and a stern light: motor vessel under 50 m.|Tek beyaz silyon feneri, borda ve pupa fenerleri: 50 metreden kısa motorlu gemi.
+92|Two white masthead lights, the rear one higher: motor vessel of 50 m or more.|İki beyaz silyon feneri, arkadaki daha yüksek: 50 metre ve üstü motorlu gemi.
+93|Red-white-red = restricted. Two masthead lights in a line = tow of 200 m or less. Yellow over the stern light = towing.|Kırmızı-beyaz-kırmızı = kısıtlı. Dikey iki silyon = 200 metreye kadar yedek. Pupada sarı = çekiyor.
+94|As before, but three masthead lights in a line: the tow is longer than 200 m.|Aynısı, ama dikey üç silyon feneri: yedek 200 metreden uzun.
+95|A towed vessel has no engine lights: only red, green and the white stern light.|Çekilen teknede silyon yoktur: yalnız kırmızı, yeşil ve beyaz pupa feneri.
+96|A black diamond on every vessel means the tow is longer than 200 m.|Her teknede siyah eşkenar dörtgen: yedek 200 metreden uzun.
+97|Two red lights, one above the other: not under command. No sidelights: it is not moving through the water.|Üst üste iki kırmızı: kumanda altında değil. Borda feneri yok: su üstünde yol almıyor.
+98|Two red lights plus sidelights and stern light: not under command, but still moving.|İki kırmızı ve borda, pupa fenerleri: kumanda altında değil ama yol alıyor.
+99|Two black balls: the day version of two red lights. Not under command.|İki siyah küre: iki kırmızının gündüz hâli. Kumanda altında değil.
+100|Two red all-round lights and nothing else, because it is not moving.|Yalnız üst üste iki kırmızı, çünkü yol almıyor.
+101|Two red all-round lights plus sidelights and stern light, because it is moving.|İki kırmızı, ayrıca borda ve pupa fenerleri, çünkü yol alıyor.
+102|Red-white-red: restricted in its ability to manoeuvre.|Kırmızı-beyaz-kırmızı: manevrası kısıtlı.
+103|Red-white-red with sidelights = moving. Two masthead lights = 50 m or more.|Kırmızı-beyaz-kırmızı ve borda fenerleri = yol alıyor. İki silyon = 50 metre ve üstü.
+104|Ball, diamond, ball: the day version of red-white-red. Restricted.|Küre, dörtgen, küre: kırmızı-beyaz-kırmızının gündüz hâli. Kısıtlı.
+105|Two red lights plus one anchor light: aground, under 50 m.|İki kırmızı ve bir demir feneri: karaya oturmuş, 50 metreden kısa.
+106|Three black balls: aground.|Üç siyah küre: karaya oturmuş.
+107|Two red lights plus two anchor lights: aground, 50 m or more.|İki kırmızı ve iki demir feneri: karaya oturmuş, 50 metre ve üstü.
+108|Three red lights in a line: constrained by its deep draught. Two masthead lights: 50 m or more.|Dikey üç kırmızı: su çekimi yüzünden kısıtlı. İki silyon: 50 metre ve üstü.
+109|Black cylinder: constrained by its deep draught.|Siyah silindir: su çekimi yüzünden kısıtlı.
+110|Green over white: trawler pulling a net. The extra masthead light: 50 m or more.|Yeşil üstte, beyaz altta: trol çeken balıkçı. Ek silyon: 50 metre ve üstü.
+111|Red over white: fishing, but not trawling.|Kırmızı üstte, beyaz altta: balık avlıyor ama trol çekmiyor.
+112|Two black cones with points together: fishing.|Uçları birbirine bakan iki siyah koni: balık avlıyor.
+113|Only sidelights and stern light, no masthead light: sailing, rowing or being towed.|Yalnız borda ve pupa feneri, silyon yok: yelkenli, kürekli veya çekilen tekne.
+114|Anchored, under 50 m: one white all-round light.|Demirli, 50 metreden kısa: her yönden görünen tek beyaz fener.
+115|Two anchor lights and a lit deck: anchored, 100 m or more.|İki demir feneri ve aydınlatılmış güverte: demirli, 100 metre ve üstü.
+116|Fog, one long tone every two minutes: motor vessel moving through the water.|Siste iki dakikada bir uzun düdük: yol alan motorlu gemi.
+117|Fog, two long tones: motor vessel under way but stopped.|Siste iki uzun düdük: seyirde ama durmuş motorlu gemi.
+118|Fog, long-short-short: everyone who has trouble giving way, including sailing vessels.|Siste uzun-kısa-kısa: yol vermesi zor olan herkes, yelkenliler de.
+119|Fog, long-short-short-short: the last crewed vessel of a tow.|Siste uzun-kısa-kısa-kısa: yedekteki son mürettebatlı tekne.
+120|Sailing in fog, 12 m or more: long-short-short every two minutes.|Siste yelkenli, 12 metre ve üstü: iki dakikada bir uzun-kısa-kısa.
+121|Under 12 m: any strong sound at least every two minutes that cannot be confused with the others.|12 metreden kısa: en az iki dakikada bir, diğerleriyle karışmayan güçlü bir ses.
+122|Fast bell for 5 seconds every minute: anchored, under 100 m.|Dakikada bir 5 saniye hızlı çan: demirli, 100 metreden kısa.
+123|Bell, then gong: anchored, 100 m or more. Long ships need two sounds.|Önce çan, sonra gong: demirli, 100 metre ve üstü.
+124|At anchor in fog you may also give short-long-short: "I am here".|Siste demirliyken kısa-uzun-kısa verebilirsin: "Buradayım".
+125|The other boat gets closer and its bearing stays the same: collision course.|Diğer tekne yaklaşıyor ve kerterizi değişmiyorsa: çatışma rotası.
+126|Same tack: the windward boat gives way to the leeward boat.|Aynı kontrada: rüzgâr üstündeki, rüzgâr altındakine yol verir.
+127|Head-on under engine: both turn to starboard.|Motorla karşı karşıya: ikisi de sancağa döner.
+128|Engine gives way to sail.|Motorlu, yelkenliye yol verir.
+129|You can manoeuvre and the other cannot, so you give way.|Sen manevra yapabiliyorsun, o yapamıyor: sen yol ver.
+130|Its work restricts it, so you give way.|İşi yüzünden kısıtlı: sen yol ver.
+131|Engine gives way to a fishing vessel.|Motorlu, balık avlayan tekneye yol verir.
+132|Sail also gives way to a fishing vessel.|Yelkenli de balık avlayan tekneye yol verir.
+133|The black cylinder means deep draught. Do not get in its way.|Siyah silindir: su çekimi fazla. Yolunu kapatma.
+134|Three red lights mean deep draught. Do not get in its way.|Üç kırmızı ışık: su çekimi fazla. Yolunu kapatma.
+135|The stand-on vessel keeps its course and speed and watches the other closely.|Yol hakkı olan, rotasını ve hızını korur, diğerini dikkatle izler.
+136|Give way early, clearly and with a big enough change.|Erken, belirgin ve yeterince büyük bir manevrayla yol ver.
+137|Whoever overtakes gives way, sailing boats too.|Yetişen yol verir, yelkenli de olsa.
+138|Fog signal ahead: answer with your own signal, slow down to just steerable, and stop if needed.|Önden sis işareti gelirse: sen de işaret ver, dümen dinleyecek kadar yavaşla, gerekirse dur.
+139|Give at least five short tones, then make the last-moment manoeuvre in the way that best avoids a crash.|En az beş kısa düdük çal, sonra çatışmayı en iyi önleyen son an manevrasını yap.
+140|Five short tones: "Watch out, you must give way!"|Beş kısa düdük: "Dikkat, yol vermen gerekiyor!"
+141|Short-long-short: an anchored vessel warns that you are too close.|Kısa-uzun-kısa: demirli tekne fazla yaklaştığını bildiriyor.
+142|Go with the lane, stay clear of the separation zone, join at the ends, or at a small angle from the side.|Şerit yönünde git, ayırma bölgesinden uzak dur, uçlardan veya yandan küçük açıyla gir.
+143|Avoid crossing. If you must, point the keel at a right angle to the traffic, even if the current pushes you.|Geçmekten kaçın. Gerekiyorsa akıntı itse bile omurganı trafiğe dik tut.
+144|In the KVR.|KVR içinde.
+145|The normal rule still applies: the other motor vessel comes from starboard, so you give way.|Normal kural geçerli: diğeri sancaktan geliyor, sen yol verirsin.
+146|A sailing boat crossing must not hinder a motor vessel in the lane.|Geçen yelkenli, şeritteki motorlu gemiyi engelleyemez.
+147|Boats under 20 m and sailing boats must not hinder a motor vessel in the lane.|20 metreden kısa tekneler ve yelkenliler şeritteki motorlu gemiyi engelleyemez.
+148|Ball-diamond-ball = working dredger. Two balls: blocked side. Two diamonds: pass here.|Küre-dörtgen-küre = çalışan tarama gemisi. İki küre: kapalı taraf. İki dörtgen: buradan geç.
+149|Red-white-red with sidelights: a dredger that is moving. It does not block traffic. Pass on the side that is to the right in the direction of travel.|Kırmızı-beyaz-kırmızı ve borda fenerleri: yol alan tarama gemisi, trafiği engellemiyor. Seyir yönünde sağda kalan taraftan geç.
+150|Working and not moving. Two red lights: blocked side. Two green lights: pass here.|Çalışıyor, yol almıyor. İki kırmızı: kapalı taraf. İki yeşil: buradan geç.
+151|Red flag by day, red light by night: dangerous cargo. Keep away, no smoking, no open fire.|Gündüz kırmızı bayrak, gece kırmızı ışık: tehlikeli yük. Uzak dur, sigara ve ateş yasak.
+152|In the SeeSchStrO and the EmsSchO.|SeeSchStrO ve EmsSchO içinde.
+153|The GDWS notices: they hold the local rules for each waterway.|GDWS duyuruları: her su yolu için yerel kurallar.
+154|Blue flashing light: police or another public service on a call. It may break the traffic rules.|Mavi çakar: görevdeki polis veya kamu teknesi. Trafik kurallarından sapabilir.
+155|White star shells: army, federal police or target towing during exercises. Keep clear.|Beyaz yıldızlı fişek: ordu, federal polis veya hedef çeken tekne tatbikatta. Uzak dur.
+156|The fairway is the water between the side marks. Inland of river mouths it also includes unmarked water used by through traffic.|Fahrwasser, yan işaretler arasındaki sudur. Nehir ağzının içinde, geçiş trafiğinin kullandığı işaretsiz su da sayılır.
+157|Coming in from the sea, it is the side on your right.|Denizden gelirken sağında kalan taraf.
+158|If you have a VHF radio, you must listen to the traffic centre and take its information into account.|VHF telsizin varsa trafik merkezini dinlemek ve verdiği bilgiyi dikkate almak zorundasın.
+159|One white all-round light is enough for a small sailing or rowing boat that cannot carry the normal lights.|Normal fenerleri taşıyamayan küçük yelkenli veya kürekli için tek beyaz fener yeter.
+160|A small motor boat without the right lights must not run at night or in poor visibility, except in an emergency.|Fenerleri olmayan küçük motorlu tekne, acil durum dışında gece ve kötü görüşte gidemez.
+161|One long tone: "Attention, I am coming in".|Bir uzun düdük: "Dikkat, giriyorum".
+162|One long and four short tones, twice: general danger signal.|Bir uzun ve dört kısa, iki kez: genel tehlike işareti.
+163|Two groups of one long and four short tones.|Bir uzun ve dört kısa düdükten iki grup.
+164|When you endanger another vessel, or it endangers you.|Sen başka bir tekneyi, ya da o seni tehlikeye atıyorsa.
+165|Traffic that follows the fairway has priority. Joining, crossing, turning or leaving your anchor or berth: you wait.|Seyir yolunu izleyen önceliklidir. Giren, geçen, dönen veya yerinden ayrılan bekler.
+166|Sailing boats crossing the fairway use the normal rules between themselves, as long as they do not endanger or hinder priority traffic.|Seyir yolunu izlemeyen yelkenliler kendi aralarında normal kuralları uygular, ama öncelikli trafiği engelleyemez.
+167|Outside the fairway: the KVR.|Seyir yolunun dışında: KVR.
+168|Narrow places, blind bends, locks, stretches with a no-overtaking sign, and near cable ferries that are moving.|Dar yerler, kör dönemeçler, kilitler, yasak tabelalı bölümler ve hareketli kablolu feribotların yakını.
+169|Outside the fairway unless forbidden. Inside it only where announced or marked with blue signs.|Yasak değilse seyir yolunun dışında. İçinde yalnız duyurulan veya mavi tabelalı yerlerde.
+170|Water-ski boats, jet skis and windsurfers give way.|Su kayağı tekneleri, jet skiler ve rüzgâr sörfçüleri yol verir.
+171|No anchoring in the fairway, narrow places and bends, near harbours, locks and ferries, and within 300 m of wrecks, floating equipment and no-anchor signs.|Seyir yolunda, dar yer ve dönemeçlerde, liman, kilit ve feribot yakınında, batık ve yasak işaretlerine 300 metreden yakın demirlenmez.
+172|Tell the waterway police authority, with the position if you can.|Gemi trafik polisi makamına haber ver, mümkünse konumu bildir.
+173|Kiel Canal locks: pleasure craft may enter on an interrupted white light.|Kiel Kanalı kilitleri: kesintili beyaz ışıkta gezi tekneleri girebilir.
+174|In the canal section of the SeeSchStrO and the notices of the GDWS.|SeeSchStrO'nun kanal bölümü ve GDWS duyuruları.
+175|Three interrupted red lights: nobody may leave the siding. Wait until the signal ends.|Üç kesintili kırmızı: kimse cep bölgesinden çıkamaz. İşaretin bitmesini bekle.
+176|Speed limit in km/h through the water. On the Kiel Canal it is measured over the ground.|Suya göre km/s hız sınırı. Kiel Kanalı'nda yere göre ölçülür.
+177|Red board by day, white-red-white lights by night: installation that needs protection.|Gündüz kırmızı levha, gece beyaz-kırmızı-beyaz: korunması gereken tesis.
+178|Four short tones: the bridge or lock cannot open for now. Stop and wait.|Dört kısa düdük: köprü veya kilit şimdilik açılamıyor. Dur ve bekle.
+179|Yellow X on a post: bathing area, at most 8 km/h within 500 m of the shore.|Direkte sarı X: yüzme alanı, kıyıya 500 metre içinde en çok 8 km/s.
+180|White buoy with yellow cross stripes: bathing area, closed to motor boats and jet skis.|Sarı çapraz bantlı beyaz şamandıra: yüzme alanı, motorlulara ve jet skilere kapalı.
+181|4.3 knots is the same as 8 km/h.|4,3 knot, 8 km/s ile aynıdır.
+182|Yellow buoy: a special area or place. The chart tells you what it is.|Sarı şamandıra: özel bölge veya yer. Ne olduğu haritada yazar.
+183|By fixed day and night signals set out in the restricted areas regulation.|Yasak bölge yönetmeliğinde belirlenen gündüz ve gece işaretlerinden.
+184|Yellow with red: Sperrgebiet, no entry.|Sarı ve kırmızı: Sperrgebiet, girmek yasak.
+185|Yellow and black flag "L": stop.|Sarı-siyah "L" bayrağı: dur.
+186|Short-long-short-short is the letter L: the police order you to stop.|Kısa-uzun-kısa-kısa, L harfidir: polis durmanı istiyor.
+187|Ball over two cones, or red-green-white: permanently closed. Do not go on.|Küre ve iki koni, veya kırmızı-yeşil-beyaz: sürekli kapalı. Devam etme.
+188|Three long tones, repeated: waterway closed. Do not go on.|Tekrarlanan üç uzun düdük: su yolu kapalı. Devam etme.
+189|Two balls over a cone, or red-red-green: unusual obstruction.|İki küre ve bir koni, veya kırmızı-kırmızı-yeşil: olağan dışı engel.
+190|Red and white stripes with a red ball: middle of the shipping channel, safe water.|Kırmızı-beyaz çizgili, tepesinde kırmızı küre: yolun ortası, emniyetli su.
+191|Broom tied with the twigs pointing down: starboard side.|Dalları aşağı bakan süpürge: sancak tarafı.
+192|Broom with the twigs pointing up, or a small tree: port side.|Dalları yukarı bakan süpürge veya küçük ağaç: iskele tarafı.
+193|Green, pointed: starboard side when coming from the sea.|Yeşil, sivri: denizden gelirken sancak tarafı.
+194|Red, flat top: port side when coming from the sea.|Kırmızı, küt: denizden gelirken iskele tarafı.
+195|Green with a red band: starboard side of the main fairway, port side of the branch.|Kırmızı kuşaklı yeşil: ana yolun sancak, ayrılan yolun iskele tarafı.
+196|Red with a green band: port side of the main fairway, starboard side of the branch.|Yeşil kuşaklı kırmızı: ana yolun iskele, ayrılan yolun sancak tarafı.
+197|Oc = occulting, (2) = groups of two, R = red, Whis = whistle buoy.|Oc = husuflu, (2) = ikişerli grup, R = kırmızı, Whis = düdüklü şamandıra.
+198|Starboard side = green light.|Sancak tarafı = yeşil ışık.
+199|Port side = red light.|İskele tarafı = kırmızı ışık.
+200|North: both cones point up, black over yellow. Pass north of it.|Kuzey: iki koni de yukarı bakar, üst siyah, alt sarı. Kuzeyinden geç.
+201|East: cones point apart, black-yellow-black. Pass east of it.|Doğu: konilerin uçları zıt yönde, siyah-sarı-siyah. Doğusundan geç.
+202|South: both cones point down, yellow over black. Pass south of it.|Güney: iki koni de aşağı bakar, üst sarı, alt siyah. Güneyinden geç.
+203|West: cones point together, like a wine glass, yellow-black-yellow. Pass west of it.|Batı: uçlar birbirine bakar, kadeh gibi, sarı-siyah-sarı. Batısından geç.
+204|Quick flashes without a break: north, 12 on a clock.|Kesintisiz hızlı çakar: kuzey, saatte 12.
+205|Groups of 3 flashes: east, 3 on a clock.|Üçlü çakar grubu: doğu, saatte 3.
+206|6 flashes plus one long flash: south, 6 on a clock.|6 çakar ve bir uzun çakar: güney, saatte 6.
+207|Groups of 9 flashes: west, 9 on a clock.|Dokuzlu çakar grubu: batı, saatte 9.
+208|Two black balls, black-red-black: a single danger. You can pass on any side.|İki siyah küre, siyah-kırmızı-siyah: tek tehlike. Her taraftan geçilebilir.
+209|Two flashes for two balls: a single danger. You can pass on any side.|İki çakar, iki küre: tek tehlike. Her taraftan geçilebilir.
+210|A light with coloured sectors that marks a fairway.|Seyir yolunu gösteren renkli sektörlü fener.
+211|Stay on the right-hand side of the white sector, seen in your direction.|Gidiş yönüne göre beyaz sektörün sağ tarafında kal.
+212|Two lights, one low and one high. Keep them in line, one above the other.|Biri alçak biri yüksek iki fener. Üst üste gelecek şekilde tut.
+213|A sector light at the side that tells you where to change course.|Rota değiştirilecek yeri gösteren sektörlü fener.
+214|Change course when you go from the announcing sector into the course-change sector.|Uyarı sektöründen rota değiştirme sektörüne geçince dön.
+215|Occulting: longer light than dark.|Husuflu: ışık süresi karanlıktan uzun.
+216|In the charts of the BSH.|BSH deniz haritalarında.
+217|Also in the charts of the BSH.|Yine BSH deniz haritalarında.
+218|So the seals are not disturbed or driven away.|Foklar rahatsız edilmesin ve kaçmasın diye.
+219|300 to 500 metres.|300 ila 500 metre.
+220|Blink: a long flash of at least 2 seconds.|Blink: en az 2 saniyelik uzun çakar.
+221|Blitz: a short flash of less than 2 seconds.|Blitz: 2 saniyeden kısa çakar.
+222|Funkel: quick flashes, 50 to 60 a minute.|Funkel: hızlı çakar, dakikada 50-60.
+223|Isophase: light and dark last equally long.|Eşit aralıklı: ışık ve karanlık aynı uzunlukta.
+224|The time from the start of one pattern to the start of the next.|Bir düzenin başından sonraki aynı düzenin başına kadar geçen süre.
+225|Follow the local access rules.|Yerel seyir kurallarına uy.
+226|No-go areas, restrictions, speed limits and special rules for water sports.|Giriş yasakları, sınırlamalar, hız sınırları ve su sporları için özel kurallar.
+227|Only certain water sports equipment.|Yalnız belirli su sporu araçları.
+228|Marked fast lanes for commercial traffic.|Ticari trafik için belirlenmiş hızlı koridorlar.
+229|12 knots over the ground, unless another limit is given.|Başka sınır yoksa yere göre 12 knot.
+230|Collect all waste, oil and fuel on board and hand it in ashore.|Bütün atık, yağ ve yakıtı teknede topla, karada teslim et.
+231|Charts, list of lights, sea handbooks, tide tables and the small-craft radio guide.|Haritalar, fener kitabı, deniz kılavuzları, gelgit cetvelleri ve telsiz kılavuzu.
+232|NfS and BfS report changes: buoys, lights, wrecks, shallows.|NfS ve BfS değişiklikleri bildirir: şamandıra, fener, batık, sığlık.
+233|Wind against tide makes short, steep, breaking waves.|Rüzgâr akıntıya karşıysa kısa, dik ve kırılan dalgalar oluşur.
+234|In the sea and harbour handbooks.|Deniz ve liman kılavuzlarında.
+235|Check that it is corrected up to date.|Güncel düzeltmelerin yapılmış olduğunu kontrol et.
+236|Metres and decimetres.|Metre ve desimetre.
+237|In INT 1, also called Karte 1: the key to all chart symbols.|INT 1 veya Karte 1: bütün harita işaretlerinin açıklaması.
+238|List of lights, sea handbook and charts.|Fener kitabı, deniz kılavuzu ve haritalar.
+239|At the left or right edge, level with your position. Never at the top or bottom.|Sol veya sağ kenardan, bulunduğun enlem hizasında. Üst veya alttan asla.
+240|One minute of arc on a great circle: 1,852 m.|Büyük dairede bir yay dakikası: 1.852 m.
+241|Knots = nautical miles per hour.|Knot = saatte deniz mili.
+242|From the deviation table made for this boat.|Bu tekne için hazırlanmış sapma tablosundan.
+243|Taking a bearing: measuring the direction to a known fixed object.|Kerteriz almak: bilinen sabit bir cismin yönünü ölçmek.
+244|Take a bearing on a known object and draw the true bearing in the chart.|Bilinen bir cisme kerteriz al, hakiki kerterizi haritaya çiz.
+245|How far and in which direction the current moves you over the ground.|Akıntının tekneyi yere göre hangi yöne ve ne kadar sürüklediği.
+246|How far and in which direction the wind moves you over the ground.|Rüzgârın tekneyi yere göre hangi yöne ve ne kadar sürüklediği.
+247|The position you work out from course, distance and expected influences such as current and wind.|Rota, mesafe, akıntı ve rüzgâr gibi etkilerden hesaplanan mevki.
+248|The lubber line must be parallel to the keel. Easy to read, and away from magnetic things.|Pruva çizgisi omurgaya paralel olmalı. Kolay okunmalı ve manyetik şeylerden uzak durmalı.
+249|Ebbe: the water falls, from high to low water.|Ebbe: su yükseğinden alçağına iner.
+250|Flut: the water rises, from low to high water.|Flut: su alçağından yükseğine çıkar.
+251|Tide: from one low water to the next.|Tide: bir alçak sudan sonrakine kadar.
+252|Low water: the lowest point, when falling turns to rising.|Alçak su: inişin yükselişe döndüğü en alçak nokta.
+253|High water: the highest point, when rising turns to falling.|Yüksek su: yükselişin inişe döndüğü en yüksek nokta.
+254|The difference in height between high and low water.|Yüksek ve alçak su arasındaki yükseklik farkı.
+255|In the BSH tide tables or tide calendar.|BSH gelgit cetveli veya takviminde.
+256|At least two or three wave lengths, so it does not jerk.|En az iki veya üç dalga boyu, böylece halat silkinmez.
+257|Match the line to the waves, tow no faster than the towed boat's own hull speed, and avoid jerks.|Halatı dalgaya göre ayarla, çekilen teknenin kendi hızını aşma, silkinmeyi önle.
+258|A sea anchor over the bow holds the boat into the wind.|Baştan atılan deniz demiri tekneyi rüzgâra karşı tutar.
+259|To avoid damage from hitting the waves.|Dalgalara çarpıp hasar almamak için.
+260|The shaft points to where the wind comes from: north-west. One and a half feathers = 3 Bft. Empty circle = no clouds.|Çubuk rüzgârın geldiği yönü gösterir: kuzeybatı. Bir buçuk tüy = 3 Bft. Boş daire = bulutsuz.
+261|Wind strength from 0 to 12 and what the sea looks like.|0'dan 12'ye rüzgâr kuvveti ve denizdeki etkisi.
+262|With isobars, in hectopascal (hPa).|İzobarlarla, hektopaskal (hPa) olarak.
+263|Fast falling pressure: strong wind or storm.|Hızla düşen basınç: kuvvetli rüzgâr veya fırtına.
+264|Isobars join places with the same air pressure.|İzobarlar aynı basınçtaki yerleri birleştirir.
+265|H = high: the pressure is highest in the middle.|H = yüksek basınç: basınç ortada en yüksektir.
+266|T = Tief, low: the pressure is lowest in the middle, with a warm and a cold front.|T = Tief, alçak basınç: ortada en düşük, sıcak ve soğuk cepheyle.
+267|Strong wind warning: 6 and 7 Bft.|Kuvvetli rüzgâr uyarısı: 6 ve 7 Bft.
+268|Storm warning: 8 Bft and more.|Fırtına uyarısı: 8 Bft ve üstü.
+269|Frischer Wind = 5 Bft.|Frischer Wind = 5 Bft.
+270|10 = severe storm, 11 = violent storm, 12 = hurricane force.|10 = kuvvetli fırtına, 11 = çok şiddetli fırtına, 12 = kasırga.
+271|No radar in fog: leave the fairway and anchor in shallow water. If that is impossible, keep far right.|Siste radar yoksa: seyir yolundan çık, sığ suda demirle. Olmuyorsa en sağdan git.
+272|To avoid collisions.|Çatışmayı önlemek için.
+273|Ship data, fixed and changing, and voyage data.|Sabit ve değişken gemi bilgileri ve sefer bilgileri.
+274|Use all navigation equipment, make yourself visible with radar reflector or AIS, and listen to radar advice on VHF.|Bütün seyir aletlerini kullan, radar reflektörü veya AIS ile görünür ol, VHF'den radar bilgisini dinle.
+275|Close all openings, tie down loose things, lifejackets on, safety gear ready, and go to a sheltered harbour if needed.|Bütün açıklıkları kapat, eşyayı bağla, can yeleği giy, donanımı hazırla, gerekirse korunaklı limana gir.
+276|A line, rescue sling, net, tackle, ladder or the boom.|Halat, kurtarma ilmeği, ağ, palanga, merdiven veya bumba.
+277|Stay with the boat and together, save your strength, and attract attention.|Teknede ve bir arada kal, gücünü koru, dikkat çek.
+278|Rig safety lines, wear a harness and clip on.|Can halatlarını ger, emniyet kemeri tak ve kancala.
+279|Red rocket or hand flare, continuous fog signal, SOS, MAYDAY by radio, raising and lowering your arms, flags NC, EPIRB, DSC, radar transponder.|Kırmızı roket veya el maytabı, sürekli sis işareti, SOS, telsizle MAYDAY, kolları kaldırıp indirmek, NC bayrakları, EPIRB, DSC, radar transponderi.
+280|Flags N and C: vessel in distress.|N ve C bayrakları: tehlikede olan tekne.
+281|A fog signal that does not stop: distress.|Durmadan çalan sis işareti: tehlike.
+282|Short x3, long x3, short x3 = SOS.|Üç kısa, üç uzun, üç kısa = SOS.
+283|Red star rocket: distress.|Kırmızı yıldızlı roket: tehlike.
+284|N over C: distress.|Üstte N, altta C: tehlike.
+285|A ball above or below a square flag: distress.|Kare bayrağın üstünde veya altında küre: tehlike.

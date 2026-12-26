@@ -1,0 +1,181 @@
+73|Inland licence for boats under 20 m: needed above 11.03 kW (15 hp) with a combustion engine, or above 7.5 kW electric.|20 metreden kısa tekneler için iç su ehliyeti: 11,03 kW (15 PS) üstü içten yanmalı veya 7,5 kW üstü elektrikli teknede gerekir.
+74|On federal inland waterways.|Federal iç su yollarında.
+75|It must be taken away if you are no longer fit or no longer reliable.|Sağlık açısından uygun değilsen veya güvenilir değilsen geri alınır.
+76|Do not endanger people, damage boats or banks, block traffic or harm nature.|İnsanı tehlikeye atma, tekneye ve kıyıya zarar verme, trafiği ve doğayı bozma.
+77|Only to avoid immediate danger to yourself or others.|Yalnız kendin veya başkaları için yakın tehlikeyi önlemek üzere.
+78|At least 16 years old.|En az 16 yaşında.
+79|On the Rhine you also need the inland licence for motor boats, or an equal certificate.|Ren'de de motorlu tekneler için iç su ehliyeti veya eşdeğeri gerekir.
+80|The person steering for you must be at least 16 and fit to do it.|Dümeni verdiğin kişi en az 16 yaşında ve buna uygun olmalıdır.
+81|From the waterways administration, www.elwis.de and the water police.|Su yolları idaresinden, www.elwis.de'den ve su polisinden.
+82|The person steering must hear, see all round, and pass on information and orders.|Dümenci duyabilmeli, her yönü görebilmeli, bilgi ve talimat alıp verebilmelidir.
+83|Boats shorter than 20 m, without rudder and bowsprit.|Dümen ve cıvadra hariç 20 metreden kısa tekneler.
+84|BinSchStrO for inland waterways, RheinSchPV for the Rhine.|İç sular için BinSchStrO, Ren için RheinSchPV.
+85|Mosel and Danube each have their own police regulation.|Mosel ve Tuna'nın kendi yönetmelikleri vardır.
+86|Jet skis and water-skiing each have their own regulation.|Jet ski ve su kayağının kendi yönetmelikleri vardır.
+87|Report the exact place to the waterways administration or the water police, because it is a hazard for others.|Tam yeri su yolları idaresine veya su polisine bildir; başkaları için de tehlikedir.
+88|Fahrwasser: the part of the waterway that through traffic really uses.|Fahrwasser: geçiş trafiğinin gerçekte kullandığı bölüm.
+89|Fahrrinne: the part kept at a certain width and depth.|Fahrrinne: belirli genişlik ve derinlikte tutulan bölüm.
+90|By inland waterway radio, broadcast radio, TV and internet.|İç su telsizi, radyo, televizyon ve internet ile.
+91|At the water gauge (Pegel) and the high-water marks.|Su seviye göstergesinde (Pegel) ve taşkın işaretlerinde.
+92|Mark I: slower speed, and no travel without a VHF radio.|İşaret I: hız sınırı, telsizi olmayan tekneye yasak.
+93|Mark II: all traffic stops.|İşaret II: bütün trafik durur.
+94|From the source to the mouth: look downstream to find left and right bank.|Kaynaktan ağza doğru: sağ ve sol kıyı için akıntı yönüne bak.
+95|"Zu Berg" = upstream, towards the source.|"Zu Berg" = akıntıya karşı, kaynağa doğru.
+96|A canal has no natural direction, so the BinSchStrO part II fixes it.|Kanalın doğal yönü yoktur; BinSchStrO bölüm II belirler.
+97|Right bank side: red, flat top.|Sağ kıyı tarafı: kırmızı, küt.
+98|Left bank side: green, pointed.|Sol kıyı tarafı: yeşil, sivri.
+99|Going upstream, your starboard side is the left bank side: green.|Akıntıya karşı giderken sancağın sol kıyı tarafıdır: yeşil.
+100|Red and green stripes: the channel splits. You can pass on both sides.|Kırmızı-yeşil çizgili: yol ayrılıyor. İki taraftan da geçilir.
+101|Right side obstacle: red cone pointing down, or red and white stripes with a red cylinder.|Sağ taraf engeli: ucu aşağı kırmızı koni veya kırmızı silindirli kırmızı-beyaz çizgili direk.
+102|Green and white stripes with a green cone pointing up: obstacle on the left side.|Yeşil-beyaz çizgili, ucu yukarı yeşil koni: sol tarafta engel.
+103|Anchoring is forbidden in canals.|Kanallarda demirlemek yasaktır.
+104|Two white lights, one above the other: an anchor that could be dangerous to traffic.|Üst üste iki beyaz: trafiğe tehlikeli olabilecek demir.
+105|One white all-round light on the fairway side.|Seyir yolu tarafında tek beyaz, her yönden görünen fener.
+106|A yellow anchor buoy (Döpper) marks it.|Sarı çapa şamandırası (Döpper) gösterir.
+107|Three cones in the sign: berth for vessels with three blue cones, that is explosives. Not for small craft.|Tabelada üç koni: üç mavi konili, yani patlayıcı taşıyan gemilerin yeri. Küçük tekneye yasak.
+108|No cones inside the sign: berth for vessels without dangerous goods. Small craft may use it.|Tabelada koni yok: tehlikeli yükü olmayanların yeri. Küçük tekneler de kullanabilir.
+109|In shipping canals and lock canals, always, even without a sign.|Gemi ve kilit kanallarında, tabela olmasa da.
+110|One yellow diamond: recommended opening, traffic both ways.|Bir sarı dörtgen: önerilen geçit, iki yönlü trafik.
+111|Two yellow diamonds: recommended opening, no oncoming traffic allowed.|İki sarı dörtgen: önerilen geçit, karşı yön yasak.
+112|Red and white: you must pass between the two signs.|Kırmızı-beyaz: yalnız iki tabela arasından geçmek serbest.
+113|Green and white: passing between the signs is recommended, not compulsory.|Yeşil-beyaz: iki tabela arasından geçmek önerilir, zorunlu değildir.
+114|One yellow diamond: expect oncoming traffic.|Bir sarı dörtgen: karşıdan gelen olabilir.
+115|Two yellow diamonds: no oncoming traffic.|İki sarı dörtgen: karşıdan gelen yok.
+116|Red-white-red at a weir: no passage.|Bentte kırmızı-beyaz-kırmızı: geçiş yasak.
+117|Red, or red with green: do not enter yet, the lock is being prepared.|Kırmızı, veya kırmızı ve yeşil: henüz girme, kilit hazırlanıyor.
+118|Big vessels go in first, small craft after them.|Önce büyükler, sonra küçük tekneler girer.
+119|Going down: do not get caught on the sill (Drempel) at the upper gate. Ease your lines smoothly as the water falls.|İnerken: üst kapıdaki eşiğe (Drempel) oturma. Su inerken halatları yavaşça laçka et.
+120|Two white masthead lights, one above the other: motor vessel longer than 110 m.|Üst üste iki beyaz silyon: 110 metreden uzun motorlu gemi.
+121|Yellow cylinder with black and white bands: tug at the front of a tow.|Siyah-beyaz kuşaklı sarı silindir: yedeğin başındaki römorkör.
+122|Yellow ball: a vessel being towed.|Sarı küre: çekilen gemi.
+123|Three white lights in a triangle: pushed convoy, seen from the front.|Üçgen biçiminde üç beyaz: itme konvoyu, önden.
+124|Green over white without sidelights: ferry on a cable, not free to move.|Yeşil üstte, beyaz altta, borda feneri yok: kabloya bağlı feribot.
+125|Green over white with sidelights: ferry that moves freely.|Yeşil üstte, beyaz altta ve borda fenerleri: serbest giden feribot.
+126|One blue light: flammable cargo. Keep 10 m away when stopped.|Bir mavi ışık: yanıcı yük. Dururken 10 metre uzak.
+127|One blue cone: flammable cargo, 10 m.|Bir mavi koni: yanıcı yük, 10 metre.
+128|Two blue lights: harmful to health, 50 m.|İki mavi ışık: sağlığa zararlı yük, 50 metre.
+129|Two blue cones: harmful to health, 50 m.|İki mavi koni: sağlığa zararlı yük, 50 metre.
+130|Three blue lights: explosives, 100 m. Remember 1-2-3 = 10-50-100.|Üç mavi ışık: patlayıcı, 100 metre. Unutma: 1-2-3 = 10-50-100.
+131|Three blue cones: explosives, 100 m.|Üç mavi koni: patlayıcı, 100 metre.
+132|Red pennant at the bow: this vessel has priority where there is a fixed order, for example at locks.|Başta kırmızı flama: sıranın belli olduğu yerlerde, örneğin kilitte, önceliklidir.
+133|Shine the lamp on your own sails, so others see you without being dazzled.|Lambayı kendi yelkenlerine tut; başkaları seni görür ve gözleri kamaşmaz.
+134|With the engine running you are a small motor craft: add sidelights, side by side or in one lantern.|Motor çalışınca küçük motorlu teknesin: yan yana veya tek fenerde borda ışıkları ekle.
+135|The normal lights of a small motor craft. Towing another small craft adds nothing.|Küçük motorlu teknenin normal fenerleri. Küçük tekne çekmek bir şey eklemez.
+136|The towed small craft shows one white all-round light.|Çekilen küçük tekne tek beyaz fener gösterir.
+137|At 20 m or longer it is no longer a small craft.|20 metre ve üstünde artık küçük tekne sayılmaz.
+138|Masthead 225° + stern 135° = 360°. Each sidelight 112.5°, red to port, green to starboard.|Silyon 225° + pupa 135° = 360°. Borda fenerleri 112,5°: iskele kırmızı, sancak yeşil.
+139|At least one white light visible from all sides.|En az, her yönden görünen bir beyaz fener.
+140|Among small craft, engine gives way to sail. The sailing boat keeps its course and speed.|Küçük teknelerde motorlu yelkenliye yol verir. Yelkenli rotasını ve hızını korur.
+141|Masthead light and sidelights = not a small craft here. Small craft give way to it, so it keeps course and speed.|Silyon ve borda fenerleri = burada küçük tekne değil. Küçük tekne yol verir, o rotasını korur.
+142|A windsurfer counts as a small craft without an engine. You give way.|Rüzgâr sörfçüsü motorsuz küçük tekne sayılır. Sen yol verirsin.
+143|The black cone means the yacht is using its engine, so it counts as a motor craft and gives way.|Siyah koni yatın motor kullandığını gösterir; motorlu sayılır ve yol verir.
+144|Different tacks: wind from port gives way to wind from starboard.|Farklı kontra: rüzgârı iskeleden alan, sancaktan alana yol verir.
+145|Red over white on both sides: you can pass on both sides, but slowly and without wash.|İki tarafta kırmızı üstte beyaz: iki taraftan geçilir, ama yavaş ve dalgasız.
+146|Red-white boards on both sides: pass on either side, without wash.|İki tarafta kırmızı-beyaz levha: iki taraftan geçilir, dalga yapma.
+147|Aground or sunk. Only red: closed side. Red over white: pass here, without wash.|Oturmuş veya batmış. Yalnız kırmızı: kapalı. Kırmızı üstte beyaz: buradan geç, dalga yapma.
+148|The day version: red board = closed, red-white board = pass here, without wash.|Gündüz hâli: kırmızı levha = kapalı, kırmızı-beyaz = buradan dalgasız geç.
+149|One red light: closed side. Two green lights: pass here.|Bir kırmızı: kapalı taraf. İki yeşil: buradan geç.
+150|Red ball: closed side. Two green diamonds: pass here.|Kırmızı küre: kapalı taraf. İki yeşil dörtgen: buradan geç.
+151|Green-white-green sign: pass here. Red-white-red sign: closed side.|Yeşil-beyaz-yeşil tabela: buradan geç. Kırmızı-beyaz-kırmızı: kapalı taraf.
+152|Two green lights on both sides: pass on either side.|İki tarafta ikişer yeşil: iki taraftan geçilir.
+153|Two green diamonds on both sides: pass on either side.|İki tarafta ikişer yeşil dörtgen: iki taraftan geçilir.
+154|Green-white-green signs on both sides: pass on either side.|İki tarafta yeşil-beyaz-yeşil tabela: iki taraftan geçilir.
+155|Red-white flag, or red over white light: vessel that needs protection. Keep far away and slow down.|Kırmızı-beyaz bayrak veya kırmızı üstte beyaz ışık: korunması gereken tekne. Uzak dur, yavaşla.
+156|Round sign: water closed, but small craft without an engine may use it.|Yuvarlak tabela: su kapalı, ama motorsuz küçük tekneler girebilir.
+157|Propeller crossed out: no vessels under engine.|Pervane üstü çizili: motorlu teknelere yasak.
+158|Yellow buoys mark a protected bathing area.|Sarı şamandıralar korunan yüzme alanını gösterir.
+159|One long tone: "Attention!"|Bir uzun düdük: "Dikkat!"
+160|Four short tones: "I cannot manoeuvre".|Dört kısa düdük: "Manevra yapamıyorum".
+161|Five short tones: "You cannot overtake".|Beş kısa düdük: "Beni geçemezsin".
+162|One long, then short. One short always means starboard: I am turning to starboard.|Bir uzun, sonra kısa. Bir kısa hep sancak demektir: sancaktan dönüyorum.
+163|One long, then two short. Two short always means port: I am turning to port.|Bir uzun, sonra iki kısa. İki kısa hep iskele demektir: iskeleden dönüyorum.
+164|Two long = overtaking. One short = on your starboard side.|İki uzun = geçiyorum. Bir kısa = sancak tarafından.
+165|Two long = overtaking. Two short = on your port side.|İki uzun = geçiyorum. İki kısa = iskele tarafından.
+166|Three long = entering or leaving a harbour. One short = turning to starboard.|Üç uzun = limana giriş veya çıkış. Bir kısa = sancağa dönüş.
+167|Three long = entering or leaving a harbour. Two short = turning to port.|Üç uzun = limana giriş veya çıkış. İki kısa = iskeleye dönüş.
+168|At least 6 tones of a quarter second each, with quarter-second gaps.|En az 6 düdük, her biri ve araları çeyrek saniye.
+169|Many very short tones: danger of collision.|Art arda çok kısa düdükler: çatışma tehlikesi.
+170|Four short tones. By day swing a red flag, by night a red light, in the lower half circle.|Dört kısa düdük. Gündüz kırmızı bayrak, gece kırmızı ışığı alt yarım dairede salla.
+171|Blue board: large vessels meet starboard to starboard. The rule is not meant for small craft.|Mavi levha: büyük gemiler sancak sancağa geçer. Küçük tekneler için geçerli değildir.
+172|Blue board: the large vessels pass starboard to starboard. As a small craft you only need to be extra careful.|Mavi levha: büyük gemiler sancak sancağa geçer. Küçük tekne yalnız daha dikkatli olur.
+173|In the BinSchStrO, and from the waterways administration and the water police.|BinSchStrO'da, su yolları idaresi ve su polisinden.
+174|Overtake briskly, keep your distance, hinder nobody and watch for sound signals.|Hızlıca geç, mesafe bırak, kimseyi engelleme, ses işaretlerine dikkat et.
+175|Getting closer with the same bearing: collision course.|Kerteriz değişmeden yaklaşma: çatışma rotası.
+176|In good time, clearly and decisively.|Zamanında, belirgin ve kararlı.
+177|Small craft give way to vessels over 20 m.|Küçük tekne, 20 metreden uzun gemiye yol verir.
+178|Small craft that are towed or tied alongside.|Çekilen veya bordaya bağlı küçük tekneler.
+179|When beating upwind near a bank, do not force a small craft that keeps to its starboard bank to give way.|Kıyı yakınında volta seyrinde, sancak kıyısını izleyen küçük tekneyi yol vermeye zorlama.
+180|The other vessel is not a small craft, so the sailing boat gives way.|Diğer gemi küçük tekne değildir; yelkenli yol verir.
+181|Small craft always give way to vessels that are not small craft.|Küçük tekneler, küçük tekne olmayanlara hep yol verir.
+182|Black cone = engine running. Two motor craft crossing: the one coming from port gives way.|Siyah koni = motor çalışıyor. İki motorlu kesişirse iskeleden gelen yol verir.
+183|A shows the black cone, so it counts as a motor craft and gives way to sail.|A siyah koni gösteriyor; motorlu sayılır ve yelkenliye yol verir.
+184|Both are small craft: engine gives way to sail.|İkisi de küçük tekne: motorlu, yelkenliye yol verir.
+185|Different tacks: A has the wind from port and gives way.|Farklı kontra: A rüzgârı iskeleden alıyor ve yol verir.
+186|Same tack: B is to windward and gives way.|Aynı kontra: B rüzgâr üstünde ve yol verir.
+187|Main to starboard = wind from port. If you cannot tell which tack the windward boat is on, you give way.|Ana yelken sancakta = rüzgâr iskeleden. Rüzgâr üstündekinin kontrasını anlayamıyorsan sen yol ver.
+188|C has the wind from port and gives way. A and B are on the same tack, and A is to leeward, so A keeps its course.|C rüzgârı iskeleden alır, yol verir. A ve B aynı kontrada, A rüzgâr altında: A rotasını korur.
+189|A has the wind from starboard: it keeps its course. B and C have it from port, and B is to leeward of C.|A rüzgârı sancaktan alır: rotasını korur. B ve C iskeleden alır, B rüzgâr altındadır.
+190|Count the crew first and help. Then hold on to the boat, or climb onto it, and wait.|Önce mürettebatı say ve yardım et. Sonra tekneye tutun veya üstüne çık, bekle.
+191|You are not racing, so the normal traffic rules apply.|Yarışta değilsin; normal trafik kuralları geçerlidir.
+192|One green sidelight and a white light: a small craft under engine.|Bir yeşil borda feneri ve beyaz fener: motorlu küçük tekne.
+193|The small craft under engine gives way to you under sail.|Motorlu küçük tekne, yelkenliye yol verir.
+194|Only one white light: a small craft without an engine.|Yalnız bir beyaz fener: motorsuz küçük tekne.
+195|Two-colour lantern plus masthead light: a small craft under engine.|İki renkli fener ve silyon: motorlu küçük tekne.
+196|Red over white: avoid suction and wash.|Kırmızı üstte, beyaz altta: emme ve dalga yapma.
+197|Near harbour entrances, berths, cable ferries, floating equipment at work, and marked stretches.|Liman girişleri, yanaşma yerleri, kablolu feribotlar, çalışan araçlar ve işaretli bölümlerin yakınında.
+198|Black arrow in a red frame: you must go this way.|Kırmızı çerçevede siyah ok: bu yöne gitmek zorunlu.
+199|The red light in the arrow is on: do not enter the harbour or side waterway.|Okun içindeki kırmızı yanıyorsa: limana veya yan su yoluna girme.
+200|At most 10 km/h, measured against the bank.|Kıyıya göre en çok 10 km/s.
+201|Vertical bar: take special care.|Dikey çizgi: özellikle dikkatli ol.
+202|Turning arrow crossed out: no turning here.|Dönüş oku üstü çizili: dönmek yasak.
+203|Blue turning arrow: good place to turn, so nobody may stop there.|Mavi dönüş oku: önerilen dönüş yeri, kimse duramaz.
+204|A weir. Keep away from it.|Bent. Uzak dur.
+205|Fog, snowfall or heavy rain.|Sis, kar yağışı veya şiddetli yağmur.
+206|Radar approved for inland waters, plus inland VHF radio.|İç sular için onaylı radar ve iç su telsizi.
+207|On certain waterways you must stop at once if you have no radar and VHF.|Bazı su yollarında radar ve telsiz yoksa seyri hemen durdur.
+208|Others see you better on their radar screens.|Başkaları seni radarda daha iyi görür.
+209|A residual-current device (FI switch) protects you from electric shock.|Kaçak akım rölesi elektrik çarpmasına karşı korur.
+210|Repeated long tones, or groups of bell strokes.|Tekrarlanan uzun düdükler veya çan vuruşu grupları.
+211|Swinging a red flag in a circle: in distress, needs help.|Kırmızı bayrağı daire çizerek sallamak: tehlikede, yardım istiyor.
+212|Move your arms, or an object, in circles.|Kollarını veya bir eşyayı daire çizerek salla.
+213|Collect it on board and dispose of it properly ashore.|Teknede topla, karada uygun kutulara at.
+214|At least 16 years old and physically and mentally fit.|En az 16 yaşında, bedenen ve ruhen uygun.
+215|Nothing goes into the water. Toilet waste and oil are disposed of ashore.|Suya hiçbir şey atılmaz. Tuvalet atığı ve yağ karada bertaraf edilir.
+216|Cover a wide area. Old antifouling is hazardous waste.|Geniş bir alanı ört. Eski zehirli boya tehlikeli atıktır.
+217|Lifejackets on, sails down, and head for a harbour or sheltered bay.|Can yeleği giy, yelkenleri indir, limana veya korunaklı koya git.
+218|Going downstream, your port side is the left bank side: green, pointed.|Akıntıyla giderken iskele tarafın sol kıyıdır: yeşil, sivri.
+219|Fast and steady fall: bad weather, strong wind or storm.|Hızlı ve sürekli düşüş: kötü hava, kuvvetli rüzgâr veya fırtına.
+220|Slow and steady rise: better weather.|Yavaş ve sürekli yükseliş: hava düzelir.
+221|Only in areas released by signs.|Yalnız tabelayla izin verilen alanlarda.
+222|From sunrise to sunset, with at least 1,000 m visibility.|Gün doğumundan batımına kadar, en az 1.000 m görüşle.
+223|Stay in the wake of the towing boat.|Çeken teknenin dümen suyunda kal.
+224|Only for touring, on a clear straight course.|Yalnız gezi amaçlı, belirgin düz rotada.
+225|Keep a clear straight course, no tricks.|Belirgin düz rotada git, gösteri yok.
+226|A sailing licence is compulsory only on certain waters in Berlin and Brandenburg.|Yelken ehliyeti yalnız Berlin ve Brandenburg'daki bazı sularda zorunludur.
+227|Rules differ from water to water, and you must follow the local ones.|Kurallar sudan suya değişir ve yerel olanlara uymak gerekir.
+228|The Sportpatent, for boats up to 25 m on the Rhine.|Ren'de 25 metreye kadar: Sportpatent.
+229|20 to 25 m outside the Rhine: Sportschifferzeugnis or Sportpatent.|Ren dışında 20-25 metre: Sportschifferzeugnis veya Sportpatent.
+230|In part II of the BinSchStrO.|BinSchStrO bölüm II'de.
+231|Ask the owner's permission if needed, and follow the local rules.|Gerekirse sahibinden izin al ve yerel kurallara uy.
+232|Two kinds: official ones and officially recognised ones.|İki tür: resmî ve resmen tanınan işaretler.
+233|Official ones: any waterways and shipping office (WSA).|Resmî olan: her su yolları ve gemicilik dairesi (WSA).
+234|The number of the International Boat Certificate plus the letter of the club that issued it.|Uluslararası tekne belgesinin numarası ve veren kuruluşun harfi.
+235|Recognised ones: DMYV, DSV and ADAC.|Tanınanlar: DMYV, DSV ve ADAC.
+236|From 10 cubic metres of displacement.|10 metreküp deplasmandan itibaren.
+237|Adapt your speed and stay as far as possible in the middle.|Hızını ayarla ve mümkün olduğunca ortada kal.
+238|Mark II reached: stop travelling at once.|İşaret II'ye ulaşıldı: seyri hemen durdur.
+239|Red = right bank side. Downstream it stays on your starboard side.|Kırmızı = sağ kıyı tarafı. Akıntıyla giderken sancağında kalır.
+240|Red = right bank side. Upstream it stays on your port side.|Kırmızı = sağ kıyı tarafı. Akıntıya karşı iskelende kalır.
+241|Green = left bank side. Upstream it stays on your starboard side.|Yeşil = sol kıyı tarafı. Akıntıya karşı sancağında kalır.
+242|They make the bridge piers visible on radar.|Köprü ayaklarını radarda görünür yapar.
+243|One yellow diamond: oncoming traffic possible. Red-white signs: stay between them.|Bir sarı dörtgen: karşıdan gelen olabilir. Kırmızı-beyaz tabelalar: aralarında kal.
+244|Red-white-red: do not pass through this opening.|Kırmızı-beyaz-kırmızı: bu geçitten geçme.
+245|Tyres do not float. A lost one can block the lock.|Lastik yüzmez. Düşerse kilidi bozabilir.
+246|Three white lights in a triangle, sidelights, and three white stern lights side by side.|Üçgen biçiminde üç beyaz, borda fenerleri ve yan yana üç beyaz pupa feneri.
+247|A vessel with priority at locks.|Kilitlerde öncelikli gemi.
+248|Shorter than 20 m.|20 metreden kısa.
+249|Red and white flag: needs protection. Slow down, no wash.|Kırmızı-beyaz bayrak: korunması gerekiyor. Yavaşla, dalga yapma.
+250|Swing a red flag in the lower half circle.|Kırmızı bayrağı alt yarım dairede salla.
+251|Swing a red light in the lower half circle.|Kırmızı ışığı alt yarım dairede salla.
+252|The VHF radio certificate for inland waterways (UBI).|İç sular için VHF telsiz belgesi (UBI).
+253|Travelling by radar when visibility is poor.|Kötü görüşte radarla seyretmek.
