@@ -11,9 +11,10 @@ import { bake } from './bake.js';
 import { createWindView } from './windview.js';
 import { liveWeather, warningFor } from './weather.js';
 import { createSound } from './sound.js';
+import { createDemo } from './demo.js';
 import { createMenu } from './menu.js';
 import { createHud } from './hud.js';
-import { lang, tx } from './lang.js';
+import { lang, tx, say } from './lang.js';
 
 const $ = id => document.getElementById(id), RAD = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
@@ -46,7 +47,7 @@ async function boot() {
 function busy(text) { $('load').hidden = !text; $('load').textContent = text || ''; }
 const frame = () => new Promise(r => setTimeout(r, 30));
 
-async function start(o) { // o: {lesson, stage, port, boat, wind (knots) | null, hour, cloud, warning, traffic, berth, quality}
+async function start(o) { // o: {lesson, stage, port, boat, wind (knots) | null, hour, cloud, warning, traffic, berth, quality, mode: 'show' (the coach sails) | 'sail' | undefined (ask)}
   sound.wake(); const mine = ++loading; stop(); busy(tx('Der Bodensee wird geladen …', 'Loading Lake Constance …')); await frame();
   let world, model;
   try {
@@ -63,7 +64,7 @@ async function start(o) { // o: {lesson, stage, port, boat, wind (knots) | null,
     const wind = createWind({ dir: begin.wind.dir, speed: begin.wind.speed, gust: begin.wind.gust, shiftiness: 6, seed: 3 });
     const r = run = {
       o, lesson, port, settings, dims, begin, scene, camera, world, model, wind, t: 0, rate: 1, paused: false, view: null, flags: null, moor: null, mob: null,
-      boat: null, coachOn: true, vessels: new Map(), wake: [], track: [], keys: new Set(), helm: 0, touch: null, cam: { mode: 'chase', az: .35, el: .2, dist: o.boat === 'yacht' ? 21 : 12.5, yaw: begin.heading, look: 0, tilt: 0 }, quality: o.quality, slow: 0, ropes: [], last: 0, hudAt: 0,
+      boat: null, coachOn: true, vessels: new Map(), wake: [], track: [], keys: new Set(), helm: 0, touch: null, cam: { mode: 'chase', az: .35, el: .2, dist: o.boat === 'yacht' ? 21 : 12.5, yaw: begin.heading, look: 0, tilt: 0 }, quality: o.quality, slow: 0, ropes: [], last: 0, hudAt: 0, demo: null, intro: lesson.id !== 'frei' && !o.mode, fast: 1,
     };
     place(begin);
     r.traffic = createTraffic({ port, level: begin.traffic, seed: 5, depthAt: world.depthAt, wind });
@@ -72,7 +73,7 @@ async function start(o) { // o: {lesson, stage, port, boat, wind (knots) | null,
     world.setSky({ ...(o.day && { day: o.day }), hour: o.hour, cloud: o.cloud ?? .3, warning: o.warning ?? warningFor(begin.wind.gust * KN) });
     r.marker = makeMarker(); scene.add(r.marker);
     r.ratio = Math.min(devicePixelRatio || 1, o.quality === 'low' ? 1.25 : o.quality === 'medium' ? 1.5 : 2);
-    sound.boat(o.boat); resize(); hud.open(r); step(1 / 30); draw(0); busy('');
+    sound.boat(o.boat); resize(); hud.open(r); step(1 / 30); if (o.mode === 'show') api.show(true); draw(0); busy('');
     $('view').focus({ preventScroll: true }); r.last = performance.now(); r.raf = requestAnimationFrame(loop);
   } catch (e) {
     console.error(e); world?.dispose(); run = null; $('sim').hidden = true; $('menu').hidden = false; busy('');
@@ -151,6 +152,16 @@ const api = {
   },
   right() { run.boat.right(); }, helm(v) { run.touch = v; },
   command(id) { run.coach.command(id); hud.refresh(); }, action(id) { run.coach.action(id); hud.refresh(); }, answer(i) { run.coach.answer(i); hud.refresh(); },
+  /** The coach takes the helm and shows the lesson, or gives it back. */
+  show(on = !run.demo) {
+    const r = run, c = r.boat.controls; r.paused = false; r.fast = 1; if (r.lesson.id === 'frei') return;
+    if (!on) { r.demo = null; r.helm = c.rudder = 0; if (c.engine) c.throttle = 0; hud.refresh(); return; }
+    if (r.intro && r.o.wind) { start({ ...r.o, wind: null, mode: 'show' }); return; } // he shows it with the wind the lesson was made for
+    r.intro = false; if (r.t > 1) { r.coach.retry(); effects(); step(1 / 60); } // from where this step began
+    r.demo = createDemo({ lesson: r.lesson, port: r.port, depthAt: r.world.depthAt, start: r.begin, dims: r.dims, boatId: r.o.boat, coach: r.coach, right: id => D.questions.questions.find(q => q.id === id).a[0], now: () => ({ boat: r.boat, flags: r.flags, mob: r.mob, traffic: r.traffic, t: r.t }) }, { read: say, why: id => D.help[id]?.[lang === 'de' ? 2 : 0] || '' });
+    r.demo.look(); hud.refresh();
+  },
+  next() { run.demo?.next(); }, sail() { run.intro = false; hud.refresh(); },
   retry() { run.coach.retry(); run.paused = false; }, skip() { run.coach.skip(); hud.refresh(); }, skipStage() { run.coach.skipStage(); hud.refresh(); },
 };
 
@@ -159,7 +170,7 @@ function effects() {
   for (const e of r.coach.effects()) switch (e.type) {
     case 'set': Object.assign(r.boat.controls, e.controls); break;
     case 'flags': Object.assign(r.flags, e.flags, { lines: { ...r.flags.lines, ...e.flags.lines } }); break;
-    case 'place': place(e); break;
+    case 'place': place(e); r.demo?.man.placed(); break;
     case 'mob': if (e.clear) { r.mob = null; r.world.clearMob(); } else { r.mob = { x: e.x, z: e.z }; r.world.setMob(e.x, e.z); } break;
     case 'sky': r.world.setSky({ warning: e.warning }); break;
     case 'wind': r.wind.set({ dir: e.dir, speed: e.speed && e.speed / KN, gust: e.gust && e.gust / KN }); break;
@@ -169,22 +180,24 @@ function effects() {
   const f = r.flags.lines; if (!f.bow && !f.stern) r.moor = null; else r.moor ??= mooringLines(r.boat.state, r.port, r.dims);
 }
 
-const held = () => run.paused || run.view?.finished && run.lesson.id !== 'frei' && hud.modal || run.view?.pause || run.view?.step?.kind === 'question';
+const held = () => run.paused || run.intro || run.demo?.card || run.view?.finished && run.lesson.id !== 'frei' && hud.modal || run.view?.pause || run.view?.step?.kind === 'question';
 
 /** One step of the simulated world, without drawing. */
 function step(dt) {
   const r = run, c = r.boat.controls, k = r.keys; effects();
+  if (r.demo) { r.demo.man.steer(dt); r.helm = c.rudder; } else {
   const want = r.touch ?? ((k.has('right') ? 1 : 0) - (k.has('left') ? 1 : 0)); // the tiller moves with the key and comes back to the middle
   r.helm += clamp(want - r.helm, -dt * (want ? 1.6 : 3), dt * (want ? 1.6 : 3)); if (r.auto == null) c.rudder = r.helm;
   if (k.has('in')) api.sheet('main', c.main - dt * .45); if (k.has('out')) api.sheet('main', c.main + dt * .45);
   if (k.has('jin')) api.sheet('jib', c.jib - dt * .45); if (k.has('jout')) api.sheet('jib', c.jib + dt * .45);
+  }
   r.t += dt; const lines = r.moor ? r.moor.filter(l => r.flags.lines[l.flag]) : [];
   r.lines = lines; r.boat.step(dt, { t: r.t, wind: r.wind, current: { x: 0, z: 0 }, depthAt: r.world.depthAt, walls: r.port.walls, lines, fenders: r.flags.fenders });
   const s = r.boat.state;
   r.traffic.update(dt, { x: s.x, z: s.z, heading: s.heading, speed: s.speed, length: r.dims.length, beam: r.dims.beam, propulsion: s.engine ? 'engine' : 'sail', tack: s.tack, twd: s.twd, course: s.course, held: s.held }, { t: r.t });
   const events = r.boat.takeEvents(); for (const e of events) { hud.event(e); sound.event(e); }
   r.coach.update(dt, { t: r.t, state: s, controls: c, events, flags: r.flags, world: { harbour: r.port, mob: r.mob }, traffic: { situations: r.traffic.situations, events: r.traffic.takeEvents(), vessels: r.traffic.vessels } });
-  r.view = r.coach.view; if (r.view.finished && !r.ended) { r.ended = true; hud.finish(); }
+  r.view = r.coach.view;
   const last = r.track.at(-1); if (!last || r.t - last.t >= 1) { r.track.push({ t: r.t, x: s.x, z: s.z }); if (r.track.length > 3600) r.track.shift(); }
   const w = r.wake.at(-1); if (s.speed > .4 && (!w || Math.hypot(w.x - s.x, w.z - s.z) > .9)) { const h = s.heading * RAD, b = r.dims.length * .42; r.wake.push({ x: s.x - Math.sin(h) * b, z: s.z + Math.cos(h) * b, born: r.t, w0: r.dims.beam * .5 * Math.min(1, s.speed / 2) }); if (r.wake.length > 90) r.wake.shift(); }
 }
@@ -232,23 +245,32 @@ function look(r, s, g, dt) {
 function resize() { if (!run) return; const v = $('view'), w = v.clientWidth || innerWidth, h = v.clientHeight || innerHeight; renderer.setPixelRatio(run.ratio); renderer.setSize(w, h, false); run.camera.aspect = w / h; run.camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
 
+/** Lets `real` seconds go by. Returns how much time passed on the water. */
+function tick(real) {
+  const r = run; if (r.demo && !r.paused && !r.view.finished) { r.demo.talk(real); r.view = r.coach.view; r.fast = held() ? 1 : r.demo.pace(real); }
+  const dt = held() ? 0 : real * Math.max(r.rate, r.fast); let left = dt;
+  while (left > 1e-4) { const q = Math.min(left, .05); step(q); left -= q; r.demo?.look(); if (held()) break; }
+  if (!dt) effects(); if (r.view.finished && !r.ended) { r.ended = true; hud.finish(); }
+  return dt;
+}
+
 function loop(now) {
   const r = run; if (!r) return; r.raf = requestAnimationFrame(loop);
   const gap = (now - r.last) / 1000, real = Math.min(.25, gap); r.last = now;
-  let dt = held() ? 0 : real * r.rate, left = dt; while (left > 1e-4) { const q = Math.min(left, .05); step(q); left -= q; if (held()) break; }
-  if (!dt) effects(); draw(dt); sound.update(r.boat.state, { quiet: !!held(), camera: r.cam.mode }); if (now - r.hudAt > 66) { r.hudAt = now; hud.update(); }
+  const dt = tick(real); draw(dt); sound.update(r.boat.state, { quiet: !!held(), camera: r.cam.mode }); if (now - r.hudAt > 66) { r.hudAt = now; hud.update(); }
   r.slow = gap > .8 ? 0 : real > .04 ? r.slow + 1 : Math.max(0, r.slow - 2); if (r.slow > 45 && r.ratio > .7) { r.slow = 0; r.ratio *= .82; resize(); } // a slow device gets fewer pixels; a covered window, drawn once a second, does not count
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && run) { api.pause(true); sound.rest(); } }); // a hidden page draws nothing, so it must fall silent here
 
 // ------------------------------------------------------------------ keys, drag, wheel
 const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', KeyW: 'in', ArrowUp: 'in', KeyS: 'out', ArrowDown: 'out', KeyR: 'jin', KeyF: 'jout' };
-const PRESS = { KeyP: () => api.pause(), KeyV: () => api.camera(), KeyX: () => api.wind(), KeyZ: () => api.rate(), KeyC: () => api.coach(), KeyI: () => api.engine(), KeyE: () => api.throttle(run.boat.controls.throttle + .2), KeyQ: () => api.throttle(run.boat.controls.throttle - .2), KeyT: () => api.auto(), KeyB: () => api.back(), KeyN: () => api.mute(), KeyM: () => hud.map(), KeyH: () => hud.help() };
+const PRESS = { KeyP: () => api.pause(), KeyV: () => api.camera(), KeyX: () => api.wind(), KeyZ: () => api.rate(), KeyC: () => api.coach(), KeyI: () => api.engine(), KeyE: () => api.throttle(run.boat.controls.throttle + .2), KeyQ: () => api.throttle(run.boat.controls.throttle - .2), KeyT: () => api.auto(), KeyB: () => api.back(), KeyG: () => run.lesson.id !== 'frei' && !run.intro && api.show(), Enter: () => api.next(), Space: () => api.next(), KeyN: () => api.mute(), KeyM: () => hud.map(), KeyH: () => hud.help() };
 addEventListener('keydown', e => {
   if (!run || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'Escape') { if (!hud.escape()) api.pause(); return; }
+  if (/^(Enter|Space)$/.test(e.code) && e.target.closest?.('button,summary,a')) return;
   const input = e.target.closest?.('input,select'); if (input && e.code.startsWith('Arrow')) return;
-  if (KEYS[e.code] && !hud.modal) { run.keys.add(KEYS[e.code]); e.preventDefault(); } else if (!e.repeat && PRESS[e.code]) { PRESS[e.code](); hud.refresh(); } else if (/^(Digit|Numpad)[1-4]$/.test(e.code)) hud.pick(+e.code.slice(-1) - 1);
+  if (KEYS[e.code] && !hud.modal) { if (run.demo) hud.coachSails(); else run.keys.add(KEYS[e.code]); e.preventDefault(); } else if (!e.repeat && PRESS[e.code]) { PRESS[e.code](); hud.refresh(); } else if (/^(Digit|Numpad)[1-4]$/.test(e.code)) hud.pick(+e.code.slice(-1) - 1);
 });
 addEventListener('pointerdown', () => run && sound.wake()); // a phone may have stopped the sound, after a call for example
 addEventListener('keyup', e => run?.keys.delete(KEYS[e.code])); addEventListener('blur', () => run?.keys.clear());
@@ -265,6 +287,6 @@ addEventListener('keyup', e => run?.keys.delete(KEYS[e.code])); addEventListener
   v.addEventListener('wheel', e => { if (!run) return; e.preventDefault(); zoom(Math.exp(e.deltaY * .0012)); }, { passive: false });
 }
 
-window.sim = { api, step: (sec, dt = .05) => { for (let i = 0; i < sec / dt && !held(); i++) step(dt); hud.update(); }, draw: () => { draw(0.02); return { ...renderer.info.render }; }, stopLoop() { cancelAnimationFrame(run.raf); }, get D() { return D; } }; // for tests
+window.sim = { api, tick(s) { tick(s); hud.update(); }, step: (sec, dt = .05) => { for (let i = 0; i < sec / dt && !held(); i++) step(dt); hud.update(); }, draw: () => { draw(0.02); return { ...renderer.info.render }; }, stopLoop() { cancelAnimationFrame(run.raf); }, get D() { return D; } }; // for tests
 boot().catch(e => { console.error(e); $('menu').textContent = tx('Der Simulator konnte nicht geladen werden. Bitte lade die Seite neu.', 'The simulator could not be loaded. Please reload the page.'); });
 export { liveWeather, portsFor };

@@ -538,6 +538,13 @@ export function createBoat(settings, { x = 0, z = 0, heading = 0, speed = 0 } = 
     }
   }
 
+  /** The crew let the boat heel a little in a breeze (CREW.heel degrees) and sit out against the rest. */
+  function hiking() {
+    const lee = Math.sign(info.heelMoment), push = Math.abs(info.heelMoment) * CREW.balance, rest = CREW.heel * smooth(0.12 * crewMoment, 0.75 * crewMoment, push);
+    const out = Math.max(0, push - S.mass * G * table(STAB.gz, rest)) / crewMoment;
+    return clamp(-lee * out - CREW.react * (m.phi - lee * rest * RAD + CREW.moveTime * m.p), -1, 1);
+  }
+
   function gearOnDeck(h) {
     // A main full of wind can hardly be hoisted, so turn into the wind first.
     const mainGoal = clamp(num(controls.mainHoist, 1), 0, 1);
@@ -549,7 +556,7 @@ export function createBoat(settings, { x = 0, z = 0, heading = 0, speed = 0 } = 
     m.delta = approach(m.delta, clamp(num(controls.rudder, 0), -1, 1) * RUD.maxAngle * RAD, h * RUD.rate * RAD);
     const goal = Number.isFinite(controls.hike)
       ? clamp(controls.hike, -1, 1)
-      : clamp((-CREW.balance * info.heelMoment) / crewMoment - CREW.react * (m.phi + CREW.moveTime * m.p), -1, 1);
+      : hiking();
     m.crew += (goal - m.crew) * (1 - Math.exp(-h / CREW.moveTime));
   }
 

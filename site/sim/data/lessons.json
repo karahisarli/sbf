@@ -1182,8 +1182,326 @@
    ]
   },
   {
-   "id": "kreuzen",
+   "id": "kraengung",
    "order": 4,
+   "group": "sailing-basics",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "traffic": 0,
+   "title": {
+    "de": "Krängung",
+    "en": "Heel",
+    "tr": "Yatma (Krängung)"
+   },
+   "goal": {
+    "de": "Du siehst, warum sich das Boot zur Seite legt und wie du es wieder aufrichtest.",
+    "en": "You see why the boat leans over and how to bring it upright again.",
+    "tr": "Teknenin neden yana yattığını ve nasıl doğrultulacağını görürsün."
+   },
+   "confirmed": false,
+   "autoTrim": true,
+   "wind": {
+    "dir": 240,
+    "speed": 9,
+    "gust": 10
+   },
+   "start": {
+    "at": "openWater",
+    "offset": {
+     "down": 0,
+     "right": -40
+    },
+    "twa": 60,
+    "speed": 2.5,
+    "hoist": {
+     "main": 1,
+     "jib": 1
+    },
+    "main": 0.4,
+    "jib": 0.4,
+    "flags": {
+     "lifejackets": true
+    }
+   },
+   "steps": [
+    {
+     "id": "was",
+     "kind": "info",
+     "text": {
+      "de": "Krängung heißt: Das Boot legt sich zur Seite.",
+      "en": "Heel means: the boat leans over to one side.",
+      "tr": "Krängung: tekne yana yatar."
+     },
+     "detail": {
+      "de": "Der Wind drückt oben ins Segel, Schwert oder Kiel halten unten dagegen. Die Anzeige unten links zeigt das Boot von hinten und den Winkel.",
+      "en": "The wind pushes on the sail above, the centreboard or keel holds against it below. The gauge at the bottom left shows the boat from behind and the angle.",
+      "tr": "Rüzgâr yukarıda yelkeni iter, salma aşağıda karşı koyar. Sol alttaki gösterge tekneyi arkadan ve açıyı gösterir."
+     }
+    },
+    {
+     "id": "am-wind",
+     "kind": "state",
+     "text": {
+      "de": "Segle am Wind und beobachte die Krängung.",
+      "en": "Sail close-hauled and watch the heel.",
+      "tr": "Orsada seyret ve yatmayı izle."
+     },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 36,
+        "max": 64
+       },
+       {
+        "var": "absHeel",
+        "min": 3
+       }
+      ]
+     },
+     "hold": 5,
+     "hint": {
+      "de": "Am Wind krängt ein Boot am meisten, vor dem Wind fast gar nicht.",
+      "en": "A boat heels most when close-hauled and hardly at all on a run.",
+      "tr": "Tekne en çok orsada, pupada ise neredeyse hiç yatmaz."
+     }
+    },
+    {
+     "id": "crew-innen",
+     "kind": "state",
+     "text": {
+      "de": "Die Crew setzt sich in die Mitte. Halte den Kurs und sieh, was passiert.",
+      "en": "The crew sits in the middle. Hold your course and see what happens.",
+      "tr": "Ekip ortaya oturuyor. Rotanı koru ve ne olduğunu izle."
+     },
+     "effects": [
+      {
+       "type": "set",
+       "controls": {
+        "hike": 0,
+        "autoTrim": true
+       }
+      }
+     ],
+     "skipEffects": [
+      {
+       "type": "set",
+       "controls": {
+        "hike": "auto"
+       }
+      }
+     ],
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 36,
+        "max": 64
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "var": "boatType",
+            "is": "jolle"
+           },
+           {
+            "var": "absHeel",
+            "min": 15
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "var": "boatType",
+            "is": "yacht"
+           },
+           {
+            "var": "absHeel",
+            "min": 9
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "hold": 2,
+     "quiet": [
+      "heel-dinghy",
+      "heel-yacht"
+     ],
+     "hint": {
+      "de": "Ohne das Gewicht der Crew in Luv legt sich das Boot weiter auf die Seite.",
+      "en": "Without the crew's weight to windward the boat leans over further.",
+      "tr": "Ekibin ağırlığı rüzgârüstünde olmayınca tekne daha çok yatar."
+     }
+    },
+    {
+     "id": "schot-fieren",
+     "kind": "state",
+     "text": {
+      "de": "Fiere die Großschot, bis das Boot sich aufrichtet.",
+      "en": "Ease the mainsheet until the boat comes upright.",
+      "tr": "Tekne doğrulana kadar ana ıskotayı boşla."
+     },
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 30,
+        "max": 75
+       },
+       {
+        "var": "autoTrim",
+        "is": false
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "var": "boatType",
+            "is": "jolle"
+           },
+           {
+            "var": "absHeel",
+            "max": 12.5
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "var": "boatType",
+            "is": "yacht"
+           },
+           {
+            "var": "absHeel",
+            "max": 6
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "hold": 3,
+     "quiet": [
+      "heel-dinghy",
+      "heel-yacht",
+      "flapping"
+     ],
+     "hint": {
+      "de": "Weniger Druck im Großsegel heißt weniger Krängung. Das hilft in jeder Böe sofort.",
+      "en": "Less pressure in the mainsail means less heel. This helps at once in every gust.",
+      "tr": "Ana yelkende daha az basınç, daha az yatma demektir. Her sağanakta hemen işe yarar."
+     }
+    },
+    {
+     "id": "ausreiten",
+     "kind": "state",
+     "text": {
+      "de": "Die Crew geht nach Luv auf die Kante. Segle wieder am Wind.",
+      "en": "The crew moves out to the windward side. Sail close-hauled again.",
+      "tr": "Ekip rüzgârüstü kenara geçiyor. Yeniden orsada seyret."
+     },
+     "effects": [
+      {
+       "type": "set",
+       "controls": {
+        "hike": "auto",
+        "autoTrim": true
+       }
+      }
+     ],
+     "when": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 36,
+        "max": 64
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "var": "boatType",
+            "is": "jolle"
+           },
+           {
+            "var": "absHeel",
+            "max": 13
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "var": "boatType",
+            "is": "yacht"
+           },
+           {
+            "var": "absHeel",
+            "max": 14
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "var": "speedKn",
+        "min": 2.8
+       }
+      ]
+     },
+     "hold": 5,
+     "hint": {
+      "de": "Das heißt Ausreiten: Das Gewicht der Crew hält das Boot aufrecht, und es bleibt schnell.",
+      "en": "This is called hiking: the crew's weight keeps the boat upright, and it stays fast.",
+      "tr": "Ekibin ağırlığı tekneyi dik tutar ve tekne hızlı kalır."
+     }
+    },
+    {
+     "id": "frage-segeln-284",
+     "kind": "question",
+     "text": {
+      "de": "Prüfungsfrage: Was ist richtig?",
+      "en": "Exam question: what is right?",
+      "tr": "Sınav sorusu: hangisi doğru?"
+     },
+     "question": "segeln-284"
+    },
+    {
+     "id": "frage-segeln-294",
+     "kind": "question",
+     "text": {
+      "de": "Prüfungsfrage: Was ist richtig?",
+      "en": "Exam question: what is right?",
+      "tr": "Sınav sorusu: hangisi doğru?"
+     },
+     "question": "segeln-294"
+    },
+    {
+     "id": "frage-segeln-283",
+     "kind": "question",
+     "text": {
+      "de": "Prüfungsfrage: Was ist richtig?",
+      "en": "Exam question: what is right?",
+      "tr": "Sınav sorusu: hangisi doğru?"
+     },
+     "question": "segeln-283"
+    }
+   ]
+  },
+  {
+   "id": "kreuzen",
+   "order": 5,
    "group": "sailing-basics",
    "boats": [
     "jolle",
@@ -1358,7 +1676,7 @@
   },
   {
    "id": "scheinbarer-wind",
-   "order": 5,
+   "order": 6,
    "group": "sailing-basics",
    "boats": [
     "jolle",
@@ -1517,7 +1835,7 @@
   },
   {
    "id": "anluven-abfallen",
-   "order": 6,
+   "order": 7,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle",
@@ -1709,7 +2027,7 @@
   },
   {
    "id": "wende",
-   "order": 7,
+   "order": 8,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle",
@@ -2175,7 +2493,7 @@
   },
   {
    "id": "halse",
-   "order": 8,
+   "order": 9,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle",
@@ -2550,7 +2868,7 @@
   },
   {
    "id": "q-wende",
-   "order": 9,
+   "order": 10,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle",
@@ -2813,7 +3131,7 @@
   },
   {
    "id": "aufschiesser",
-   "order": 10,
+   "order": 11,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle",
@@ -3043,7 +3361,7 @@
   },
   {
    "id": "mensch-ueber-bord",
-   "order": 11,
+   "order": 12,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle",
@@ -3582,7 +3900,7 @@
   },
   {
    "id": "beidrehen",
-   "order": 12,
+   "order": 13,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle",
@@ -3888,7 +4206,7 @@
   },
   {
    "id": "im-wind-stecken",
-   "order": 13,
+   "order": 14,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle",
@@ -4058,7 +4376,7 @@
   },
   {
    "id": "anlegen-segel",
-   "order": 14,
+   "order": 15,
    "group": "sailing-manoeuvres",
    "boats": [
     "jolle"
@@ -4420,7 +4738,7 @@
   },
   {
    "id": "fahren-stoppen",
-   "order": 15,
+   "order": 16,
    "group": "engine",
    "boats": [
     "yacht"
@@ -4628,7 +4946,7 @@
   },
   {
    "id": "ablegen",
-   "order": 16,
+   "order": 17,
    "group": "engine",
    "boats": [
     "yacht",
@@ -4934,7 +5252,7 @@
   },
   {
    "id": "anlegen",
-   "order": 17,
+   "order": 18,
    "group": "engine",
    "boats": [
     "yacht",
@@ -5254,7 +5572,7 @@
   },
   {
    "id": "mob-motor",
-   "order": 18,
+   "order": 19,
    "group": "engine",
    "boats": [
     "yacht",
@@ -5567,7 +5885,7 @@
   },
   {
    "id": "kurs-halten",
-   "order": 19,
+   "order": 20,
    "group": "engine",
    "boats": [
     "yacht",
@@ -5713,7 +6031,7 @@
   },
   {
    "id": "vorfahrt",
-   "order": 20,
+   "order": 21,
    "group": "right-of-way",
    "boats": [
     "jolle",
@@ -5870,7 +6188,7 @@
   },
   {
    "id": "vorfahrt-segel",
-   "order": 21,
+   "order": 22,
    "group": "right-of-way",
    "boats": [
     "jolle",
@@ -6692,7 +7010,7 @@
   },
   {
    "id": "vorfahrt-motor",
-   "order": 22,
+   "order": 23,
    "group": "right-of-way",
    "boats": [
     "yacht",
@@ -7484,7 +7802,7 @@
   },
   {
    "id": "hafenverkehr",
-   "order": 23,
+   "order": 24,
    "group": "right-of-way",
    "boats": [
     "yacht",
@@ -7702,7 +8020,7 @@
   },
   {
    "id": "kaltstart",
-   "order": 24,
+   "order": 25,
    "group": "scenario",
    "boats": [
     "yacht"
