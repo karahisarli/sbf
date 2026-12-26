@@ -645,7 +645,7 @@ export function createCoach({ lesson, manoeuvres, questions, common = {}, harbou
         title: text(lesson.title), goal: text(lesson.goal),
         stage: lesson.stages ? { id: stageNow.id, title: text(stageNow.title), index: stages.indexOf(stageNow), count: stages.length } : null,
         steps: inStage.map(s => ({ id: s.def.id, kind: s.def.kind, text: text(s.def.text), status: s.status, progress: s.progress, skipped: !!s.skipped, scope: s.def.scope || null })),
-        step: d ? { id: d.id, kind: d.kind, text: text(d.text), detail: text(d.detail), scope: d.scope || null } : null,
+        step: d ? { id: d.id, kind: d.kind, text: text(d.text), detail: text(d.detail), how: text(d.hint), scope: d.scope || null, command: d.kind === 'command' && m ? { id: pending || wanted(d), ...text(commandText(pending || wanted(d))), meaning: text(commandText(pending || wanted(d)).meaning) } : null } : null, // how, command: for the coach who shows it
         hint: text(explain || (lastMistake && mistakeAge < 8 ? lastMistake : note && noteAge < 7 ? note : hint)),
         explain: text(explain),
         commands: d?.kind === 'command' ? offered.map(id => ({ id, ...text(commandText(id)) })) : d?.kind === 'choice' ? d.options.map(o => ({ id: o.id, ...text(o) })) : [],

@@ -11,6 +11,8 @@ Reference for look and feel: Poyraz (third-person view of the boat, wind dial bo
 | `site/sim/index.html`, `main.js`, `menu.js`, `hud.js`, `windview.js`, `bake.js`, `weather.js`, `lang.js`, `sim.css` | page, loop and input, menu, instruments, visible wind, live weather, language |
 | `site/sim/physics.js`, `data/boats.json` | boat motion and wind, boat values |
 | `site/sim/world.js`, `data/terrain*`, `data/harbour.json` | lake, mountains, sky, water, harbour |
+| `site/sim/helmsman.js` | a sailor who can sail every lesson; used by the lesson tests and by the demonstration |
+| `site/sim/demo.js` | demonstration: the coach sails the lesson, with a card to read before each step |
 | `site/sim/coach.js`, `data/manoeuvres.json`, `data/lessons.json` | coach engine, manoeuvres once as data, lessons |
 | `site/sim/dinghy.js` | training dinghy model with crew |
 | `site/models/yacht.js` | keel yacht (made by the parts trainer) |
@@ -118,6 +120,15 @@ Levels: 0 none, 1 quiet, 2 normal, 3 busy summer weekend. Other boats also keep 
 - The clock stops while a question or a right-of-way choice is open (`view.pause`).
 - `run.track` keeps the sailed track in memory, one point a second; the chart draws it and a replay can use it later.
 - `window.sim` lets tests step the world without drawing.
+
+## Demonstration and heel
+
+- Every lesson opens with an intro in the middle of the screen: goal, commands, "Coach zeigt es mir" or "Selbst segeln". `api.show(true|false)` starts the demonstration or hands over, `api.next()` closes a card, `api.sail()` starts the user's own turn. Keys: G (show me / I sail myself), Enter or Space (go on).
+- While a card or the intro is open the simulation stands still. Long stretches run three times as fast.
+- `coach.view.step` carries `how` and `command` (with `meaning`); hud.js shows them large in the middle.
+- `helmsman.js` runs in Node and in the page. When a lesson gets a new step that needs steering, give it a job there, otherwise the lesson tests get stuck.
+- The coach should show a lesson without mistakes. In the cold start, picking up the person sometimes takes a second attempt.
+- Heel: the automatic crew (`crew.heel` in boats.json) lets the dinghy lean about 6 to 8 degrees close-hauled; the yacht is not balanced by the crew. The gauge at the bottom left shows the angle. The values are not confirmed by the instructor.
 
 ## sound.js
 
