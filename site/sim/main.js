@@ -10,6 +10,7 @@ import { createVessel, createCrew, disposeVesselCache } from './traffic-models.j
 import { bake } from './bake.js';
 import { createWindView } from './windview.js';
 import { liveWeather, warningFor } from './weather.js';
+import { createSound } from './sound.js';
 import { createMenu } from './menu.js';
 import { createHud } from './hud.js';
 import { lang, tx } from './lang.js';
@@ -29,6 +30,7 @@ const FREE = {
 const AT_BERTH = { at: 'berth:home', offset: null, twa: null, speed: 0, hoist: { main: 0, jib: 0 }, engine: { on: false, throttle: 0 }, flags: { lifejackets: true, fenders: true, lines: { bow: true, stern: true } } };
 
 let D, renderer, run = null, menu, hud, loading = 0;
+const sound = createSound();
 
 async function boot() {
   const s = '/sim/data/';
@@ -45,7 +47,7 @@ function busy(text) { $('load').hidden = !text; $('load').textContent = text || 
 const frame = () => new Promise(r => setTimeout(r, 30));
 
 async function start(o) { // o: {lesson, stage, port, boat, wind (knots) | null, hour, cloud, warning, traffic, berth, quality}
-  const mine = ++loading; stop(); busy(tx('Der Bodensee wird geladen …', 'Loading Lake Constance …')); await frame();
+  sound.wake(); const mine = ++loading; stop(); busy(tx('Der Bodensee wird geladen …', 'Loading Lake Constance …')); await frame();
   let world, model;
   try {
     if (!renderer) { renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' }); renderer.info.autoReset = false; }
@@ -70,7 +72,7 @@ async function start(o) { // o: {lesson, stage, port, boat, wind (knots) | null,
     world.setSky({ ...(o.day && { day: o.day }), hour: o.hour, cloud: o.cloud ?? .3, warning: o.warning ?? warningFor(begin.wind.gust * KN) });
     r.marker = makeMarker(); scene.add(r.marker);
     r.ratio = Math.min(devicePixelRatio || 1, o.quality === 'low' ? 1.25 : o.quality === 'medium' ? 1.5 : 2);
-    resize(); hud.open(r); step(1 / 30); draw(0); busy('');
+    sound.boat(o.boat); resize(); hud.open(r); step(1 / 30); draw(0); busy('');
     $('view').focus({ preventScroll: true }); r.last = performance.now(); r.raf = requestAnimationFrame(loop);
   } catch (e) {
     console.error(e); world?.dispose(); run = null; $('sim').hidden = true; $('menu').hidden = false; busy('');
@@ -79,7 +81,7 @@ async function start(o) { // o: {lesson, stage, port, boat, wind (knots) | null,
 }
 
 function stop() {
-  if (!run) return; const r = run; run = null; cancelAnimationFrame(r.raf); hud.close(); $('sim').hidden = true; $('menu').hidden = false; busy('');
+  if (!run) return; const r = run; run = null; cancelAnimationFrame(r.raf); sound.rest(); hud.close(); $('sim').hidden = true; $('menu').hidden = false; busy('');
   r.windView.dispose(); for (const v of r.vessels.values()) v.model.dispose?.(); disposeVesselCache(); r.model.dispose(); r.scene.traverse(x => { if (x.userData.own) { x.geometry.dispose(); x.material.dispose(); } }); r.world.dispose(); renderer.renderLists.dispose();
 }
 
@@ -130,6 +132,7 @@ const api = {
   pause(on = !run.paused) { run.paused = on; hud.refresh(); },
   camera() { const c = run.cam, m = ['chase', 'helm', 'top']; c.mode = m[(m.indexOf(c.mode) + 1) % 3]; c.look = c.tilt = 0; run.model.first(c.mode === 'helm'); },
   wind() { run.windView.group.visible = !run.windView.group.visible; },
+  get sound() { return sound.on; }, mute() { sound.toggle(); },
   rate() { run.rate = run.rate === 1 ? 2 : run.rate === 2 ? 4 : 1; },
   coach() { run.coachOn = !run.coachOn; },
   engine() { const c = run.boat.controls; c.engine = !c.engine; c.throttle = 0; },
@@ -161,20 +164,9 @@ function effects() {
     case 'sky': r.world.setSky({ warning: e.warning }); break;
     case 'wind': r.wind.set({ dir: e.dir, speed: e.speed && e.speed / KN, gust: e.gust && e.gust / KN }); break;
     case 'encounter': r.traffic.encounter(e.args); break;
-    case 'sound': horn(e.blasts || ['long']); break;
+    case 'sound': sound.horn(e.blasts || ['long']); break;
   }
   const f = r.flags.lines; if (!f.bow && !f.stern) r.moor = null; else r.moor ??= mooringLines(r.boat.state, r.port, r.dims);
-}
-
-let audio;
-function horn(blasts) {
-  try {
-    audio ??= new AudioContext(); let t = audio.currentTime + .05;
-    for (const b of blasts) {
-      const d = b === 'long' ? 4 : 1, g = audio.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .06); g.gain.setValueAtTime(.12, t + d - .1); g.gain.linearRampToValueAtTime(0, t + d); g.connect(audio.destination);
-      for (const f of [310, 370]) { const o = audio.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const lp = audio.createBiquadFilter(); lp.frequency.value = 1100; o.connect(lp).connect(g); o.start(t); o.stop(t + d); } t += d + 1;
-    }
-  } catch { /* no sound, the text still says it */ }
 }
 
 const held = () => run.paused || run.view?.finished && run.lesson.id !== 'frei' && hud.modal || run.view?.pause || run.view?.step?.kind === 'question';
@@ -190,7 +182,7 @@ function step(dt) {
   r.lines = lines; r.boat.step(dt, { t: r.t, wind: r.wind, current: { x: 0, z: 0 }, depthAt: r.world.depthAt, walls: r.port.walls, lines, fenders: r.flags.fenders });
   const s = r.boat.state;
   r.traffic.update(dt, { x: s.x, z: s.z, heading: s.heading, speed: s.speed, length: r.dims.length, beam: r.dims.beam, propulsion: s.engine ? 'engine' : 'sail', tack: s.tack, twd: s.twd, course: s.course, held: s.held }, { t: r.t });
-  const events = r.boat.takeEvents(); for (const e of events) hud.event(e);
+  const events = r.boat.takeEvents(); for (const e of events) { hud.event(e); sound.event(e); }
   r.coach.update(dt, { t: r.t, state: s, controls: c, events, flags: r.flags, world: { harbour: r.port, mob: r.mob }, traffic: { situations: r.traffic.situations, events: r.traffic.takeEvents(), vessels: r.traffic.vessels } });
   r.view = r.coach.view; if (r.view.finished && !r.ended) { r.ended = true; hud.finish(); }
   const last = r.track.at(-1); if (!last || r.t - last.t >= 1) { r.track.push({ t: r.t, x: s.x, z: s.z }); if (r.track.length > 3600) r.track.shift(); }
@@ -244,20 +236,21 @@ function loop(now) {
   const r = run; if (!r) return; r.raf = requestAnimationFrame(loop);
   const gap = (now - r.last) / 1000, real = Math.min(.25, gap); r.last = now;
   let dt = held() ? 0 : real * r.rate, left = dt; while (left > 1e-4) { const q = Math.min(left, .05); step(q); left -= q; if (held()) break; }
-  if (!dt) effects(); draw(dt); if (now - r.hudAt > 66) { r.hudAt = now; hud.update(); }
+  if (!dt) effects(); draw(dt); sound.update(r.boat.state, { quiet: !!held(), camera: r.cam.mode }); if (now - r.hudAt > 66) { r.hudAt = now; hud.update(); }
   r.slow = gap > .8 ? 0 : real > .04 ? r.slow + 1 : Math.max(0, r.slow - 2); if (r.slow > 45 && r.ratio > .7) { r.slow = 0; r.ratio *= .82; resize(); } // a slow device gets fewer pixels; a covered window, drawn once a second, does not count
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden && run) api.pause(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && run) { api.pause(true); sound.rest(); } }); // a hidden page draws nothing, so it must fall silent here
 
 // ------------------------------------------------------------------ keys, drag, wheel
 const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', KeyW: 'in', ArrowUp: 'in', KeyS: 'out', ArrowDown: 'out', KeyR: 'jin', KeyF: 'jout' };
-const PRESS = { KeyP: () => api.pause(), KeyV: () => api.camera(), KeyX: () => api.wind(), KeyZ: () => api.rate(), KeyC: () => api.coach(), KeyI: () => api.engine(), KeyE: () => api.throttle(run.boat.controls.throttle + .2), KeyQ: () => api.throttle(run.boat.controls.throttle - .2), KeyT: () => api.auto(), KeyB: () => api.back(), KeyM: () => hud.map(), KeyH: () => hud.help() };
+const PRESS = { KeyP: () => api.pause(), KeyV: () => api.camera(), KeyX: () => api.wind(), KeyZ: () => api.rate(), KeyC: () => api.coach(), KeyI: () => api.engine(), KeyE: () => api.throttle(run.boat.controls.throttle + .2), KeyQ: () => api.throttle(run.boat.controls.throttle - .2), KeyT: () => api.auto(), KeyB: () => api.back(), KeyN: () => api.mute(), KeyM: () => hud.map(), KeyH: () => hud.help() };
 addEventListener('keydown', e => {
   if (!run || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'Escape') { if (!hud.escape()) api.pause(); return; }
   const input = e.target.closest?.('input,select'); if (input && e.code.startsWith('Arrow')) return;
   if (KEYS[e.code] && !hud.modal) { run.keys.add(KEYS[e.code]); e.preventDefault(); } else if (!e.repeat && PRESS[e.code]) { PRESS[e.code](); hud.refresh(); } else if (/^(Digit|Numpad)[1-4]$/.test(e.code)) hud.pick(+e.code.slice(-1) - 1);
 });
+addEventListener('pointerdown', () => run && sound.wake()); // a phone may have stopped the sound, after a call for example
 addEventListener('keyup', e => run?.keys.delete(KEYS[e.code])); addEventListener('blur', () => run?.keys.clear());
 {
   const v = $('view'), on = new Map(); let pinch = 0;

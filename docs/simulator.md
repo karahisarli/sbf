@@ -118,3 +118,7 @@ Levels: 0 none, 1 quiet, 2 normal, 3 busy summer weekend. Other boats also keep 
 - The clock stops while a question or a right-of-way choice is open (`view.pause`).
 - `run.track` keeps the sailed track in memory, one point a second; the chart draws it and a replay can use it later.
 - `window.sim` lets tests step the world without drawing.
+
+## sound.js
+
+Wind, sails and motor, made with Web Audio (no recordings): the rush and whistle follow `aws`, flapping follows `flapMain`/`flapJib`, a sail that fills again and a gybe give one thump, the motor follows `rpm` (dinghy: outboard, yacht: inboard diesel). Ship signals (`{type:'sound'}` from the coach) use the same output. Button "Ton"/"Sound" or key N turns everything off; nothing is stored. Sound fades out while the simulation is paused, during questions and on a hidden page. The pitches and volumes are invented, not measured.

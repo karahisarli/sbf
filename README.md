@@ -19,7 +19,7 @@ The English translation of the questions and the help in all three languages are
 
 ## Simulator
 
-A 3D sailing trainer on Lake Constance at `/sim` (German), `/en/sim` (English) and `/tr/sim` (English with Turkish help). Lessons, a guided "cold start" of a yacht and free sailing, from an invented training harbour or from Langenargen, Lindau or Konstanz. Wind comes from the lesson, from Open-Meteo or from the person. No score, no clock, nothing stored.
+A 3D sailing trainer on Lake Constance at `/sim` (German), `/en/sim` (English) and `/tr/sim` (English with Turkish help). Lessons, a guided "cold start" of a yacht and free sailing, from an invented training harbour or from Langenargen, Lindau or Konstanz. Wind comes from the lesson, from Open-Meteo or from the person. Wind, sails and motor can be heard (button to mute). No score, no clock, nothing stored.
 
 - `site/sim/` holds the page. `docs/simulator.md` explains the parts and their interfaces.
 - Boat values are in `site/sim/data/boats.json`, manoeuvres with their commands in `manoeuvres.json`, lessons in `lessons.json`, right-of-way rules in `traffic.json`. Nothing in them has been confirmed by an instructor yet (`"confirmed": false`).
