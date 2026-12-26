@@ -23,10 +23,7 @@ function rippleTexture(aniso) { // slopes x,z in RG, height in B, foam pattern i
 
 const WAVES = /* glsl */`
 uniform vec4 uW[${NW}]; uniform float uA[${NW}]; uniform sampler2D uDepth;
-float calmAt(vec2 p){           // sheltered water inside the breakwaters
-  float in_ = smoothstep(-61., -58., p.x) * smoothstep(61., 58., p.x) * smoothstep(1.5, -1.5, p.y);
-  return mix(1., .09 + .42 * exp(-length(p) / 17.), in_);
-}
+float calmAt(vec2 p){ vec2 q = p / ${(DM * 2).toFixed(1)} + .5; vec2 e = min(q, 1. - q); return min(e.x, e.y) < .002 ? 1. : texture2D(uDepth, q).g; } // sheltered water inside the breakwaters
 float depthMap(vec2 p){ vec2 q = p / ${(DM * 2).toFixed(1)} + .5; vec2 e = min(q, 1. - q); return min(e.x, e.y) < .002 ? 60. : texture2D(uDepth, q).r; }
 `;
 const VERT = /* glsl */`
@@ -136,12 +133,14 @@ void main(){
 }`;
 
 const WAKE_N = 96;
-export function createWater({ renderer, scene, u, quality, depthAt, envTex, hide }) {
-  const hi = quality === 'high', aniso = Math.min(hi ? 8 : 4, renderer.capabilities.getMaxAnisotropy());
+export function createWater({ renderer, scene, u, quality, land, envTex, hide }) {
+  const hi = quality !== 'low', mirror = quality === 'high', aniso = Math.min(hi ? 8 : 4, renderer.capabilities.getMaxAnisotropy());
   // depth map, shared by JS and shader
-  const dArr = new Float32Array(DN * DN), half = new Uint16Array(DN * DN); for (let j = 0, i = 0; j < DN; j++) for (let k = 0; k < DN; k++, i++) { half[i] = THREE.DataUtils.toHalfFloat(Math.max(-2, Math.min(60, depthAt((k + .5) / DN * DM * 2 - DM, (j + .5) / DN * DM * 2 - DM)))); dArr[i] = THREE.DataUtils.fromHalfFloat(half[i]); }
-  const depthTex = new THREE.DataTexture(half, DN, DN, THREE.RedFormat, THREE.HalfFloatType); depthTex.minFilter = depthTex.magFilter = THREE.LinearFilter; depthTex.needsUpdate = true;
-  const depthMap = (x, z) => { let p = (x / (DM * 2) + .5), q = (z / (DM * 2) + .5); if (Math.min(p, q, 1 - p, 1 - q) < .002) return 60; p = p * DN - .5; q = q * DN - .5; const i = Math.floor(p), j = Math.floor(q), f = p - i, g = q - j, o = j * DN + i; return lerp(lerp(dArr[o], dArr[o + 1], f), lerp(dArr[o + DN], dArr[o + DN + 1], f), g); };
+  const dArr = new Float32Array(DN * DN), cArr = new Float32Array(DN * DN), half = new Uint16Array(DN * DN * 2), hf = THREE.DataUtils.toHalfFloat, fh = THREE.DataUtils.fromHalfFloat;
+  for (let j = 0, i = 0; j < DN; j++) for (let k = 0; k < DN; k++, i++) { const x = (k + .5) / DN * DM * 2 - DM, z = (j + .5) / DN * DM * 2 - DM; dArr[i] = fh(half[i * 2] = hf(Math.max(-2, Math.min(60, land.drawDepth(x, z))))); cArr[i] = fh(half[i * 2 + 1] = hf(land.calmAt(x, z))); }
+  const depthTex = new THREE.DataTexture(half, DN, DN, THREE.RGFormat, THREE.HalfFloatType); depthTex.minFilter = depthTex.magFilter = THREE.LinearFilter; depthTex.needsUpdate = true;
+  const map = (a, out) => (x, z) => { let p = (x / (DM * 2) + .5), q = (z / (DM * 2) + .5); if (Math.min(p, q, 1 - p, 1 - q) < .002) return out; p = p * DN - .5; q = q * DN - .5; const i = Math.floor(p), j = Math.floor(q), f = p - i, g = q - j, o = j * DN + i; return lerp(lerp(a[o], a[o + 1], f), lerp(a[o + DN], a[o + DN + 1], f), g); };
+  const depthMap = map(dArr, 60), calmAt = map(cArr, 1);
 
   // fixed candidates; amplitudes follow the wind, so nothing jumps when it shifts
   const r = rng(41), cand = []; for (const L0 of LENGTHS) for (let i = 0; i < DIRS; i++) { const L = L0 * (.88 + .24 * r()), k = 2 * Math.PI / L, a = (i + .7 * (r() - .5)) / DIRS * 2 * Math.PI; cand.push({ L, k, kx: k * Math.sin(a), kz: -k * Math.cos(a), a, om: Math.sqrt(G * k), ph: r() * 6.283, A: 0 }); }
@@ -155,14 +154,13 @@ export function createWater({ renderer, scene, u, quality, depthAt, envTex, hide
     active = [...cand].sort((a, b) => b.A - a.A).slice(0, NW); hs = lerp(hs, waveHeight(U), ease);
   }
   const phase = (c, t) => c.ph - (c.om * t) % (2 * Math.PI);
-  const calmAt = (x, z) => { const k = step01(-61, -58, x) * (1 - step01(58, 61, x)) * (1 - step01(-1.5, 1.5, z)); return lerp(1, .09 + .42 * Math.exp(-Math.hypot(x, z) / 17), k); };
   function waveAt(x, z, t) {
     let y = 0, sx = 0, sz = 0; for (const c of active) { const p = c.kx * x + c.kz * z + phase(c, t), a = c.A, st = a * c.k, s = a * (Math.sin(p) + st * Math.sin(2 * p)); y += a * (Math.cos(p) + .5 * st * Math.cos(2 * p)); sx -= c.kx * s; sz -= c.kz * s; }
     const k = calmAt(x, z) * step01(-.1, 2, depthMap(x, z)); sx *= k; sz *= k; const l = 1 / Math.hypot(sx, 1, sz); return { y: y * k, nx: -sx * l, nz: -sz * l };
   }
 
   // polar grid round the camera: dense ahead and close, thin behind and far away
-  const AZ = hi ? 208 : 140, rings = [0, .5]; while (rings[rings.length - 1] < 95000) { const q = rings[rings.length - 1]; rings.push(q + Math.max(hi ? .22 : .3, q * (q < 200 ? (hi ? .034 : .048) : q < 1500 ? .07 : .2))); }
+  const AZ = hi ? 176 : 140, rings = [0, .5]; while (rings[rings.length - 1] < 95000) { const q = rings[rings.length - 1]; rings.push(q + Math.max(hi ? .22 : .3, q * (q < 200 ? (hi ? .034 : .048) : q < 1500 ? .07 : .2))); }
   const vr = [], ix = []; for (const q of rings) for (let i = 0; i <= AZ; i++) vr.push((i / AZ * 2 - 1) * Math.PI, q);
   for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < AZ; i++) { const a = j * (AZ + 1) + i, b = a + 1, c = a + AZ + 1, d = c + 1; if (j) ix.push(a, b, c); ix.push(b, d, c); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('ring', new THREE.Float32BufferAttribute(vr, 2)); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(vr.length / 2 * 3), 3)); geo.setIndex(ix);
@@ -184,14 +182,14 @@ export function createWater({ renderer, scene, u, quality, depthAt, envTex, hide
   const mu = { ...u, uW: { value: w4 }, uA: { value: amps }, uDepth: { value: depthTex }, uRip: { value: rippleTexture(aniso) }, uGrid: { value: new THREE.Vector3(0, 1, 0) }, uPix: { value: .001 }, uHs: { value: .1 }, uEnv: { value: envTex }, uEnvMax: { value: 5 },
     uRot: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uScr: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uRotW: { value: new THREE.Vector2(1, 0) }, uWake: { value: wakeRT.texture }, uWakeBox: { value: new THREE.Vector4() }, uGust: { value: gustTex }, uGustBox: { value: gBox },
     uLP: { value: Array.from({ length: LAMPS }, () => new THREE.Vector4(0, 5, 0, 0)) }, uLC: { value: Array.from({ length: LAMPS }, () => new THREE.Color(0, 0, 0)) }, uHull: { value: new THREE.Vector4() }, uHullDir: { value: new THREE.Vector4() }, uMirror: { value: null }, uMirrorM: { value: new THREE.Matrix4() } };
-  const defines = { LAMPS, HULL: 1 }; if (hi) { defines.MIRROR = 1; defines.FINE = 1; }
+  const defines = { LAMPS, HULL: 1 }; if (hi) defines.FINE = 1; if (mirror) defines.MIRROR = 1;
   const mat = new THREE.ShaderMaterial({ uniforms: mu, defines, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: true, side: THREE.FrontSide });
   const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = -1; mesh.name = 'water'; scene.add(mesh);
   const lay = new THREE.Vector3(), size = new THREE.Vector2();
 
   // planar mirror for harbour, boats and trees, only in 'high'
   let mirrorRT = null; const mc = new THREE.PerspectiveCamera(), plane = new THREE.Plane(), cp = new THREE.Vector4(), qv = new THREE.Vector4(), rot = new THREE.Matrix4(), eye = new THREE.Vector3(), look = new THREE.Vector3(), up = new THREE.Vector3(), cc = new THREE.Color();
-  if (hi) { mirrorRT = new THREE.WebGLRenderTarget(512, 288, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); mu.uMirror.value = mirrorRT.texture; }
+  if (mirror) { mirrorRT = new THREE.WebGLRenderTarget(512, 288, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); mu.uMirror.value = mirrorRT.texture; }
   let busy = false;
   mesh.onBeforeRender = (rr, sc, cam) => {
     if (busy || !cam.isPerspectiveCamera) return;

@@ -36,16 +36,17 @@ vec3 ground(vec3 p, vec3 n, float dist, out float rough){
   return c;
 }`;
 
-export function groundMaterial(u, near) {
+export function groundMaterial(u, near, cover = null) {
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff, fog: false });
   m.onBeforeCompile = s => {
-    for (const k of ['uSkyLut', 'uSunDir', 'uKeyDir', 'uKeyCol', 'uAmbUp', 'uBeta', 'uNight', 'uTime', 'uCloud', 'uNoise', 'uWind']) s.uniforms[k] = u[k];
+    for (const k of ['uSkyLut', 'uSunDir', 'uKeyDir', 'uKeyCol', 'uAmbUp', 'uBeta', 'uNight', 'uTime', 'uCloud', 'uNoise', 'uWind']) s.uniforms[k] = u[k]; if (cover) s.uniforms.uCover = { value: cover };
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       varying vec3 vWP; varying vec3 vGN;`).replace('#include <begin_vertex>', `vec3 transformed = position; vWP = position; vGN = normal;
       vec2 cd = position.xz - cameraPosition.xz; transformed.y -= dot(cd, cd) * ${CURVE.toExponential()};`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       ${ATMO}
       ${GROUND}
+      ${cover ? 'uniform sampler2D uCover;' : ''}
       uniform vec2 uWind;`).replace('#include <map_fragment>', `
       float gd = distance(vWP, cameraPosition), wd; vec3 gn = normalize(vGN);
       diffuseColor.rgb = ground(vWP, gn, gd, wd);
@@ -55,12 +56,16 @@ export function groundMaterial(u, near) {
         float edge = vWP.y + (d1.g - .5) * .5 + (d2.g - .5) * .25;
         vec3 lawn = mix(vec3(.052,.088,.022), vec3(.10,.135,.040), d1.r * .6 + d2.r * .4);
         float r0 = length(vWP.xz); 
+${cover ? `
+        { vec4 cv = texture2D(uCover, vec2(vWP.x, -vWP.z) / 1280. + .5); lawn = mix(lawn, cv.rgb * (.78 + .30 * d2.g + .18 * d3.g), cv.a); } // streets, squares, parks
+` : `
         { // a road behind the harbour, lanes and the path along the shore
           vec2 q = vWP.xz; float w1 = q.y + 128. - 9. * sin(q.x / 71.) - 6. * sin(q.x / 29. + 1.), w2 = q.x - 62. - 10. * sin(q.y / 60.), w3 = q.x + 74. + 8. * sin(q.y / 45.), w4 = q.y + 46. - 5. * sin(q.x / 33.) - 2. * sin(q.x / 13.);
           float inl = smoothstep(-104., -128., q.y), rd = min(abs(w1) - 2.9, min(abs(w2) + 40. * (1. - inl), abs(w3) + 40. * (1. - inl)) - 2.3), pth = max(abs(w4) - 1.2, 76. - abs(q.x));
           vec3 tar = mix(vec3(.10,.10,.10), vec3(.155,.15,.145), d2.g), gv = mix(vec3(.24,.21,.165), vec3(.33,.30,.24), d3.g);
           lawn = mix(lawn, vec3(.085,.115,.035), smoothstep(1.4, .2, min(rd, pth)) * .6); lawn = mix(lawn, gv, smoothstep(.25, -.1, pth)); lawn = mix(lawn, tar, smoothstep(.2, -.1, rd)); }
-        diffuseColor.rgb = mix(lawn, diffuseColor.rgb, smoothstep(330., 620., r0));
+`}
+        diffuseColor.rgb = mix(lawn, diffuseColor.rgb, smoothstep(${cover ? '570., 640.' : '330., 620.'}, r0));
         diffuseColor.rgb *= mix(1., .62 + .76 * (d2.g * .5 + d3.g * .5), exp(-gd / 220.));
         vec3 gravel = mix(vec3(.20,.18,.145), vec3(.36,.34,.29), d3.g * .6 + d2.g * .4);
         diffuseColor.rgb = mix(gravel, diffuseColor.rgb, smoothstep(.55, .95, edge));
@@ -77,7 +82,7 @@ export function groundMaterial(u, near) {
       .replace('#include <opaque_fragment>', `outgoingLight = hazed(outgoingLight, vWP, cameraPosition);
       #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'ground' + near; return m;
+  m.customProgramCacheKey = () => 'ground' + near + !!cover; return m;
 }
 
 function sectorMeshes(pos, nor, tris, sectorOf, sectors, mat, group) { // tris: index list, split by azimuth so the camera can drop what is behind it
@@ -90,8 +95,8 @@ function sectorMeshes(pos, nor, tris, sectorOf, sectors, mat, group) { // tris: 
   return total;
 }
 
-export function createTerrain({ land, u, quality }) {
-  const group = new THREE.Group(), farG = new THREE.Group(); group.add(farG); const hi = quality === 'high', F = land.meta.far, matN = groundMaterial(u, true), matF = groundMaterial(u, false);
+export function createTerrain({ land, u, quality, cover = null }) {
+  const group = new THREE.Group(), farG = new THREE.Group(); group.add(farG); const hi = quality !== 'low', F = land.meta.far, matN = groundMaterial(u, true, cover), matF = groundMaterial(u, false);
   const stats = {};
   { // far relief: polar grid as stored, only what can be seen from the lake
     const st = hi ? 1 : 2, A = F.az / st, R = F.rings, V = A * R, pos = new Float32Array(V * 3), nor = new Float32Array(V * 3), rad = new Float32Array(R), H = new Float32Array(V);
@@ -107,12 +112,12 @@ export function createTerrain({ land, u, quality }) {
     stats.far = sectorMeshes(pos, nor, tris, v => Math.floor((v % A) / A * 32), 32, matF, farG);
   }
   { // near fan, fine round the harbour
-    const A = hi ? 576 : 384, rad = [14]; while (rad[rad.length - 1] < 2560) { const r = rad[rad.length - 1]; rad.push(r + (hi ? 1 : 1.6) * (r < 190 ? 2.1 : 2.1 + (r - 190) * .045)); }
+    const A = !hi ? 384 : cover ? 480 : 576, rad = [14]; while (rad[rad.length - 1] < 2560) { const r = rad[rad.length - 1]; rad.push(r + (hi ? 1 : 1.6) * (r < 190 ? 2.1 : 2.1 + (r - 190) * .045)); }
     const R = rad.length, V = A * R, pos = new Float32Array(V * 3), nor = new Float32Array(V * 3), H = new Float32Array(V);
     for (let j = 0; j < R; j++) for (let i = 0; i < A; i++) { const k = j * A + i, a = i / A * 2 * Math.PI, x = Math.sin(a) * rad[j], z = -Math.cos(a) * rad[j]; let h = land.height(x, z); if (rad[j] > 2500) h -= 1; H[k] = h; pos[k * 3] = x; pos[k * 3 + 1] = Math.max(h, -14); pos[k * 3 + 2] = z; }
     for (let k = 0; k < V; k++) { if (H[k] < -4) { nor[k * 3 + 1] = 1; continue; } const x = pos[k * 3], z = pos[k * 3 + 2], e = 1.5 + Math.hypot(x, z) * .008, gx = (land.height(x + e, z) - land.height(x - e, z)) / (2 * e), gz = (land.height(x, z + e) - land.height(x, z - e)) / (2 * e), l = 1 / Math.hypot(gx, 1, gz); nor[k * 3] = -gx * l; nor[k * 3 + 1] = l; nor[k * 3 + 2] = -gz * l; }
-    const tris = []; for (let j = 0; j < R - 1; j++) for (let i = 0; i < A; i++) { const a = j * A + i, b = j * A + (i + 1) % A, c = a + A, d = b + A; if (rad[j] < 330) { if (Math.max(H[a], H[b], H[c], H[d]) > -4) tris.push(a, b, c, b, d, c); continue; }
-      if (i & 1) continue; const e = j * A + (i + 2) % A, f = e + A; if (Math.max(H[a], H[b], H[e], H[c], H[f]) < -4) continue; // half as many columns further out
+    const tris = []; for (let j = 0; j < R - 1; j++) for (let i = 0; i < A; i++) { const a = j * A + i, b = j * A + (i + 1) % A, c = a + A, d = b + A; if (rad[j] < 330) { if (Math.max(H[a], H[b], H[c], H[d]) > -1.4) tris.push(a, b, c, b, d, c); continue; }
+      if (i & 1) continue; const e = j * A + (i + 2) % A, f = e + A; if (Math.max(H[a], H[b], H[e], H[c], H[f]) < -1.4) continue; // half as many columns further out
       if (rad[j - 1] < 330) tris.push(a, b, c, b, f, c, b, e, f); else tris.push(a, e, c, e, f, c); }
     const g = new THREE.Group(); stats.near = sectorMeshes(pos, nor, tris, v => Math.floor((v % A) / A * 12), 12, matN, g); g.children.forEach(m => m.receiveShadow = true); group.add(g);
   }

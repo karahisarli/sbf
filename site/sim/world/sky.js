@@ -146,7 +146,7 @@ void main(){
 }`;
 
 export function createSky({ renderer, scene, u, quality }) {
-  const hi = quality === 'high', W = hi ? 2048 : 1280, H = hi ? 640 : 384;
+  const hi = quality !== 'low', W = hi ? 2048 : 1280, H = hi ? 640 : 384;
   const lut = new THREE.DataTexture(new Uint16Array(64 * 64 * 4), 64, 64, THREE.RGBAFormat, THREE.HalfFloatType);
   lut.minFilter = lut.magFilter = THREE.LinearFilter; u.uSkyLut.value = lut;
   const mk = () => { const r = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false, wrapS: THREE.RepeatWrapping }); return r; };

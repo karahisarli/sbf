@@ -12,16 +12,16 @@
   "klar-zur-wende": {
    "who": "helm",
    "de": "Klar zur Wende?",
-   "en": "Ready to tack?",
+   "en": "Klar zur Wende? (Ready to tack?)",
    "tr": "Tramolaya hazır mı?",
    "meaning": { "de": "Damit kündigst du eine Wende an.", "en": "This announces a tack.", "tr": "Bu, tramolayı haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "ree": {
    "who": "helm",
    "de": "Ree!",
-   "en": "Ree! (Tacking now)",
+   "en": "Ree! (Tacking now!)",
    "tr": "Ree! (Şimdi tramola)",
    "meaning": { "de": "„Ree“ heißt: Jetzt dreht der Bug durch den Wind.", "en": "\"Ree\" means: the bow now goes through the wind.", "tr": "\"Ree\": baş şimdi rüzgârdan geçiyor demek." },
    "effects": [
@@ -37,10 +37,10 @@
   "ueber-die-fock": {
    "who": "helm",
    "de": "Über die Fock!",
-   "en": "Jib across!",
+   "en": "Über die Fock! (Jib across!)",
    "tr": "Flok karşıya!",
    "meaning": { "de": "Damit holt die Crew die Fock auf die neue Leeseite.", "en": "With this the crew brings the jib to the new lee side.", "tr": "Bununla ekip floku yeni rüzgâraltı tarafına alır." },
-   "reply": { "de": "Fock ist über!", "en": "Jib is across!", "tr": "Flok karşıda!" },
+   "reply": { "de": "Fock ist über!", "en": "Fock ist über! (Jib is across!)", "tr": "Flok karşıda!" },
    "effects": [
     {
      "type": "set",
@@ -54,25 +54,25 @@
   "klar-zur-halse": {
    "who": "helm",
    "de": "Klar zur Halse?",
-   "en": "Ready to gybe?",
+   "en": "Klar zur Halse? (Ready to gybe?)",
    "tr": "Kavançaya hazır mı?",
    "meaning": { "de": "Damit kündigst du eine Halse an.", "en": "This announces a gybe.", "tr": "Bu, kavançayı haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "hol-dicht-grossschot": {
    "who": "helm",
    "de": "Hol dicht die Großschot!",
-   "en": "Sheet in the main!",
+   "en": "Hol dicht die Großschot! (Sheet in the main!)",
    "tr": "Ana yelken ıskotasını al!",
    "meaning": { "de": "Das Großsegel wird dicht geholt, zum Beispiel vor der Halse.", "en": "The mainsail is sheeted in, for example before a gybe.", "tr": "Ana yelken içeri alınır, örneğin kavançadan önce." },
-   "reply": { "de": "Großschot ist dicht!", "en": "Main is in!", "tr": "Ana ıskota alındı!" },
+   "reply": { "de": "Großschot ist dicht!", "en": "Großschot ist dicht! (Main is in!)", "tr": "Ana ıskota alındı!" },
    "confirmed": false
   },
   "rund-achtern": {
    "who": "helm",
    "de": "Rund achtern!",
-   "en": "Stern through the wind!",
+   "en": "Rund achtern! (Stern through the wind!)",
    "tr": "Kıç rüzgârdan geçiyor!",
    "meaning": { "de": "„Rund achtern“ gehört zur Halse: Das Heck geht durch den Wind.", "en": "\"Rund achtern\" belongs to the gybe: the stern goes through the wind.", "tr": "\"Rund achtern\" kavançaya aittir: kıç rüzgârdan geçer." },
    "confirmed": false
@@ -80,37 +80,37 @@
   "fier-auf-grossschot": {
    "who": "helm",
    "de": "Fier auf die Großschot!",
-   "en": "Ease the mainsheet!",
+   "en": "Fier auf die Großschot! (Ease the mainsheet!)",
    "tr": "Ana yelken ıskotasını boşla!",
    "meaning": { "de": "Das Großsegel wird aufgefiert, also weiter herausgelassen.", "en": "The mainsail is eased, so it goes further out.", "tr": "Ana yelken boşlanır, yani dışarı bırakılır." },
-   "reply": { "de": "Großschot ist gefiert!", "en": "Main is eased!", "tr": "Ana ıskota boşlandı!" },
+   "reply": { "de": "Großschot ist gefiert!", "en": "Großschot ist gefiert! (Main is eased!)", "tr": "Ana ıskota boşlandı!" },
    "confirmed": false
   },
   "klar-zur-q-wende": {
    "who": "helm",
    "de": "Klar zur Q-Wende?",
-   "en": "Ready for the Q-tack?",
+   "en": "Klar zur Q-Wende? (Ready for the Q-tack?)",
    "tr": "Q-tramolaya hazır mı?",
    "meaning": { "de": "Damit kündigst du eine Q-Wende an.", "en": "This announces a Q-tack.", "tr": "Bu, Q-tramolayı haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "klar-zum-aufschiessen": {
    "who": "helm",
    "de": "Klar zum Aufschießen?",
-   "en": "Ready to shoot into the wind?",
+   "en": "Klar zum Aufschießen? (Ready to shoot into the wind?)",
    "tr": "Rüzgâra dönmeye hazır mı?",
    "meaning": { "de": "Damit kündigst du den Aufschießer an: in den Wind drehen und stehen bleiben.", "en": "This announces turning into the wind to stop.", "tr": "Bu, rüzgâra dönüp durmayı haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "schoten-los": {
    "who": "helm",
    "de": "Schoten los!",
-   "en": "Let go the sheets!",
+   "en": "Schoten los! (Let go the sheets!)",
    "tr": "Iskotaları boşalt!",
    "meaning": { "de": "Alle Schoten werden losgeworfen, das Boot verliert Fahrt.", "en": "All sheets are let go and the boat slows down.", "tr": "Bütün ıskotalar bırakılır, tekne yavaşlar." },
-   "reply": { "de": "Schoten sind los!", "en": "Sheets are free!", "tr": "Iskotalar boş!" },
+   "reply": { "de": "Schoten sind los!", "en": "Schoten sind los! (Sheets are free!)", "tr": "Iskotalar boş!" },
    "effects": [
     {
      "type": "set",
@@ -127,19 +127,19 @@
   "klar-zum-beidrehen": {
    "who": "helm",
    "de": "Klar zum Beidrehen?",
-   "en": "Ready to heave to?",
+   "en": "Klar zum Beidrehen? (Ready to heave to?)",
    "tr": "Faça etmeye hazır mı?",
    "meaning": { "de": "Damit kündigst du das Beidrehen an.", "en": "This announces heaving to.", "tr": "Bu, faça edip beklemeyi haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "ree-fock-back": {
    "who": "helm",
    "de": "Ree – Fock bleibt back!",
-   "en": "Ree – jib stays backed!",
+   "en": "Ree – Fock bleibt back! (Ree – jib stays backed!)",
    "tr": "Ree – flok ters kalsın!",
    "meaning": { "de": "Die Fock bleibt nach der Wende in Luv stehen. Das gehört zum Beidrehen.", "en": "The jib stays to windward after the tack. That belongs to heaving to.", "tr": "Flok tramoladan sonra rüzgârüstünde kalır. Bu, beklemeye geçişe aittir." },
-   "reply": { "de": "Fock bleibt back!", "en": "Jib stays backed!", "tr": "Flok ters kalıyor!" },
+   "reply": { "de": "Fock bleibt back!", "en": "Fock bleibt back! (Jib stays backed!)", "tr": "Flok ters kalıyor!" },
    "effects": [
     {
      "type": "set",
@@ -154,10 +154,10 @@
   "fock-back": {
    "who": "helm",
    "de": "Fock back!",
-   "en": "Back the jib!",
+   "en": "Fock back! (Back the jib!)",
    "tr": "Floku ters tut!",
    "meaning": { "de": "Die Crew hält die Fock nach Luv. So drückt der Wind den Bug weg.", "en": "The crew holds the jib to windward, so the wind pushes the bow away.", "tr": "Ekip floku rüzgârüstüne tutar, rüzgâr başı iter." },
-   "reply": { "de": "Fock ist back!", "en": "Jib is backed!", "tr": "Flok ters!" },
+   "reply": { "de": "Fock ist back!", "en": "Fock ist back! (Jib is backed!)", "tr": "Flok ters!" },
    "effects": [
     {
      "type": "set",
@@ -172,64 +172,64 @@
   "anluven-am-wind": {
    "who": "helm",
    "de": "Anluven auf Amwindkurs – hol dicht die Schoten!",
-   "en": "Head up to close-hauled – sheet in!",
+   "en": "Anluven auf Amwindkurs – hol dicht die Schoten! (Head up to close-hauled – sheet in!)",
    "tr": "Orsaya çık – ıskotaları al!",
    "meaning": { "de": "Beim Anluven dreht der Bug zum Wind hin.", "en": "When you head up, the bow turns towards the wind.", "tr": "Orsalarken baş rüzgâra döner." },
-   "reply": { "de": "Schoten sind dicht!", "en": "Sheets are in!", "tr": "Iskotalar alındı!" },
+   "reply": { "de": "Schoten sind dicht!", "en": "Schoten sind dicht! (Sheets are in!)", "tr": "Iskotalar alındı!" },
    "confirmed": false
   },
   "abfallen-raumschots": {
    "who": "helm",
    "de": "Abfallen auf Raumschotkurs – fier auf die Schoten!",
-   "en": "Bear away to a broad reach – ease the sheets!",
+   "en": "Abfallen auf Raumschotkurs – fier auf die Schoten! (Bear away to a broad reach – ease the sheets!)",
    "tr": "Geniş apaza in – ıskotaları boşla!",
    "meaning": { "de": "Beim Abfallen dreht der Bug vom Wind weg.", "en": "When you bear away, the bow turns away from the wind.", "tr": "Kafayı açarken baş rüzgârdan uzaklaşır." },
-   "reply": { "de": "Schoten sind gefiert!", "en": "Sheets are eased!", "tr": "Iskotalar boşlandı!" },
+   "reply": { "de": "Schoten sind gefiert!", "en": "Schoten sind gefiert! (Sheets are eased!)", "tr": "Iskotalar boşlandı!" },
    "confirmed": false
   },
   "recht-so": {
    "who": "helm",
    "de": "Recht so!",
-   "en": "Steady as she goes!",
+   "en": "Recht so! (Steady as she goes!)",
    "tr": "Böyle gel!",
    "meaning": { "de": "„Recht so“ heißt: Diesen Kurs jetzt halten.", "en": "\"Recht so\" means: hold this course now.", "tr": "\"Recht so\": bu rotayı koru demek." },
-   "reply": { "de": "Recht so!", "en": "Steady!", "tr": "Böyle!" },
+   "reply": { "de": "Recht so!", "en": "Recht so! (Steady!)", "tr": "Böyle!" },
    "confirmed": false
   },
   "boje-ueber-bord": {
    "who": "helm",
    "de": "Boje über Bord!",
-   "en": "Buoy (person) overboard!",
+   "en": "Boje über Bord! (Buoy (person) overboard!)",
    "tr": "Şamandıra (adam) denize düştü!",
    "meaning": { "de": "So ruft, wer jemanden über Bord fallen sieht.", "en": "Whoever sees somebody fall in calls this.", "tr": "Birinin düştüğünü gören böyle bağırır." },
-   "reply": { "de": "Boje über Bord!", "en": "Buoy overboard!", "tr": "Şamandıra denizde!" },
+   "reply": { "de": "Boje über Bord!", "en": "Boje über Bord! (Buoy overboard!)", "tr": "Şamandıra denizde!" },
    "confirmed": false
   },
   "rettungsmittel": {
    "who": "helm",
    "de": "Rettungsmittel zuwerfen – Ausguck halten!",
-   "en": "Throw the lifebuoy – keep a lookout!",
+   "en": "Rettungsmittel zuwerfen – Ausguck halten! (Throw the lifebuoy – keep a lookout!)",
    "tr": "Can simidini at – gözünü ayırma!",
    "meaning": { "de": "Das gilt, wenn jemand im Wasser ist.", "en": "This is for when somebody is in the water.", "tr": "Bu, suda biri varken söylenir." },
-   "reply": { "de": "Rettungsmittel ist draußen, ich sehe die Person!", "en": "Lifebuoy is out, I can see the person!", "tr": "Can simidi atıldı, kişiyi görüyorum!" },
+   "reply": { "de": "Rettungsmittel ist draußen, ich sehe die Person!", "en": "Rettungsmittel ist draußen, ich sehe die Person! (Lifebuoy is out, I can see the person!)", "tr": "Can simidi atıldı, kişiyi görüyorum!" },
    "confirmed": false
   },
   "klar-zum-ablegen": {
    "who": "helm",
    "de": "Klar zum Ablegen?",
-   "en": "Ready to cast off?",
+   "en": "Klar zum Ablegen? (Ready to cast off?)",
    "tr": "Avara etmeye hazır mı?",
    "meaning": { "de": "Damit kündigst du das Ablegen an.", "en": "This announces leaving the berth.", "tr": "Bu, iskeleden ayrılmayı haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "vorleine-los": {
    "who": "helm",
    "de": "Vorleine los!",
-   "en": "Let go the bow line!",
+   "en": "Vorleine los! (Let go the bow line!)",
    "tr": "Baş halatını çöz!",
    "meaning": { "de": "Die vordere Leine wird gelöst.", "en": "The bow line is let go.", "tr": "Baştaki halat çözülür." },
-   "reply": { "de": "Vorleine ist los!", "en": "Bow line is off!", "tr": "Baş halatı çözüldü!" },
+   "reply": { "de": "Vorleine ist los!", "en": "Vorleine ist los! (Bow line is off!)", "tr": "Baş halatı çözüldü!" },
    "effects": [
     {
      "type": "flags",
@@ -245,10 +245,10 @@
   "achterleine-los": {
    "who": "helm",
    "de": "Achterleine los!",
-   "en": "Let go the stern line!",
+   "en": "Achterleine los! (Let go the stern line!)",
    "tr": "Kıç halatını çöz!",
    "meaning": { "de": "Die hintere Leine wird gelöst.", "en": "The stern line is let go.", "tr": "Kıçtaki halat çözülür." },
-   "reply": { "de": "Achterleine ist los!", "en": "Stern line is off!", "tr": "Kıç halatı çözüldü!" },
+   "reply": { "de": "Achterleine ist los!", "en": "Achterleine ist los! (Stern line is off!)", "tr": "Kıç halatı çözüldü!" },
    "effects": [
     {
      "type": "flags",
@@ -264,19 +264,19 @@
   "klar-zum-anlegen": {
    "who": "helm",
    "de": "Klar zum Anlegen? Leinen und Fender klar?",
-   "en": "Ready to berth? Lines and fenders ready?",
+   "en": "Klar zum Anlegen? Leinen und Fender klar? (Ready to berth? Lines and fenders ready?)",
    "tr": "Yanaşmaya hazır mı? Halat ve usturmaça hazır mı?",
    "meaning": { "de": "Damit kündigst du das Anlegen an.", "en": "This announces coming alongside.", "tr": "Bu, yanaşmayı haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "vorleine-fest": {
    "who": "helm",
    "de": "Vorleine fest!",
-   "en": "Make fast the bow line!",
+   "en": "Vorleine fest! (Make fast the bow line!)",
    "tr": "Baş halatını bağla!",
    "meaning": { "de": "Die vordere Leine wird an Land belegt.", "en": "The bow line is made fast ashore.", "tr": "Baş halatı karada bağlanır." },
-   "reply": { "de": "Vorleine ist fest!", "en": "Bow line is fast!", "tr": "Baş halatı bağlı!" },
+   "reply": { "de": "Vorleine ist fest!", "en": "Vorleine ist fest! (Bow line is fast!)", "tr": "Baş halatı bağlı!" },
    "effects": [
     {
      "type": "flags",
@@ -292,10 +292,10 @@
   "achterleine-fest": {
    "who": "helm",
    "de": "Achterleine fest!",
-   "en": "Make fast the stern line!",
+   "en": "Achterleine fest! (Make fast the stern line!)",
    "tr": "Kıç halatını bağla!",
    "meaning": { "de": "Die hintere Leine wird an Land belegt.", "en": "The stern line is made fast ashore.", "tr": "Kıç halatı karada bağlanır." },
-   "reply": { "de": "Achterleine ist fest!", "en": "Stern line is fast!", "tr": "Kıç halatı bağlı!" },
+   "reply": { "de": "Achterleine ist fest!", "en": "Achterleine ist fest! (Stern line is fast!)", "tr": "Kıç halatı bağlı!" },
    "effects": [
     {
      "type": "flags",
@@ -311,10 +311,10 @@
   "fender-rein": {
    "who": "helm",
    "de": "Fender rein!",
-   "en": "Fenders in!",
+   "en": "Fender rein! (Fenders in!)",
    "tr": "Usturmaçaları içeri al!",
    "meaning": { "de": "Die Fender kommen an Bord, sobald der Hafen hinter dir liegt.", "en": "The fenders come aboard once the harbour is behind you.", "tr": "Limandan çıkınca usturmaçalar içeri alınır." },
-   "reply": { "de": "Fender sind drin!", "en": "Fenders are in!", "tr": "Usturmaçalar içeride!" },
+   "reply": { "de": "Fender sind drin!", "en": "Fender sind drin! (Fenders are in!)", "tr": "Usturmaçalar içeride!" },
    "effects": [
     {
      "type": "flags",
@@ -328,10 +328,10 @@
   "fender-raus": {
    "who": "helm",
    "de": "Fender raus!",
-   "en": "Fenders out!",
+   "en": "Fender raus! (Fenders out!)",
    "tr": "Usturmaçaları sark!",
    "meaning": { "de": "Die Fender kommen vor dem Anlegen nach außen.", "en": "The fenders go out before berthing.", "tr": "Yanaşmadan önce usturmaçalar sarkıtılır." },
-   "reply": { "de": "Fender sind raus!", "en": "Fenders are out!", "tr": "Usturmaçalar dışarıda!" },
+   "reply": { "de": "Fender sind raus!", "en": "Fender sind raus! (Fenders are out!)", "tr": "Usturmaçalar dışarıda!" },
    "effects": [
     {
      "type": "flags",
@@ -345,19 +345,19 @@
   "klar-zum-segelsetzen": {
    "who": "helm",
    "de": "Klar zum Segelsetzen?",
-   "en": "Ready to hoist sails?",
+   "en": "Klar zum Segelsetzen? (Ready to hoist sails?)",
    "tr": "Yelken basmaya hazır mı?",
    "meaning": { "de": "Damit kündigst du das Segelsetzen an.", "en": "This announces hoisting the sails.", "tr": "Bu, yelken basmayı haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "heiss-auf-gross": {
    "who": "helm",
    "de": "Heiß auf Großsegel!",
-   "en": "Hoist the mainsail!",
+   "en": "Heiß auf Großsegel! (Hoist the mainsail!)",
    "tr": "Ana yelkeni bas!",
    "meaning": { "de": "Das Großsegel wird hochgezogen.", "en": "The mainsail is hoisted.", "tr": "Ana yelken basılır." },
-   "reply": { "de": "Großsegel geht hoch!", "en": "Mainsail going up!", "tr": "Ana yelken çıkıyor!" },
+   "reply": { "de": "Großsegel geht hoch!", "en": "Großsegel geht hoch! (Mainsail going up!)", "tr": "Ana yelken çıkıyor!" },
    "effects": [
     {
      "type": "set",
@@ -371,10 +371,10 @@
   "heiss-auf-fock": {
    "who": "helm",
    "de": "Heiß auf Fock!",
-   "en": "Hoist the jib!",
+   "en": "Heiß auf Fock! (Hoist the jib!)",
    "tr": "Floku bas!",
    "meaning": { "de": "Die Fock wird hochgezogen.", "en": "The jib is hoisted.", "tr": "Flok basılır." },
-   "reply": { "de": "Fock geht hoch!", "en": "Jib going up!", "tr": "Flok çıkıyor!" },
+   "reply": { "de": "Fock geht hoch!", "en": "Fock geht hoch! (Jib going up!)", "tr": "Flok çıkıyor!" },
    "effects": [
     {
      "type": "set",
@@ -388,19 +388,19 @@
   "klar-zum-segelbergen": {
    "who": "helm",
    "de": "Klar zum Segelbergen?",
-   "en": "Ready to lower sails?",
+   "en": "Klar zum Segelbergen? (Ready to lower sails?)",
    "tr": "Yelken indirmeye hazır mı?",
    "meaning": { "de": "Damit kündigst du das Segelbergen an.", "en": "This announces lowering the sails.", "tr": "Bu, yelken indirmeyi haber verir." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "hol-nieder-fock": {
    "who": "helm",
    "de": "Hol nieder Fock!",
-   "en": "Lower the jib!",
+   "en": "Hol nieder Fock! (Lower the jib!)",
    "tr": "Floku indir!",
    "meaning": { "de": "Die Fock wird heruntergeholt.", "en": "The jib is taken down.", "tr": "Flok indirilir." },
-   "reply": { "de": "Fock ist unten!", "en": "Jib is down!", "tr": "Flok indi!" },
+   "reply": { "de": "Fock ist unten!", "en": "Fock ist unten! (Jib is down!)", "tr": "Flok indi!" },
    "effects": [
     {
      "type": "set",
@@ -414,10 +414,10 @@
   "hol-nieder-gross": {
    "who": "helm",
    "de": "Hol nieder Großsegel!",
-   "en": "Lower the mainsail!",
+   "en": "Hol nieder Großsegel! (Lower the mainsail!)",
    "tr": "Ana yelkeni indir!",
    "meaning": { "de": "Das Großsegel wird heruntergeholt.", "en": "The mainsail is taken down.", "tr": "Ana yelken indirilir." },
-   "reply": { "de": "Großsegel ist unten!", "en": "Mainsail is down!", "tr": "Ana yelken indi!" },
+   "reply": { "de": "Großsegel ist unten!", "en": "Großsegel ist unten! (Mainsail is down!)", "tr": "Ana yelken indi!" },
    "effects": [
     {
      "type": "set",
@@ -431,28 +431,28 @@
   "klar-zum-reffen": {
    "who": "helm",
    "de": "Klar zum Reffen?",
-   "en": "Ready to reef?",
+   "en": "Klar zum Reffen? (Ready to reef?)",
    "tr": "Camadana hazır mı?",
    "meaning": { "de": "Damit kündigst du das Reffen an: weniger Segelfläche bei viel Wind.", "en": "This announces reefing: less sail in strong wind.", "tr": "Bu, camadanı haber verir: sert havada daha az yelken." },
-   "reply": { "de": "Ist klar!", "en": "Ready!", "tr": "Hazır!" },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
    "confirmed": false
   },
   "fier-auf-grossfall": {
    "who": "helm",
    "de": "Fier auf das Großfall!",
-   "en": "Ease the main halyard!",
+   "en": "Fier auf das Großfall! (Ease the main halyard!)",
    "tr": "Ana mandarı boşla!",
    "meaning": { "de": "Das Großsegel kommt ein Stück herunter, bis zur Reffkausch.", "en": "The mainsail comes down to the reef cringle.", "tr": "Ana yelken camadan gözüne kadar iner." },
-   "reply": { "de": "Reffkausch ist eingehakt!", "en": "Reef cringle is hooked in!", "tr": "Camadan gözü takıldı!" },
+   "reply": { "de": "Reffkausch ist eingehakt!", "en": "Reffkausch ist eingehakt! (Reef cringle is hooked in!)", "tr": "Camadan gözü takıldı!" },
    "confirmed": false
   },
   "reffleine-dicht": {
    "who": "helm",
    "de": "Großfall durchsetzen, Reffleine dicht!",
-   "en": "Tension the halyard, haul in the reef line!",
+   "en": "Großfall durchsetzen, Reffleine dicht! (Tension the halyard, haul in the reef line!)",
    "tr": "Mandarı ger, camadan halatını al!",
    "meaning": { "de": "So wird das gereffte Segel wieder glatt.", "en": "This makes the reefed sail flat again.", "tr": "Camadanlı yelken böyle yeniden gergin olur." },
-   "reply": { "de": "Reff ist drin!", "en": "Reef is in!", "tr": "Camadan vuruldu!" },
+   "reply": { "de": "Reff ist drin!", "en": "Reff ist drin! (Reef is in!)", "tr": "Camadan vuruldu!" },
    "effects": [
     {
      "type": "set",
@@ -466,10 +466,10 @@
   "maschine-stopp": {
    "who": "helm",
    "de": "Auskuppeln!",
-   "en": "Engine to neutral!",
+   "en": "Auskuppeln! (Engine to neutral!)",
    "tr": "Vitesi boşa al!",
    "meaning": { "de": "Der Propeller steht dann still.", "en": "The propeller stops then.", "tr": "O zaman pervane durur." },
-   "reply": { "de": "Ist ausgekuppelt!", "en": "In neutral!", "tr": "Vites boşta!" },
+   "reply": { "de": "Ist ausgekuppelt!", "en": "Ist ausgekuppelt! (In neutral!)", "tr": "Vites boşta!" },
    "effects": [
     {
      "type": "set",

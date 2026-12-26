@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { createCoach, resolveStart, check, measure, mooringLines, norm180, DIMS, KN } from '../site/sim/coach.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createCoach, resolveStart, check, measure, mooringLines, portsFor, wayPoint, PORTS, norm180, DIMS, KN } from '../site/sim/coach.js';
 
 const read = p => JSON.parse(readFileSync(new URL('../site/' + p, import.meta.url)));
 const common = read('sim/data/lessons.json'), manoeuvres = read('sim/data/manoeuvres.json');
 const harbour = read('sim/data/harbour.json'), questions = read('data/questions.json');
+const ports = [harbour, ...readdirSync(new URL('../site/sim/data/ports/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => read('sim/data/ports/' + f))];
 const lesson = id => common.lessons.find(l => l.id === id);
 const allSteps = common.lessons.flatMap(l => (l.stages || [{ id: '', steps: l.steps }]).flatMap(st => st.steps.map(s => ({ l, st, s, at: `${l.id}/${st.id}/${s.id}` }))));
 
@@ -40,7 +41,7 @@ test('every text has German, English and Turkish and is short enough', () => {
 test('question ids, commands, manoeuvres, mistakes and step references exist', () => {
   const ids = new Set(questions.questions.map(q => q.id)), mans = new Map(manoeuvres.manoeuvres.map(m => [m.id, m]));
   const cmd = id => assert.ok(manoeuvres.commands[id], 'command ' + id);
-  const hintIds = new Set([...common.hints, ...common.mistakes].map(h => h.id));
+  const hintIds = new Set(['traffic', ...common.hints.map(h => h.id), ...common.mistakes.map(h => h.id)]);
   for (const l of common.lessons) for (const m of l.manoeuvres || []) assert.ok(mans.has(m), l.id + ' ' + m);
   for (const { st, s, at } of allSteps) {
     if (s.kind === 'question') assert.ok(ids.has(s.question), at);
@@ -76,7 +77,7 @@ test('every condition in the data can be evaluated', () => {
     if (c.var) assert.ok(known.has(c.var), 'unknown value ' + c.var);
     check(c, m, ctx);
   };
-  for (const { s } of allSteps) { walk(s.when); walk(s.needs); walk(s.doneWhen); (s.fails || []).forEach(f => walk(f.when)); (s.items || []).forEach(i => walk(i.doneWhen)); if (Array.isArray(s.want)) s.want.forEach(w => walk(w.when)); }
+  for (const { s } of allSteps) { (s.hints || []).forEach(h => walk(h.when)); (Array.isArray(s.marker) ? s.marker : []).forEach(o => walk(o.when)); walk(s.when); walk(s.needs); walk(s.doneWhen); (s.fails || []).forEach(f => walk(f.when)); (s.items || []).forEach(i => walk(i.doneWhen)); if (Array.isArray(s.want)) s.want.forEach(w => walk(w.when)); }
   [...common.hints, ...common.mistakes].forEach(h => walk(h.when));
   for (const x of manoeuvres.manoeuvres) for (const s of x.sequence) { walk(s.until); walk(s.when); }
 });
@@ -252,4 +253,109 @@ test('stages of the cold start: jump, order and preset', () => {
 
 test('rules that only hold on the Bodensee are labelled', () => {
   for (const { s, at } of allSteps) if (/Bodensee/.test(JSON.stringify([s.text.de, s.detail?.de || '']))) assert.equal(s.scope, 'bodensee', at);
+});
+
+// ------------------------------------------------------------ ports, boats, traffic, language
+
+test('lessons say which boats, ports and traffic they allow', () => {
+  for (const l of common.lessons) {
+    assert.ok(l.boats.length && l.boats.every(b => DIMS[b]), l.id);
+    for (const t of l.stages ? l.stages.map(s => s.traffic) : [l.traffic]) assert.ok([0, 1, 2, 3].includes(t), l.id);
+    assert.ok(portsFor(l).length, l.id);
+  }
+  assert.deepEqual(portsFor(lesson('anlegen')), ['uebung']); assert.deepEqual(portsFor(lesson('kaltstart')), PORTS);
+  assert.deepEqual(new Set(ports.map(p => p.id)), new Set(PORTS));
+  assert.deepEqual(portsFor(lesson('ablegen'), ['lindau']), []);
+  assert.equal(resolveStart(lesson('hafenverkehr'), null, harbour).traffic, 3);
+  assert.equal(resolveStart(lesson('kaltstart'), null, harbour, { stage: 'vorbereiten' }).traffic, 2, 'a trip runs on, so it has its traffic from the start');
+  assert.equal(resolveStart(lesson('wende'), null, harbour, { boat: 'yacht' }).boat, 'yacht');
+  assert.equal(resolveStart(lesson('wind-finden'), null, harbour, { boat: 'yacht' }).boat, 'jolle', 'not offered: the default');
+});
+
+test('every port: berth, fairway, entrance and open water are understood', () => {
+  const at = (p, port, heading = 0, dims = DIMS.yacht) => { const s = snapshot({ x: p.x, z: p.z, heading }); return measure(s, { harbour: port, dims }); };
+  for (const port of ports) {
+    const home = port.berths.home, m = at(home, port, home.heading);
+    assert.ok(m.inHarbour && m.outside < -20, port.id); assert.ok(m.wallGap < 1.5, `${port.id} ${m.wallGap}`);
+    const far = at({ x: port.openWater[0], z: port.openWater[1] }, port); assert.ok(!far.inHarbour && far.outside > 100, port.id);
+    const sea = port.fairway.at(-1); assert.ok(at({ x: sea[0], z: sea[1] }, port).outside > 30, port.id + ': the step "hinaus" can be done');
+    const ctx = { harbour: port, dims: DIMS.yacht, state: { ...home }, targets: {}, events: [], memory: {} };
+    assert.ok(check({ all: [{ alongside: 'berth:home', max: 1.3 }, { parallel: 'berth:home', tol: 5 }] }, m, ctx), port.id);
+    ctx.state = { ...home, heading: home.heading + 180 }; assert.ok(check({ parallel: 'berth:home', tol: 5 }, m, ctx));
+    ctx.state = { ...home, heading: home.heading + 90 }; assert.ok(!check({ parallel: 'berth:home', tol: 20 }, m, ctx));
+    // the marker leads out and in again
+    for (const [dir, goal] of [['out', sea], ['in', port.fairway[0]]]) {
+      const p = dir === 'out' ? { x: home.x, z: home.z } : { x: sea[0], z: sea[1] };
+      for (let k = 0; k < 400; k++) { const w = wayPoint(port, p, dir), d = Math.hypot(w.x - p.x, w.z - p.z) || 1; p.x += (w.x - p.x) / d * Math.min(2, d); p.z += (w.z - p.z) / d * Math.min(2, d); }
+      assert.ok(Math.hypot(p.x - goal[0], p.z - goal[1]) < 6, `${port.id} ${dir}`);
+    }
+    for (const l of common.lessons.filter(l => !l.ports || l.ports.includes(port.id))) for (const boat of l.boats) for (const st of l.stages || [{}]) {
+      const r = resolveStart(l, { dir: 77, speed: 4 }, port, { stage: st.id, boat });
+      assert.ok([r.x, r.z, r.heading].every(Number.isFinite)); const q = at(r, port, r.heading, DIMS[boat]);
+      assert.ok(q.wallGap > 0.15, `${port.id} ${l.id} ${st.id}: starts ${q.wallGap} m from a wall`);
+    }
+    const lines = mooringLines(home, port, DIMS.yacht); assert.ok(lines.every(o => o.length < 9 && o.length > 0), port.id);
+  }
+});
+
+test('courses in the text fit the port', () => {
+  for (const port of ports) {
+    const l = lesson('kurs-halten'), st = resolveStart(l, null, port), c = createCoach({ lesson: l, manoeuvres, questions, common, harbour: port, start: st });
+    c.update(0.1, snapshot({ mainHoist: 0, jibHoist: 0 }, { engine: true }));
+    assert.match(c.view.step.text.de, new RegExp(`Kurs ${st.courses.c1} Grad`)); assert.match(c.view.step.text.en, /Steer \d+ degrees/);
+  }
+});
+
+test('the yacht has a wheel: other words, same step', () => {
+  const words = boat => { const l = lesson('wende'), c = createCoach({ lesson: l, manoeuvres, questions, common, harbour, start: resolveStart(l, null, harbour, { boat }) }); c.update(0.1, snapshot()); return JSON.stringify(c.view.steps.map(s => [s.text.de, s.text.en])); };
+  assert.match(words('jolle'), /Pinne/); assert.doesNotMatch(words('yacht'), /Pinne|[Tt]iller/); assert.match(words('yacht'), /Rad zum Wind/);
+});
+
+const other = (o = {}) => ({ id: 'yacht-1', rule: 'sail-port-starboard', duty: 'give-way', both: false, dist: 150, cpa: 3, tcpa: 40, phase: 'normal', text: { de: 'Du musst ausweichen.', en: 'You must give way.', tr: 'Yol ver.' }, vessel: { id: 'yacht-1', x: 0, z: 100 }, ...o });
+const onWater = (state, traffic) => ({ ...snapshot(state), traffic: { situations: [], events: [], vessels: [], ...traffic } });
+
+test('traffic: live advice, explained mistakes, a kind word', () => {
+  const c = start('kurse-zum-wind'), s = other();
+  run(c, onWater({}, { situations: [s] }), 1); assert.equal(c.view.hint.de, 'Du musst ausweichen.');
+  c.update(0.1, onWater({}, { situations: [s], events: [{ type: 'forced-other', vessel: 'yacht-1', rule: s.rule, text: s.text }] }));
+  assert.equal(c.view.mistakes.length, 1); assert.match(c.view.lastMistake.de, /musste dir ausweichen.*Du musst ausweichen/);
+  c.update(0.1, onWater({}, { events: [{ type: 'near-miss', vessel: 'yacht-1', rule: null, text: null }] })); assert.equal(c.view.mistakes.length, 1, 'one meeting, one explanation');
+  c.update(0.1, onWater({}, { events: [{ type: 'gave-way', vessel: 'yacht-2', rule: s.rule, text: s.text }] }));
+  assert.equal(c.view.mistakes.length, 1); assert.match(c.view.log.at(-1).de, /^Gut/);
+  c.update(0.1, snapshot()); // a page without traffic still works
+});
+
+test('a staged meeting: look, decide, act, explained', () => {
+  const c = start('vorfahrt-segel'), port = { tack: 'port', twa: -90 };
+  c.update(0.1, onWater(port)); c.action('continue'); run(c, onWater(port), 5);
+  assert.equal(c.view.step.id, 'backbord-sehen');
+  assert.deepEqual(c.effects().find(e => e.type === 'encounter').args, { rule: 'sail-port-starboard', duty: 'give-way' });
+  run(c, onWater(port), 5); assert.ok(c.effects().some(e => e.type === 'encounter'), 'tried again when nothing could be staged');
+  run(c, onWater(port), 20); assert.match(c.view.hint.de, /zu wenig Platz/); assert.equal(c.view.marker.name, 'openWater');
+  const s = other(); run(c, onWater(port, { situations: [s] }), 1.5);
+  assert.equal(c.view.step.kind, 'choice'); assert.equal(c.view.pause, true); assert.equal(c.view.commands.length, 3);
+  run(c, onWater(port, { situations: [s] }), 3); assert.notEqual(c.view.hint?.de, s.text.de, 'the answer is not given away');
+  assert.equal(c.command('andere'), false); assert.match(c.view.explain.de, /Backbord/); assert.equal(c.command('ich'), true);
+  assert.match(c.view.hint.de, /Richtig/); assert.equal(c.view.marker.name, 'meeting');
+  c.update(0.1, onWater(port, { situations: [s], events: [{ type: 'forced-other', vessel: 'yacht-1', rule: s.rule, text: s.text }] }));
+  assert.equal(c.view.step.id, 'backbord-kurs', 'the meeting is staged once more');
+  run(c, onWater(port), 5); run(c, onWater(port, { situations: [other({ id: 'yacht-1' })] }), 2); assert.equal(c.view.step.id, 'backbord-sehen', 'the old boat does not count');
+  const n = other({ id: 'yacht-2', vessel: { id: 'yacht-2', x: 0, z: 200 } }); run(c, onWater(port, { situations: [n] }), 1.5); c.command('ich');
+  run(c, onWater(port, { situations: [n] }), 2); assert.equal(c.view.step.id, 'backbord-handeln');
+  n.vessel.z = 0; run(c, onWater(port), 5); assert.equal(c.view.step.id, 'steuerbord-kurs');
+});
+
+test('English pages are English: German only for commands and exam terms', () => {
+  const known = /„[^“]+“|"[^"]+"|Bodenseeschifferpatent|Lake Constance|SBF|Bodensee/g, german = /[äöüßÄÖÜ]|\b(der|die|das|und|nicht|Boot|Wind von|Segel|Fahrt|Halse|Schoten?|Pinne|Kurs|Leinen?|Steg|Hafen)\b/;
+  const walk = (o, path) => {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.de === 'string' && typeof o.en === 'string') {
+      const command = path.startsWith('manoeuvres/commands') && !path.includes('meaning');
+      if (command) assert.ok(o.en.startsWith(o.de) && /\(.+\)$/.test(o.en), path);
+      else if (!path.includes('variants') && !path.includes('openQ')) assert.doesNotMatch(o.en.replace(known, ''), german, path + ': ' + o.en);
+      assert.doesNotMatch(o.de, /\b(Sie|Ihnen|Ihre?)\b (?=müssen|sind|haben|können|sollten)|\b(the|and|with)\b/, path);
+    }
+    for (const [k, v] of Object.entries(o)) walk(v, path + '/' + k);
+  };
+  walk(common, 'lessons'); walk(manoeuvres, 'manoeuvres');
 });

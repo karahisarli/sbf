@@ -3,8 +3,14 @@
 //
 // Water in the cockpit: rig.waterMask is an invisible lid over the cockpit opening. It writes
 // depth only and has renderOrder 5. Everything opaque of the boat is drawn before it (0), the
-// water must be drawn after it: give the water mesh renderOrder >= 6 (opaque or transparent).
-// Then water behind the lid fails the depth test, so none shows in the cockpit.
+// water must be drawn after it: opaque water needs renderOrder >= 6.
+// Then water behind the lid fails the depth test, so none shows in the cockpit. A transparent
+// water (as in world/water.js) comes after all opaque meshes anyway, with any renderOrder.
+//
+// Draw calls: most meshes in `parts` are proxies on layer PROXY_LAYER. They keep their place and
+// live vertices for labels (Box3, raycaster.layers.enable(PROXY_LAYER)), but are drawn merged in
+// three batches (boat-paint, boat-wood, boat-moving). To highlight a part, give it another
+// material and call mesh.layers.enable(0).
 import * as THREE from 'three';
 
 const { sin, cos, abs, min, max, sqrt, PI, exp, pow, hypot, atan2 } = Math;
@@ -14,6 +20,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 // ───────────────────────── dimensions
+export const PROXY_LAYER = 31;
 export const DIMS = {
   loa: 5.0, beam: 1.9, draftHull: 0.18, draftBoard: 1.15, mastTop: 7.06, mastZ: -0.85,
   gooseneck: [0, 1.2, -0.79], boomLength: 2.8, mainLuff: 5.6, mainFoot: 2.7, jibLuff: 4.2, jibFoot: 1.9,
@@ -121,7 +128,7 @@ class Build {
   rod(a, b, r, st, n = 6, r2 = r) {
     const A = new V3(...a), B = new V3(...b), d = B.clone().sub(A), l = d.length();
     _q.setFromUnitVectors(new V3(0, 1, 0), d.normalize());
-    return this.geo(new THREE.CylinderGeometry(r2, r, l, n, 1), st, new THREE.Matrix4().compose(A.add(B).multiplyScalar(0.5), _q, new V3(1, 1, 1)));
+    return this.geo(new THREE.CylinderGeometry(r2, r, l, n, 1, !!this.open), st, new THREE.Matrix4().compose(A.add(B).multiplyScalar(0.5), _q, new V3(1, 1, 1)));
   }
   // stacked superellipse sections along y: {y, w, d, z, x, n, st}
   loft(secs, st, mat, ns = 16, sub = 1) {
@@ -144,6 +151,7 @@ class Build {
     return this;
   }
   geometry() {
+    for (let i = 0; i < this.n.length; i += 3) if (hypot(this.n[i], this.n[i + 1], this.n[i + 2]) < 0.5) { this.n[i] = this.n[i + 2] = 0; this.n[i + 1] = 1; } // collapsed ends: no NaN in the shader
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
@@ -177,7 +185,7 @@ class Dyn {
     const m = this.b.mesh(mat, name); const g = m.geometry;
     g.attributes.position.setUsage(THREE.DynamicDrawUsage); g.attributes.normal.setUsage(THREE.DynamicDrawUsage);
     g.boundingSphere = new THREE.Sphere(new V3(0, 1.5, 0), radius);
-    this.P = g.attributes.position.array; this.N = g.attributes.normal.array; this.g = g; this.b = null; return m;
+    this.P = g.attributes.position.array; this.N = g.attributes.normal.array; this.g = g; this.b = null; this.m = m; return m;
   }
   // ring: centre c, axes A (ra), B (rb), A x B = direction of the loft; sl = slope of the normal along it
   ring(L, r, cx, cy, cz, A, ra, B, rb, sl = 0) {
@@ -213,6 +221,7 @@ class Dyn {
       this.ring(L, i, Q[i * 3], Q[i * 3 + 1], Q[i * 3 + 2], _a, rad, _b, rad);
     }
   }
+  hide() { if (this.P[0] || this.P[1] || this.P[2]) this.P.fill(0); }
   flush() { this.g.attributes.position.needsUpdate = true; this.g.attributes.normal.needsUpdate = true; }
 }
 const _ref = new V3(), _t = new V3(), _a = new V3(), _b = new V3();
@@ -260,13 +269,13 @@ function hullTexture(W) {
     g.save(); g.fillStyle = '#17233a'; g.textBaseline = 'middle';
     g.font = `700 ${0.17 * ppm}px "Barlow Semi Condensed", Arial, sans-serif`;
     const x = 0.62 * k; g.translate(s ? W - x : x, top + 0.30 * ppm);
-    g.scale(k / ppm, 1); g.textAlign = s ? 'right' : 'left'; g.fillText('KN 2471', 0, 0); g.restore();
+    g.scale(k / ppm, 1); g.textAlign = s ? 'right' : 'left'; g.fillText('SBF 27', 0, 0); g.restore();
   }
   // transom
   g.save(); g.translate(W / 2, vy(2 * HTX + (1 - 2 * HTX) * 0.70)); g.scale(W / 1.7 / (H * (1 - 2 * HTX) / 0.65), 1);
   g.fillStyle = '#17416f'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const tp = H * (1 - 2 * HTX) / 0.65; g.font = `italic 700 ${0.12 * tp}px Georgia, serif`;
-  g.fillText('Möwe', 0.36 * tp, 0); g.font = `600 ${0.05 * tp}px Arial, sans-serif`; g.fillText('KONSTANZ', 0.36 * tp, 0.1 * tp); g.restore();
+  g.fillText('Übung', 0.36 * tp, 0); g.restore();
   return tex(c);
 }
 
@@ -330,7 +339,7 @@ function numberTexture() {            // sail number with class sign, alpha only
   // gull over two waves (own class sign)
   g.beginPath(); g.moveTo(130, 118); g.quadraticCurveTo(200, 40, 256, 112); g.quadraticCurveTo(312, 40, 382, 118); g.stroke();
   for (const y of [165, 205]) { g.beginPath(); for (let x = 150; x <= 362; x += 4) g.lineTo(x, y + 10 * sin((x - 150) / 212 * 4 * PI)); g.stroke(); }
-  g.font = '700 150px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif'; g.fillText('G 2471', 256, 370, 470);
+  g.font = '700 150px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif'; g.fillText('SBF 27', 256, 370, 470);
   const t = tex(c, false); return t;
 }
 
@@ -859,6 +868,43 @@ export function createDinghy({ quality = 'high' } = {}) {
   add(helm.mesh); add(trimmer.mesh);
   const helmEye = add(new THREE.Object3D()); helmEye.name = 'helmEye';
 
+  // ───────────────────────── batches: static paint, static wood, everything that moves
+  const proxy = (m) => { m.layers.set(PROXY_LAYER); return m; };
+  const concat = (list, get, T = Float32Array) => { let n = 0; for (const m of list) n += get(m).length; const a = new T(n); n = 0; for (const m of list) { a.set(get(m), n); n += get(m).length; } return a; };
+  function batch(list, mat, name) {
+    const g = new THREE.BufferGeometry();
+    for (const [k, w] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3], ['aRM', 2]]) g.setAttribute(k, new THREE.BufferAttribute(concat(list, (m) => m.geometry.attributes[k].array), w));
+    const idx = []; let o = 0; for (const m of list) { const a = m.geometry.index.array; for (let i = 0; i < a.length; i++) idx.push(a[i] + o); m.userData.first = o; o += m.geometry.attributes.position.count; proxy(m); }
+    g.setIndex(idx); const b = new THREE.Mesh(g, mat); b.name = name; b.castShadow = b.receiveShadow = true; b.raycast = () => {}; group.add(b); return b;
+  }
+  // vaneFix is the only static one with an offset
+  vaneFix.geometry.translate(vaneFix.position.x, vaneFix.position.y, vaneFix.position.z); vaneFix.position.set(0, 0, 0);
+  batch([cockpit, mast, saling, wanten, vorstag, vaneFix], paint, 'boat-paint'); batch([deck, trim], wood, 'boat-wood');
+  const dyns = [msD, jsD, vgD, dkD, ttD, helm.d, trimmer.d], rigids = [boomMesh, vaneMesh, rudMesh, extension, board, outboard, outHandle];
+  const moving = batch([...dyns.map((d) => d.m), ...rigids], paint, 'boat-moving'), mvA = moving.geometry.attributes;
+  mvA.position.setUsage(THREE.DynamicDrawUsage); mvA.normal.setUsage(THREE.DynamicDrawUsage); moving.geometry.boundingSphere = new THREE.Sphere(new V3(0, 2.6, 0), 6.5);
+  for (const d of dyns) {              // ropes and crew write straight into the batch
+    const a = d.m.userData.first * 3, b = a + d.P.length; d.P = mvA.position.array.subarray(a, b); d.N = mvA.normal.array.subarray(a, b);
+    d.g.attributes.position.array = d.P; d.g.attributes.normal.array = d.N;
+  }
+  const rigidOf = (m) => ({ m, last: new Float64Array(16), p: m.geometry.attributes.position.array, n: m.geometry.attributes.normal.array, o: m.userData.first });
+  const RG = rigids.map(rigidOf), rm4 = new THREE.Matrix4();
+  function placeRigids() {
+    const P = mvA.position.array, N = mvA.normal.array;
+    for (let q = 0; q < RG.length; q++) {
+      const R = RG[q], e = rm4.elements; let g = R.m, same = true; g.updateMatrix(); rm4.copy(g.matrix);
+      while ((g = g.parent) !== group) { g.updateMatrix(); rm4.premultiply(g.matrix); }
+      for (let i = 0; i < 16; i++) if (R.last[i] !== e[i]) { same = false; R.last[i] = e[i]; }
+      if (same) continue;
+      for (let i = 0, k = R.o * 3; i < R.p.length; i += 3, k += 3) {
+        const x = R.p[i], y = R.p[i + 1], z = R.p[i + 2], a = R.n[i], b = R.n[i + 1], c = R.n[i + 2];
+        P[k] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[k + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[k + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+        N[k] = e[0] * a + e[4] * b + e[8] * c; N[k + 1] = e[1] * a + e[5] * b + e[9] * c; N[k + 2] = e[2] * a + e[6] * b + e[10] * c;
+      }
+    }
+    mvA.position.needsUpdate = mvA.normal.needsUpdate = true;
+  }
+
   // ───────────────────────── state
   const st = { boom: 0.35, jib: 0.3, side: 1, main: 1, jibOut: 1, rudder: 0, luff: 0, luffJib: null, stall: 0, stallJib: 0, time: 0, heel: 0, windSpeed: 5 };
   const cs = { side: 0, hike: 0, count: 2, trimmer: null }, bd = { want: 1, now: 1 }, od = { want: 0, now: 0 };
@@ -905,7 +951,7 @@ export function createDinghy({ quality = 'high' } = {}) {
     rudG.rotation.y = st.rudder; pinne.rotation.y = 0;
     tip.set(-sin(st.rudder) * (TL - 0.02), TY + 0.012, 2.57 - cos(st.rudder) * (TL - 0.02));
     const hasHelm = cs.count > 0, hasTrim = cs.count > 1;
-    helm.mesh.visible = hasHelm; trimmer.mesh.visible = hasTrim;
+    helm.mesh.visible = hasHelm; trimmer.mesh.visible = hasTrim; if (!hasHelm) helm.d.hide(); if (!hasTrim) trimmer.d.hide();
     helm.body(helm.s, helm.hike, st.heel, 1); trimmer.body(trimmer.s, trimmer.hike, st.heel, 0.9);
 
     if (hasHelm) {
@@ -939,7 +985,7 @@ export function createDinghy({ quality = 'high' } = {}) {
     v2.set(sb_ * VGX, GY + BR * VGX - 0.075, GZ + cb_ * VGX); v2.sub(v1).normalize(); hang(0, 6, v3.copy(v1).addScaledVector(v2, 0.07), v2.multiplyScalar(0.15).add(v1), 0);
     vgD.rope(vgB, Q, 0.017); vgD.flush();
 
-    dirk.visible = m < 0.97;
+    dirk.visible = m < 0.97; if (!dirk.visible) dkD.hide();
     if (dirk.visible) { v1.set(0, 6.95, MZ + 0.07); v2.set(sb_ * (BL - 0.03), GY + BR * BL + 0.045, GZ + cb_ * (BL - 0.03)); hang(0, 8, v1, v2, 0.12 * sstep(0.05, 0.4, m)); dkD.rope(dkL, Q, 0.0032); dkD.flush(); }
 
     // trimmer: hands on the working sheet
@@ -986,6 +1032,7 @@ export function createDinghy({ quality = 'high' } = {}) {
 
     bd.now += (bd.want - bd.now) * ease(2.2); boardG.rotation.x = -(1 - bd.now) * 1.42;
     od.now += (od.want - od.now) * ease(2.5); obG.rotation.x = -(1 - od.now) * 1.22; ohG.rotation.x = (1 - od.now) * 2.6;
+    placeRigids();
   }
 
   const rig = {
@@ -995,7 +1042,7 @@ export function createDinghy({ quality = 'high' } = {}) {
       const snap = last === null || st.time < last || st.time - last > 0.6, dt = snap ? 0 : st.time - last; last = st.time;
       update(dt, snap);
     },
-    setVane(a) { vane.rotation.y = -a; },
+    setVane(a) { vane.rotation.y = -a; placeRigids(); },
     crew(o) { if (o.side !== undefined) cs.side = o.side; if (o.hike !== undefined) cs.hike = o.hike; if (o.count !== undefined) cs.count = o.count; if (o.trimmer !== undefined) cs.trimmer = o.trimmer; if (o.balance !== undefined) cs.balance = o.balance; },
     board(v) { bd.want = clamp(v, 0, 1); },
     outboard(o) { od.want = o.down ? 1 : 0; },
@@ -1021,3 +1068,6 @@ export function createDinghy({ quality = 'high' } = {}) {
   return { group, parts, rig, dims: { ...DIMS } };
 }
 const _zAxis = new V3(0, 0, 1);
+
+// building blocks shared with traffic-models.js
+export { Build, S as paintStyle, X as xform, spline, rng, lerp, clamp, sstep };

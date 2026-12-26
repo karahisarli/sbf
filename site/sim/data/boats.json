@@ -14,7 +14,7 @@
     "lateral": { "length": 4.5, "depth": 0.16, "cd": 1.0, "yawLinear": 60, "yawQuadratic": 60, "heelYaw": 0.9 },
     "keel": { "x": 0.62, "area": 0.38, "aspect": 5, "stall": 17, "cd0": 0.012, "depth": 0.6, "lifting": true },
     "rudder": { "x": -2.55, "area": 0.22, "aspect": 4, "stall": 24, "cd0": 0.014, "maxAngle": 40, "rate": 130, "depth": 0.35, "ventilateFrom": 30, "ventilateLoss": 0.6 },
-    "windage": { "front": 1.5, "side": 3.0, "x": -0.12, "height": 0.8 },
+    "windage": { "front": 1.5, "side": 3.0, "x": -0.3, "height": 0.8 },
     "main": { "area": 10, "x": -1.04, "height": 2.75, "foot": 2.55, "minAngle": 4, "maxAngle": 80, "aspect": 3.6, "clMax": 1.3, "peak": 21, "plateCl": 0.95, "plateCd": 1.25, "cd0": 0.075, "luffFrom": 3, "luffTo": 10, "flapCd": 0.09, "boomInertia": 22, "boomMass": 9, "boomDamping": 1.6, "byLeeGain": 5, "sheetIn": 0.7, "sheetOut": 1.8, "hoistTime": 8 },
     "jib": { "area": 4, "x": 1.35, "height": 2.05, "foot": 1.7, "minAngle": 11, "maxAngle": 72, "aspect": 3.4, "clMax": 1.4, "peak": 20, "plateCl": 0.95, "plateCd": 1.2, "cd0": 0.06, "luffFrom": 3, "luffTo": 10, "flapCd": 0.09, "boomInertia": 5, "boomMass": 0, "boomDamping": 3, "byLeeGain": 3, "sheetIn": 0.8, "sheetOut": 2.5, "hoistTime": 5, "tackDelay": 0.7, "tackAngle": 12, "blanket": 0.75 },
     "reefs": [{ "area": 1, "height": 1 }, { "area": 0.8, "height": 0.9 }, { "area": 0.62, "height": 0.8 }], "reefTime": 6,
