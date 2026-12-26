@@ -27,22 +27,34 @@ assert all(len(v)==3 for v in H.values()),'German help missing'
 for n,d in(('topics',T),('help',H)): json.dump(d,open(f'{R}/site/data/{n}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(T),'topics',len(q),'questions',len(H),'with help; missing:',[x for x in q if x not in H][:10])
 
-# parts of the yacht: content/boat.txt -> site/data/boat.json
-B=dict(groups=[],parts=[],videos={})
+# parts of the boats: content/boat.txt and content/boat_de.txt -> site/data/boat.json
+B=dict(groups=[],parts=[],videos={},boats=[],same=[],rows=[])
+G={}
+for l in open(f'{R}/content/boat_de.txt',encoding='utf-8'):
+    if l.strip() and not l.startswith('#'): k,_,x=l.partition('|'); G[k.strip()]=x.strip()
 for l in open(f'{R}/content/boat.txt',encoding='utf-8'):
     l=l.rstrip('\n')
     if l.startswith('#') or not l.strip(): continue
     f=[x.strip() for x in l.split('|')]
     if f[0]=='@': B['groups'].append(dict(id=f[1],de=f[2],en=f[3],tr=f[4])); continue
     if f[0]=='=': B['videos'][f[1]]=dict(id=f[2],title=f[3],by=f[4],len=f[5],note=f[6]); continue
+    if f[0]=='*': B['boats'].append(dict(id=f[1],de=f[2],en=f[3],tr=f[4],model=f[5],parts=f[6].split())); continue
+    if f[0]=='~': B['same'].append(f[1:3]); continue
+    if f[0]=='!': B['rows'].append(dict(de=f[1],en=f[2],cells=[dict(de=a,en=b) for a,b in zip(f[3::2],f[4::2])])); continue
     assert len(f)==8,l
     ids=[]
     for p in f[6].split():
         a,_,b=p[1:].partition('-'); ids+=[f'{C[p[0]]}-{n}' for n in range(int(a),int(b or a)+1)]
     assert set(ids)<=set(q),l
     assert f[7] and all(v in B['videos'] for v in f[7].split()),l
-    B['parts'].append(dict(id=f[0],group=B['groups'][-1]['id'],de=f[1],en=f[2],tr=f[3],help=[f[4],f[5]],q=ids,v=f[7].split()))
-assert len({p['id'] for p in B['parts']})==len(B['parts'])
+    B['parts'].append(dict(id=f[0],group=B['groups'][-1]['id'],de=f[1],en=f[2],tr=f[3],help=dict(de=G[f[0]],en=f[4],tr=f[5]),q=ids,v=f[7].split()))
+P=[p['id'] for p in B['parts']]
+assert len(set(P))==len(P) and set(G)==set(P),set(G)^set(P)
 assert set(B['videos'])=={v for p in B['parts'] for v in p['v']}
+for b in B['boats']:
+    want=set()
+    for x in b['parts']: want|={p['id'] for p in B['parts'] if p['group']==x[1:-1]} if x[0]=='{' else {x}
+    assert want<=set(P),want-set(P); b['parts']=[p for p in P if p in want]
+assert all(len(r['cells'])==len(B['boats']) for r in B['rows'])
 json.dump(B,open(f'{R}/site/data/boat.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
-print(len(B['parts']),'yacht parts',len(B['videos']),'videos')
+print(len(P),'boat parts',{b['id']:len(b['parts']) for b in B['boats']},len(B['videos']),'videos')

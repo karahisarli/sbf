@@ -1,6 +1,8 @@
-/* parts of the yacht (boat.js) */
+/* boats and their parts (boat.js) */
+.comparing .looks{display:none}
 .boat{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);align-items:start}
-.boatstage{position:sticky;top:0;height:min(calc(100svh - 60px),900px);background:linear-gradient(var(--mid),var(--shoal));overflow:hidden}
+.boats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:8px max(12px,env(safe-area-inset-left));border-bottom:1.5px solid var(--line)}.boats button{font-weight:600}
+.boatstage{position:sticky;top:0;height:min(calc(100svh - 122px),900px);background:linear-gradient(var(--mid),var(--shoal));overflow:hidden}
 .boatstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .boatstage canvas:focus-visible{outline-offset:-4px}
 .boatstage button{min-height:44px;padding:6px 14px;font-size:15px}
@@ -21,14 +23,19 @@
 .hint{font-size:18px}
 .links{list-style:none;margin:0;padding:0}.links li{padding:7px 0}.links li+li{border-top:1px solid var(--line)}.links a{display:block;line-height:1.35}.links small{color:var(--soft);font-size:14px}
 .groups{display:flex;flex-wrap:wrap;gap:6px}.groups button{padding:6px 12px;font-size:15px}
-.gname{margin-top:16px}
+.groups+.parts{margin-top:14px}
+.link{min-height:0;padding:0;border:0;background:none;color:var(--mag);text-decoration:underline;font-weight:400;text-align:start;justify-content:start;line-height:1.35}.soft{color:var(--soft)}
+.versus{width:100%;border-collapse:collapse;table-layout:fixed}.versus th,.versus td{text-align:start;vertical-align:top;padding:4px 10px 10px 0;line-height:1.35;overflow-wrap:break-word;hyphens:auto}.versus tbody th{color:var(--soft);font-weight:500;font-size:15px;padding:9px 0 0}.versus tbody{border-top:1px solid var(--line)}.versus thead button{width:100%;padding:6px 8px}
+.opt small{display:block;color:var(--soft)}
 .parts{list-style:none;margin:0;padding:0}.parts button{width:100%;display:block;text-align:start;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 8px;background:none;line-height:1.3}
 .parts small{display:block;color:var(--soft);font-weight:400;font-size:15px}
 .parts button:hover span{text-decoration:underline}.parts button[aria-pressed=true]{background:var(--mag);color:var(--onmag)}.parts button[aria-pressed=true] small{color:inherit}
 .boatpanel .n,.fine{color:var(--soft);font-size:15px;margin:0}
+.boatside .quiet{border-color:transparent;padding-inline:0}
 .quiet{border-color:transparent;background:none;color:var(--mag);text-decoration:underline;justify-self:start;padding-inline:0}
 @media(max-width:860px){
 .boat{grid-template-columns:minmax(0,1fr)}
+.boats{padding:6px 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.boats button{flex:none;padding:6px 12px;font-size:15px}
 .boatstage{height:46svh;min-height:260px;z-index:2;border-bottom:1.5px solid var(--line)}
 .looks{left:8px;top:8px}.zoom{right:8px;top:8px}.flips{left:8px;bottom:8px}
 .boatstage .looks button,.boatstage .flips button{padding:4px 10px;font-size:14px}

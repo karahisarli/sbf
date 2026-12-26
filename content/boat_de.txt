@@ -82,3 +82,21 @@ hecklicht|Weiß, von hinten zu sehen, über 135°.
 topplicht|Weiß, von vorn zu sehen, über 225°. Auf einer Segelyacht nur, wenn der Motor läuft.
 ankerlicht|Ein weißes Rundumlicht. Es brennt, wenn das Boot vor Anker liegt.
 verklicker|Zeigt den scheinbaren Wind, also den Wind, den du auf dem fahrenden Boot spürst.
+bugspiegel | Die flache Vorderseite des Optimisten. Die meisten anderen Boote haben einen spitzen Bug.
+scheuerleiste | Die Leiste an der Oberkante. Sie schützt den Rumpf, wenn er irgendwo anstößt.
+schwert | Vermindert die Abdrift und lässt sich hochziehen. Es hat keinen Ballast, richtet das Boot also nicht auf. Am Wind unten, vor dem Wind oben.
+schwertkasten | Der Kasten, der das Schwert führt und das Wasser draußen hält.
+ducht | Das Querbrett im Boot. Es versteift den Rumpf.
+mastducht | Das Querbrett im Bug, das den Mast aufrecht hält.
+ausreitgurt | Füße darunter einhaken und nach Luv hinauslehnen. So bleibt das Boot aufrecht (Ausreiten).
+lenzer | Ein Ventil im Boden. In Fahrt zieht der Sog das Wasser hinaus.
+auftriebskoerper | Halten das Boot nach einer Kenterung über Wasser, auch wenn es vollgelaufen ist.
+oesfass | Zum Ausschöpfen von Wasser. Immer festbinden.
+paddel | Bringt dich ohne Wind nach Hause und kann ein gebrochenes Ruder ersetzen.
+mastspur | Hält den Mastfuß.
+spriet | Die Stange, die die hintere obere Ecke des Segels nach oben und außen drückt.
+oberliek | Die Oberkante eines Segels mit vier Ecken. Ein Segel mit drei Ecken hat keines.
+klau | Die vordere obere Ecke eines Segels mit vier Ecken.
+piek | Die hintere obere Ecke eines Segels mit vier Ecken. Das Spriet drückt sie nach oben.
+segelbaendsel | Kurze Leinen, die das Segel an Mast und Baum festhalten.
+schleppleine | Die Leine am Bug, zum Schleppen und Festmachen.
