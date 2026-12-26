@@ -1,0 +1,2000 @@
+{
+ "version": 1,
+ "confirmed": false,
+ "note": "Every manoeuvre once. Commands differ from school to school; nothing is confirmed by the instructor yet. helm = person at the tiller, who gives the commands. until / when use the conditions of coach.js. The wording of the texts is our own, the commands follow the sources.",
+ "tiller": {
+  "luv": "tiller to windward, boat bears away",
+  "lee": "tiller to leeward, boat heads up",
+  "mitte": "tiller amidships",
+  "stuetz": "short counter-rudder"
+ },
+ "commands": {
+  "klar-zur-wende": {
+   "who": "helm",
+   "de": "Klar zur Wende?",
+   "en": "Klar zur Wende? (Ready to tack?)",
+   "tr": "Tramolaya hazır mı?",
+   "meaning": { "de": "Damit kündigst du eine Wende an.", "en": "This announces a tack.", "tr": "Bu, tramolayı haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "ree": {
+   "who": "helm",
+   "de": "Ree!",
+   "en": "Ree! (Tacking now!)",
+   "tr": "Ree! (Şimdi tramola)",
+   "meaning": { "de": "„Ree“ heißt: Jetzt dreht der Bug durch den Wind.", "en": "\"Ree\" means: the bow now goes through the wind.", "tr": "\"Ree\": baş şimdi rüzgârdan geçiyor demek." },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "jibSide": "hold"
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "ueber-die-fock": {
+   "who": "helm",
+   "de": "Über die Fock!",
+   "en": "Über die Fock! (Jib across!)",
+   "tr": "Flok karşıya!",
+   "meaning": { "de": "Damit holt die Crew die Fock auf die neue Leeseite.", "en": "With this the crew brings the jib to the new lee side.", "tr": "Bununla ekip floku yeni rüzgâraltı tarafına alır." },
+   "reply": { "de": "Fock ist über!", "en": "Fock ist über! (Jib is across!)", "tr": "Flok karşıda!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "jibSide": "auto"
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "klar-zur-halse": {
+   "who": "helm",
+   "de": "Klar zur Halse?",
+   "en": "Klar zur Halse? (Ready to gybe?)",
+   "tr": "Kavançaya hazır mı?",
+   "meaning": { "de": "Damit kündigst du eine Halse an.", "en": "This announces a gybe.", "tr": "Bu, kavançayı haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "hol-dicht-grossschot": {
+   "who": "helm",
+   "de": "Hol dicht die Großschot!",
+   "en": "Hol dicht die Großschot! (Sheet in the main!)",
+   "tr": "Ana yelken ıskotasını al!",
+   "meaning": { "de": "Das Großsegel wird dicht geholt, zum Beispiel vor der Halse.", "en": "The mainsail is sheeted in, for example before a gybe.", "tr": "Ana yelken içeri alınır, örneğin kavançadan önce." },
+   "reply": { "de": "Großschot ist dicht!", "en": "Großschot ist dicht! (Main is in!)", "tr": "Ana ıskota alındı!" },
+   "confirmed": false
+  },
+  "rund-achtern": {
+   "who": "helm",
+   "de": "Rund achtern!",
+   "en": "Rund achtern! (Stern through the wind!)",
+   "tr": "Kıç rüzgârdan geçiyor!",
+   "meaning": { "de": "„Rund achtern“ gehört zur Halse: Das Heck geht durch den Wind.", "en": "\"Rund achtern\" belongs to the gybe: the stern goes through the wind.", "tr": "\"Rund achtern\" kavançaya aittir: kıç rüzgârdan geçer." },
+   "confirmed": false
+  },
+  "fier-auf-grossschot": {
+   "who": "helm",
+   "de": "Fier auf die Großschot!",
+   "en": "Fier auf die Großschot! (Ease the mainsheet!)",
+   "tr": "Ana yelken ıskotasını boşla!",
+   "meaning": { "de": "Das Großsegel wird aufgefiert, also weiter herausgelassen.", "en": "The mainsail is eased, so it goes further out.", "tr": "Ana yelken boşlanır, yani dışarı bırakılır." },
+   "reply": { "de": "Großschot ist gefiert!", "en": "Großschot ist gefiert! (Main is eased!)", "tr": "Ana ıskota boşlandı!" },
+   "confirmed": false
+  },
+  "klar-zur-q-wende": {
+   "who": "helm",
+   "de": "Klar zur Q-Wende?",
+   "en": "Klar zur Q-Wende? (Ready for the Q-tack?)",
+   "tr": "Q-tramolaya hazır mı?",
+   "meaning": { "de": "Damit kündigst du eine Q-Wende an.", "en": "This announces a Q-tack.", "tr": "Bu, Q-tramolayı haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "klar-zum-aufschiessen": {
+   "who": "helm",
+   "de": "Klar zum Aufschießen?",
+   "en": "Klar zum Aufschießen? (Ready to shoot into the wind?)",
+   "tr": "Rüzgâra dönmeye hazır mı?",
+   "meaning": { "de": "Damit kündigst du den Aufschießer an: in den Wind drehen und stehen bleiben.", "en": "This announces turning into the wind to stop.", "tr": "Bu, rüzgâra dönüp durmayı haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "schoten-los": {
+   "who": "helm",
+   "de": "Schoten los!",
+   "en": "Schoten los! (Let go the sheets!)",
+   "tr": "Iskotaları boşalt!",
+   "meaning": { "de": "Alle Schoten werden losgeworfen, das Boot verliert Fahrt.", "en": "All sheets are let go and the boat slows down.", "tr": "Bütün ıskotalar bırakılır, tekne yavaşlar." },
+   "reply": { "de": "Schoten sind los!", "en": "Schoten sind los! (Sheets are free!)", "tr": "Iskotalar boş!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "autoTrim": false,
+      "main": 1,
+      "jib": 1,
+      "jibSide": "auto"
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "klar-zum-beidrehen": {
+   "who": "helm",
+   "de": "Klar zum Beidrehen?",
+   "en": "Klar zum Beidrehen? (Ready to heave to?)",
+   "tr": "Faça etmeye hazır mı?",
+   "meaning": { "de": "Damit kündigst du das Beidrehen an.", "en": "This announces heaving to.", "tr": "Bu, faça edip beklemeyi haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "ree-fock-back": {
+   "who": "helm",
+   "de": "Ree – Fock bleibt back!",
+   "en": "Ree – Fock bleibt back! (Ree – jib stays backed!)",
+   "tr": "Ree – flok ters kalsın!",
+   "meaning": { "de": "Die Fock bleibt nach der Wende in Luv stehen. Das gehört zum Beidrehen.", "en": "The jib stays to windward after the tack. That belongs to heaving to.", "tr": "Flok tramoladan sonra rüzgârüstünde kalır. Bu, beklemeye geçişe aittir." },
+   "reply": { "de": "Fock bleibt back!", "en": "Fock bleibt back! (Jib stays backed!)", "tr": "Flok ters kalıyor!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "autoTrim": false,
+      "jibSide": "hold"
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "fock-back": {
+   "who": "helm",
+   "de": "Fock back!",
+   "en": "Fock back! (Back the jib!)",
+   "tr": "Floku ters tut!",
+   "meaning": { "de": "Die Crew hält die Fock nach Luv. So drückt der Wind den Bug weg.", "en": "The crew holds the jib to windward, so the wind pushes the bow away.", "tr": "Ekip floku rüzgârüstüne tutar, rüzgâr başı iter." },
+   "reply": { "de": "Fock ist back!", "en": "Fock ist back! (Jib is backed!)", "tr": "Flok ters!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "jibSide": "windward",
+      "jib": 0.2
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "anluven-am-wind": {
+   "who": "helm",
+   "de": "Anluven auf Amwindkurs – hol dicht die Schoten!",
+   "en": "Anluven auf Amwindkurs – hol dicht die Schoten! (Head up to close-hauled – sheet in!)",
+   "tr": "Orsaya çık – ıskotaları al!",
+   "meaning": { "de": "Beim Anluven dreht der Bug zum Wind hin.", "en": "When you head up, the bow turns towards the wind.", "tr": "Orsalarken baş rüzgâra döner." },
+   "reply": { "de": "Schoten sind dicht!", "en": "Schoten sind dicht! (Sheets are in!)", "tr": "Iskotalar alındı!" },
+   "confirmed": false
+  },
+  "abfallen-raumschots": {
+   "who": "helm",
+   "de": "Abfallen auf Raumschotkurs – fier auf die Schoten!",
+   "en": "Abfallen auf Raumschotkurs – fier auf die Schoten! (Bear away to a broad reach – ease the sheets!)",
+   "tr": "Geniş apaza in – ıskotaları boşla!",
+   "meaning": { "de": "Beim Abfallen dreht der Bug vom Wind weg.", "en": "When you bear away, the bow turns away from the wind.", "tr": "Kafayı açarken baş rüzgârdan uzaklaşır." },
+   "reply": { "de": "Schoten sind gefiert!", "en": "Schoten sind gefiert! (Sheets are eased!)", "tr": "Iskotalar boşlandı!" },
+   "confirmed": false
+  },
+  "recht-so": {
+   "who": "helm",
+   "de": "Recht so!",
+   "en": "Recht so! (Steady as she goes!)",
+   "tr": "Böyle gel!",
+   "meaning": { "de": "„Recht so“ heißt: Diesen Kurs jetzt halten.", "en": "\"Recht so\" means: hold this course now.", "tr": "\"Recht so\": bu rotayı koru demek." },
+   "reply": { "de": "Recht so!", "en": "Recht so! (Steady!)", "tr": "Böyle!" },
+   "confirmed": false
+  },
+  "boje-ueber-bord": {
+   "who": "helm",
+   "de": "Boje über Bord!",
+   "en": "Boje über Bord! (Buoy (person) overboard!)",
+   "tr": "Şamandıra (adam) denize düştü!",
+   "meaning": { "de": "So ruft, wer jemanden über Bord fallen sieht.", "en": "Whoever sees somebody fall in calls this.", "tr": "Birinin düştüğünü gören böyle bağırır." },
+   "reply": { "de": "Boje über Bord!", "en": "Boje über Bord! (Buoy overboard!)", "tr": "Şamandıra denizde!" },
+   "confirmed": false
+  },
+  "rettungsmittel": {
+   "who": "helm",
+   "de": "Rettungsmittel zuwerfen – Ausguck halten!",
+   "en": "Rettungsmittel zuwerfen – Ausguck halten! (Throw the lifebuoy – keep a lookout!)",
+   "tr": "Can simidini at – gözünü ayırma!",
+   "meaning": { "de": "Das gilt, wenn jemand im Wasser ist.", "en": "This is for when somebody is in the water.", "tr": "Bu, suda biri varken söylenir." },
+   "reply": { "de": "Rettungsmittel ist draußen, ich sehe die Person!", "en": "Rettungsmittel ist draußen, ich sehe die Person! (Lifebuoy is out, I can see the person!)", "tr": "Can simidi atıldı, kişiyi görüyorum!" },
+   "confirmed": false
+  },
+  "klar-zum-ablegen": {
+   "who": "helm",
+   "de": "Klar zum Ablegen?",
+   "en": "Klar zum Ablegen? (Ready to cast off?)",
+   "tr": "Avara etmeye hazır mı?",
+   "meaning": { "de": "Damit kündigst du das Ablegen an.", "en": "This announces leaving the berth.", "tr": "Bu, iskeleden ayrılmayı haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "vorleine-los": {
+   "who": "helm",
+   "de": "Vorleine los!",
+   "en": "Vorleine los! (Let go the bow line!)",
+   "tr": "Baş halatını çöz!",
+   "meaning": { "de": "Die vordere Leine wird gelöst.", "en": "The bow line is let go.", "tr": "Baştaki halat çözülür." },
+   "reply": { "de": "Vorleine ist los!", "en": "Vorleine ist los! (Bow line is off!)", "tr": "Baş halatı çözüldü!" },
+   "effects": [
+    {
+     "type": "flags",
+     "flags": {
+      "lines": {
+       "bow": false
+      }
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "achterleine-los": {
+   "who": "helm",
+   "de": "Achterleine los!",
+   "en": "Achterleine los! (Let go the stern line!)",
+   "tr": "Kıç halatını çöz!",
+   "meaning": { "de": "Die hintere Leine wird gelöst.", "en": "The stern line is let go.", "tr": "Kıçtaki halat çözülür." },
+   "reply": { "de": "Achterleine ist los!", "en": "Achterleine ist los! (Stern line is off!)", "tr": "Kıç halatı çözüldü!" },
+   "effects": [
+    {
+     "type": "flags",
+     "flags": {
+      "lines": {
+       "stern": false
+      }
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "klar-zum-anlegen": {
+   "who": "helm",
+   "de": "Klar zum Anlegen? Leinen und Fender klar?",
+   "en": "Klar zum Anlegen? Leinen und Fender klar? (Ready to berth? Lines and fenders ready?)",
+   "tr": "Yanaşmaya hazır mı? Halat ve usturmaça hazır mı?",
+   "meaning": { "de": "Damit kündigst du das Anlegen an.", "en": "This announces coming alongside.", "tr": "Bu, yanaşmayı haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "vorleine-fest": {
+   "who": "helm",
+   "de": "Vorleine fest!",
+   "en": "Vorleine fest! (Make fast the bow line!)",
+   "tr": "Baş halatını bağla!",
+   "meaning": { "de": "Die vordere Leine wird an Land belegt.", "en": "The bow line is made fast ashore.", "tr": "Baş halatı karada bağlanır." },
+   "reply": { "de": "Vorleine ist fest!", "en": "Vorleine ist fest! (Bow line is fast!)", "tr": "Baş halatı bağlı!" },
+   "effects": [
+    {
+     "type": "flags",
+     "flags": {
+      "lines": {
+       "bow": true
+      }
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "achterleine-fest": {
+   "who": "helm",
+   "de": "Achterleine fest!",
+   "en": "Achterleine fest! (Make fast the stern line!)",
+   "tr": "Kıç halatını bağla!",
+   "meaning": { "de": "Die hintere Leine wird an Land belegt.", "en": "The stern line is made fast ashore.", "tr": "Kıç halatı karada bağlanır." },
+   "reply": { "de": "Achterleine ist fest!", "en": "Achterleine ist fest! (Stern line is fast!)", "tr": "Kıç halatı bağlı!" },
+   "effects": [
+    {
+     "type": "flags",
+     "flags": {
+      "lines": {
+       "stern": true
+      }
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "fender-rein": {
+   "who": "helm",
+   "de": "Fender rein!",
+   "en": "Fender rein! (Fenders in!)",
+   "tr": "Usturmaçaları içeri al!",
+   "meaning": { "de": "Die Fender kommen an Bord, sobald der Hafen hinter dir liegt.", "en": "The fenders come aboard once the harbour is behind you.", "tr": "Limandan çıkınca usturmaçalar içeri alınır." },
+   "reply": { "de": "Fender sind drin!", "en": "Fender sind drin! (Fenders are in!)", "tr": "Usturmaçalar içeride!" },
+   "effects": [
+    {
+     "type": "flags",
+     "flags": {
+      "fenders": false
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "fender-raus": {
+   "who": "helm",
+   "de": "Fender raus!",
+   "en": "Fender raus! (Fenders out!)",
+   "tr": "Usturmaçaları sark!",
+   "meaning": { "de": "Die Fender kommen vor dem Anlegen nach außen.", "en": "The fenders go out before berthing.", "tr": "Yanaşmadan önce usturmaçalar sarkıtılır." },
+   "reply": { "de": "Fender sind raus!", "en": "Fender sind raus! (Fenders are out!)", "tr": "Usturmaçalar dışarıda!" },
+   "effects": [
+    {
+     "type": "flags",
+     "flags": {
+      "fenders": true
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "klar-zum-segelsetzen": {
+   "who": "helm",
+   "de": "Klar zum Segelsetzen?",
+   "en": "Klar zum Segelsetzen? (Ready to hoist sails?)",
+   "tr": "Yelken basmaya hazır mı?",
+   "meaning": { "de": "Damit kündigst du das Segelsetzen an.", "en": "This announces hoisting the sails.", "tr": "Bu, yelken basmayı haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "heiss-auf-gross": {
+   "who": "helm",
+   "de": "Heiß auf Großsegel!",
+   "en": "Heiß auf Großsegel! (Hoist the mainsail!)",
+   "tr": "Ana yelkeni bas!",
+   "meaning": { "de": "Das Großsegel wird hochgezogen.", "en": "The mainsail is hoisted.", "tr": "Ana yelken basılır." },
+   "reply": { "de": "Großsegel geht hoch!", "en": "Großsegel geht hoch! (Mainsail going up!)", "tr": "Ana yelken çıkıyor!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "mainHoist": 1
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "heiss-auf-fock": {
+   "who": "helm",
+   "de": "Heiß auf Fock!",
+   "en": "Heiß auf Fock! (Hoist the jib!)",
+   "tr": "Floku bas!",
+   "meaning": { "de": "Die Fock wird hochgezogen.", "en": "The jib is hoisted.", "tr": "Flok basılır." },
+   "reply": { "de": "Fock geht hoch!", "en": "Fock geht hoch! (Jib going up!)", "tr": "Flok çıkıyor!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "jibHoist": 1
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "klar-zum-segelbergen": {
+   "who": "helm",
+   "de": "Klar zum Segelbergen?",
+   "en": "Klar zum Segelbergen? (Ready to lower sails?)",
+   "tr": "Yelken indirmeye hazır mı?",
+   "meaning": { "de": "Damit kündigst du das Segelbergen an.", "en": "This announces lowering the sails.", "tr": "Bu, yelken indirmeyi haber verir." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "hol-nieder-fock": {
+   "who": "helm",
+   "de": "Hol nieder Fock!",
+   "en": "Hol nieder Fock! (Lower the jib!)",
+   "tr": "Floku indir!",
+   "meaning": { "de": "Die Fock wird heruntergeholt.", "en": "The jib is taken down.", "tr": "Flok indirilir." },
+   "reply": { "de": "Fock ist unten!", "en": "Fock ist unten! (Jib is down!)", "tr": "Flok indi!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "jibHoist": 0
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "hol-nieder-gross": {
+   "who": "helm",
+   "de": "Hol nieder Großsegel!",
+   "en": "Hol nieder Großsegel! (Lower the mainsail!)",
+   "tr": "Ana yelkeni indir!",
+   "meaning": { "de": "Das Großsegel wird heruntergeholt.", "en": "The mainsail is taken down.", "tr": "Ana yelken indirilir." },
+   "reply": { "de": "Großsegel ist unten!", "en": "Großsegel ist unten! (Mainsail is down!)", "tr": "Ana yelken indi!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "mainHoist": 0
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "klar-zum-reffen": {
+   "who": "helm",
+   "de": "Klar zum Reffen?",
+   "en": "Klar zum Reffen? (Ready to reef?)",
+   "tr": "Camadana hazır mı?",
+   "meaning": { "de": "Damit kündigst du das Reffen an: weniger Segelfläche bei viel Wind.", "en": "This announces reefing: less sail in strong wind.", "tr": "Bu, camadanı haber verir: sert havada daha az yelken." },
+   "reply": { "de": "Ist klar!", "en": "Ist klar! (Ready!)", "tr": "Hazır!" },
+   "confirmed": false
+  },
+  "fier-auf-grossfall": {
+   "who": "helm",
+   "de": "Fier auf das Großfall!",
+   "en": "Fier auf das Großfall! (Ease the main halyard!)",
+   "tr": "Ana mandarı boşla!",
+   "meaning": { "de": "Das Großsegel kommt ein Stück herunter, bis zur Reffkausch.", "en": "The mainsail comes down to the reef cringle.", "tr": "Ana yelken camadan gözüne kadar iner." },
+   "reply": { "de": "Reffkausch ist eingehakt!", "en": "Reffkausch ist eingehakt! (Reef cringle is hooked in!)", "tr": "Camadan gözü takıldı!" },
+   "confirmed": false
+  },
+  "reffleine-dicht": {
+   "who": "helm",
+   "de": "Großfall durchsetzen, Reffleine dicht!",
+   "en": "Großfall durchsetzen, Reffleine dicht! (Tension the halyard, haul in the reef line!)",
+   "tr": "Mandarı ger, camadan halatını al!",
+   "meaning": { "de": "So wird das gereffte Segel wieder glatt.", "en": "This makes the reefed sail flat again.", "tr": "Camadanlı yelken böyle yeniden gergin olur." },
+   "reply": { "de": "Reff ist drin!", "en": "Reff ist drin! (Reef is in!)", "tr": "Camadan vuruldu!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "reef": 1
+     }
+    }
+   ],
+   "confirmed": false
+  },
+  "maschine-stopp": {
+   "who": "helm",
+   "de": "Auskuppeln!",
+   "en": "Auskuppeln! (Engine to neutral!)",
+   "tr": "Vitesi boşa al!",
+   "meaning": { "de": "Der Propeller steht dann still.", "en": "The propeller stops then.", "tr": "O zaman pervane durur." },
+   "reply": { "de": "Ist ausgekuppelt!", "en": "Ist ausgekuppelt! (In neutral!)", "tr": "Vites boşta!" },
+   "effects": [
+    {
+     "type": "set",
+     "controls": {
+      "throttle": 0
+     }
+    }
+   ],
+   "confirmed": false
+  }
+ },
+ "manoeuvres": [
+  {
+   "id": "anluven",
+   "title": { "de": "Anluven", "en": "Heading up", "tr": "Orsalama" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "spfv4",
+    "charly"
+   ],
+   "summary": { "de": "Der Bug dreht zum Wind hin. Die Segel werden dabei dichter geholt.", "en": "The bow turns towards the wind and the sails are sheeted in.", "tr": "Baş rüzgâra doğru döner, yelkenler içeri alınır." },
+   "why": { "de": "Nur mit dichteren Segeln zieht das Boot auf dem höheren Kurs weiter.", "en": "Only with the sails further in does the boat keep pulling on the higher course.", "tr": "Tekne yüksek rotada ancak yelkenler alınırsa ilerler." },
+   "sequence": [
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "anluven-am-wind"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Pinne ruhig nach Lee, der Bug dreht zum Wind.",
+     "en": "Tiller gently to leeward, the bow turns to the wind.",
+     "tr": "Yeke yavaşça rüzgâraltına, baş rüzgâra döner.",
+     "tiller": "lee",
+     "rudder": "to-wind"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Schoten im gleichen Tempo dichter holen.",
+     "en": "Sheet in at the same pace.",
+     "tr": "Iskotaları aynı hızda al.",
+     "sheets": {
+      "main": "in",
+      "jib": "in"
+     },
+     "until": {
+      "var": "course",
+      "is": "am-wind"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "recht-so"
+    }
+   ],
+   "end": { "de": "Das Boot segelt am Wind, die Segel stehen dicht und killen nicht.", "en": "The boat sails close-hauled, sails in and not flapping.", "tr": "Tekne orsada, yelkenler içeride ve yapraklamıyor." },
+   "mistakes": [
+    {
+     "id": "zu-weit",
+     "text": { "de": "Du bist zu weit in den Wind gedreht.", "en": "You turned too far into the wind.", "tr": "Rüzgâra fazla döndün." },
+     "why": { "de": "Dann killen die Segel und das Boot bleibt stehen. Falle etwas ab.", "en": "Then the sails flap and the boat stops. Bear away a little.", "tr": "Yelkenler yapraklar ve tekne durur. Biraz kafayı aç." }
+    },
+    {
+     "id": "schoten-vergessen",
+     "text": { "de": "Die Segel sind noch zu weit offen.", "en": "The sails are still too far out.", "tr": "Yelkenler hâlâ fazla açık." },
+     "why": { "de": "Beim Anluven gehört das Dichtholen immer dazu.", "en": "Heading up always goes with sheeting in.", "tr": "Orsalarken ıskota almak hep birlikte yapılır." }
+    }
+   ],
+   "openQuestions": [
+    "Wortlaut: „Anluven auf Amwindkurs“ oder „Neuer Kurs: am Wind, hol dicht die Schoten“?"
+   ]
+  },
+  {
+   "id": "abfallen",
+   "title": { "de": "Abfallen", "en": "Bearing away", "tr": "Kafayı açma" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "spfv4",
+    "charly"
+   ],
+   "summary": { "de": "Der Bug dreht vom Wind weg. Die Segel werden dabei aufgefiert.", "en": "The bow turns away from the wind and the sails are eased.", "tr": "Baş rüzgârdan uzaklaşır, yelkenler boşlanır." },
+   "why": { "de": "Bleiben die Segel dicht, krängt das Boot stark und dreht schlecht weg.", "en": "If the sails stay in, the boat heels hard and will not turn away well.", "tr": "Yelkenler içeride kalırsa tekne çok yatar ve zor döner." },
+   "sequence": [
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "abfallen-raumschots"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Pinne nach Luv, der Bug dreht vom Wind weg.",
+     "en": "Tiller to windward, the bow turns away from the wind.",
+     "tr": "Yeke rüzgârüstüne, baş rüzgârdan uzaklaşır.",
+     "tiller": "luv",
+     "rudder": "off-wind"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Zuerst die Großschot fieren, dann die Fock.",
+     "en": "Ease the main first, then the jib.",
+     "tr": "Önce ana ıskotayı, sonra floku boşla.",
+     "sheets": {
+      "main": "out",
+      "jib": "out"
+     },
+     "until": {
+      "var": "course",
+      "is": "raumschots"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "recht-so"
+    }
+   ],
+   "end": { "de": "Das Boot segelt raumschots, die Segel stehen weit offen.", "en": "The boat sails on a broad reach with the sails well out.", "tr": "Tekne geniş apazda, yelkenler açık." },
+   "mistakes": [
+    {
+     "id": "zu-weit",
+     "text": { "de": "Du bist zu weit abgefallen, fast vor den Wind.", "en": "You bore away too far, almost dead downwind.", "tr": "Kafayı fazla açtın, neredeyse tam pupa." },
+     "why": { "de": "Dort kann der Baum von selbst überkommen. Luve ein wenig an.", "en": "There the boom may swing over by itself. Head up a little.", "tr": "Orada bumba kendiliğinden geçebilir. Biraz orsala." }
+    },
+    {
+     "id": "schot-dicht",
+     "text": { "de": "Die Großschot ist noch dicht.", "en": "The mainsheet is still in.", "tr": "Ana ıskota hâlâ alınmış." },
+     "why": { "de": "Dann krängt das Boot, und das Ruder verliert Wirkung.", "en": "Then the boat heels and the rudder loses grip.", "tr": "Tekne yatar ve dümen etkisini yitirir." }
+    }
+   ],
+   "openQuestions": [
+    "Wird der neue Kurs im Kommando genannt (Halbwind, raumer Wind)?"
+   ]
+  },
+  {
+   "id": "wende",
+   "title": { "de": "Wende", "en": "Tack", "tr": "Tramola" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "hochheim",
+    "offenburg-wh",
+    "wikibooks",
+    "charly"
+   ],
+   "summary": { "de": "Der Bug geht durch den Wind, von Amwindkurs zu Amwindkurs.", "en": "The bow goes through the wind, from close-hauled to close-hauled.", "tr": "Baş rüzgârdan geçer, orsadan orsaya." },
+   "why": { "de": "Nur mit Wenden kommt man nach Luv. Fahrt ist nötig, weil im Wind kein Segel zieht.", "en": "Only by tacking do you get to windward. You need speed, because head to wind no sail pulls.", "tr": "Rüzgârüstüne ancak tramolayla gidilir. Hız gerekir, çünkü rüzgârda yelken çekmez." },
+   "sequence": [
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Am Wind Fahrt holen und in Luv nach anderen Booten schauen.",
+     "en": "Build speed close-hauled and look to windward for other boats.",
+     "tr": "Orsada hızlan ve rüzgârüstünde tekne var mı bak.",
+     "until": {
+      "var": "course",
+      "is": "am-wind"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zur-wende"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Neue Fockschot in die Hand, alte klar zum Loswerfen.",
+     "en": "New jib sheet in hand, old one ready to let go.",
+     "tr": "Yeni flok ıskotası elde, eskisi bırakmaya hazır."
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "ree"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Pinne zügig nach Lee und durch den Wind drehen.",
+     "en": "Tiller to leeward and turn through the wind.",
+     "tr": "Yekeyi rüzgâraltına it ve rüzgârdan geç.",
+     "tiller": "lee",
+     "rudder": "to-wind",
+     "sheets": {
+      "jib": "hold"
+     },
+     "until": {
+      "event": "tack"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "ueber-die-fock"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Seite wechseln, Pinne mittschiffs, auf dem neuen Bug am Wind steuern.",
+     "en": "Change sides, tiller to the middle, steer close-hauled on the new tack.",
+     "tr": "Taraf değiştir, yeke ortada, yeni kontrada orsa git.",
+     "tiller": "mitte",
+     "sheets": {
+      "main": "in",
+      "jib": "in"
+     },
+     "until": {
+      "var": "course",
+      "is": "am-wind"
+     }
+    }
+   ],
+   "end": { "de": "Am Wind auf dem anderen Bug, die Fock steht in Lee.", "en": "Close-hauled on the other tack, the jib is to leeward.", "tr": "Diğer kontrada orsa, flok rüzgâraltında." },
+   "mistakes": [
+    {
+     "id": "zu-langsam",
+     "text": { "de": "Das Boot war zu langsam und ist im Wind stehen geblieben.", "en": "The boat was too slow and stopped head to wind.", "tr": "Tekne çok yavaştı ve rüzgârda kaldı." },
+     "why": { "de": "Falle ab, hole Fahrt, dann wende neu. Bei wenig Fahrt hilft eine backe Fock.", "en": "Bear away, gain speed, then tack again. A backed jib helps when slow.", "tr": "Kafayı aç, hızlan, yeniden dene. Yavaşken ters flok yardım eder." }
+    },
+    {
+     "id": "zu-weit",
+     "text": { "de": "Du bist nach der Wende zu weit abgefallen.", "en": "You bore away too far after the tack.", "tr": "Tramoladan sonra kafayı fazla açtın." },
+     "why": { "de": "Damit verschenkst du Höhe. Stütze das Ruder früher.", "en": "That wastes ground to windward. Meet her with the rudder earlier.", "tr": "Böylece yükseklik kaybedersin. Dümeni daha erken karşıla." }
+    },
+    {
+     "id": "ohne-kommando",
+     "text": { "de": "Du hast ohne Kommando gewendet.", "en": "You tacked without a command.", "tr": "Komut vermeden tramola attın." },
+     "why": { "de": "Die Crew muss wissen, wann Baum und Fock überkommen.", "en": "The crew must know when boom and jib come across.", "tr": "Ekip bumba ve flokun ne zaman geçeceğini bilmeli." }
+    },
+    {
+     "id": "fock-zu-frueh",
+     "text": { "de": "Die Fock kam zu früh über.", "en": "The jib came across too early.", "tr": "Flok çok erken geçti." },
+     "why": { "de": "Erst wenn sie back steht, hilft sie beim Drehen und füllt sich dann sofort.", "en": "Only when it is backed does it help the turn and then fill at once.", "tr": "Ancak ters dolduktan sonra dönüşe yardım eder." }
+    }
+   ],
+   "variants": [
+    { "de": "„Klar zum Wenden“ statt „Klar zur Wende“.", "en": "\"Klar zum Wenden\" instead of \"Klar zur Wende\".", "tr": "\"Klar zur Wende\" yerine \"Klar zum Wenden\"." },
+    { "de": "„Über das Vorsegel“ statt „Über die Fock“.", "en": "\"Über das Vorsegel\" instead of \"Über die Fock\".", "tr": "\"Über die Fock\" yerine \"Über das Vorsegel\"." }
+   ],
+   "openQuestions": [
+    "„Klar zur Wende“ oder „Klar zum Wenden“?",
+    "Antwort „Ist klar“ oder „Klar“?",
+    "Fock back stehen lassen oder sofort über?"
+   ]
+  },
+  {
+   "id": "halse",
+   "title": { "de": "Halse", "en": "Gybe", "tr": "Kavança" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "hochheim",
+    "offenburg-wh",
+    "nautikfunk",
+    "wikibooks",
+    "bsp"
+   ],
+   "summary": { "de": "Das Heck geht durch den Wind. Das Groß ist vorher dicht und wird danach gefiert.", "en": "The stern goes through the wind. The main is sheeted in first and eased after.", "tr": "Kıç rüzgârdan geçer. Ana yelken önce alınır, sonra boşlanır." },
+   "why": { "de": "Ein dicht geholter Baum hat wenig Weg. So schlägt er nicht über.", "en": "A boom that is sheeted in has little way to travel, so it cannot slam across.", "tr": "İçeri alınmış bumbanın yolu kısadır, bu yüzden çarpmaz." },
+   "sequence": [
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Auf Raumschotkurs gehen und nach Lee schauen.",
+     "en": "Go on to a broad reach and look to leeward.",
+     "tr": "Geniş apaza gel ve rüzgâraltına bak.",
+     "sheets": {
+      "main": "out"
+     },
+     "until": {
+      "var": "course",
+      "is": "raumschots"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zur-halse"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "hol-dicht-grossschot"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Großschot ganz dicht holen.",
+     "en": "Sheet the main right in.",
+     "tr": "Ana ıskotayı tamamen al.",
+     "sheets": {
+      "main": "full-in"
+     },
+     "until": {
+      "var": "main",
+      "max": 0.25
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "rund-achtern"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Langsam weiter abfallen, bis der Baum überkommt. Köpfe runter!",
+     "en": "Keep bearing away slowly until the boom comes over. Heads down!",
+     "tr": "Bumba geçene kadar yavaşça dön. Başları eğin!",
+     "tiller": "luv",
+     "rudder": "off-wind",
+     "until": {
+      "event": "gybe"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "fier-auf-grossschot"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Sofort fieren und mit Stützruder den neuen Kurs halten.",
+     "en": "Ease at once and hold the new course with counter-rudder.",
+     "tr": "Hemen boşla ve karşı dümenle yeni rotayı tut.",
+     "sheets": {
+      "main": "out"
+     },
+     "tiller": "stuetz",
+     "until": {
+      "var": "main",
+      "min": 0.5
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "ueber-die-fock"
+    }
+   ],
+   "end": { "de": "Raumschots auf dem anderen Bug, das Großsegel ist gefiert.", "en": "Broad reach on the other tack, mainsail eased.", "tr": "Diğer kontrada geniş apaz, ana yelken boşlanmış." },
+   "mistakes": [
+    {
+     "id": "patenthalse",
+     "text": { "de": "Der Baum ist mit offener Schot übergeschlagen: eine Patenthalse.", "en": "The boom slammed over with the sheet out: an accidental gybe.", "tr": "Bumba ıskota açıkken çarptı: istenmeyen kavança." },
+     "why": { "de": "Das kann Menschen verletzen, das Rigg beschädigen und die Jolle kentern.", "en": "It can hurt people, damage the rig and capsize a dinghy.", "tr": "İnsanları yaralayabilir, armayı kırabilir, tekneyi devirebilir." }
+    },
+    {
+     "id": "schot-bleibt-dicht",
+     "text": { "de": "Die Großschot ist nach der Halse noch dicht.", "en": "The mainsheet is still in after the gybe.", "tr": "Kavançadan sonra ana ıskota hâlâ içeride." },
+     "why": { "de": "Dann krängt das Boot stark und schießt in den Wind. Sofort fieren.", "en": "Then the boat heels hard and rounds up. Ease at once.", "tr": "Tekne çok yatar ve rüzgâra döner. Hemen boşla." }
+    },
+    {
+     "id": "sonnenschuss",
+     "text": { "de": "Das Boot ist nach der Halse stark angeluvt.", "en": "The boat rounded up hard after the gybe.", "tr": "Tekne kavançadan sonra sertçe orsaladı." },
+     "why": { "de": "Gib kurz Stützruder und fiere die Großschot schneller.", "en": "Give brief counter-rudder and ease the main faster.", "tr": "Kısa karşı dümen ver ve ana yelkeni daha hızlı boşla." }
+    }
+   ],
+   "variants": [
+    { "de": "„Klar zum Halsen“ statt „Klar zur Halse“.", "en": "\"Klar zum Halsen\" instead of \"Klar zur Halse\".", "tr": "\"Klar zur Halse\" yerine \"Klar zum Halsen\"." }
+   ],
+   "openQuestions": [
+    "Kommt „Hol dicht die Großschot“ als eigenes Kommando vor „Rund achtern“?",
+    "Kommt „Über die Fock“ vor oder nach „Fier auf die Großschot“?"
+   ]
+  },
+  {
+   "id": "q-wende",
+   "title": { "de": "Q-Wende", "en": "Q-tack", "tr": "Q-tramola" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "offenburg-mob",
+    "wikibooks",
+    "bsp",
+    "charly"
+   ],
+   "summary": { "de": "Statt einer Halse: anluven, wenden und auf dem neuen Bug wieder abfallen.", "en": "Instead of a gybe: head up, tack and bear away again on the new tack.", "tr": "Kavança yerine: orsala, tramola at ve yeni kontrada yeniden kafayı aç." },
+   "why": { "de": "Bei viel Wind ist die Wende sicherer als die Halse. Der Kurs sieht aus wie ein Q.", "en": "In strong wind a tack is safer than a gybe. The track looks like a Q.", "tr": "Sert havada tramola kavançadan güvenlidir. İz Q harfine benzer." },
+   "sequence": [
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zur-q-wende"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Anluven bis an den Wind, Schoten dabei dicht holen.",
+     "en": "Head up to close-hauled and sheet in.",
+     "tr": "Orsaya kadar çık, ıskotaları al.",
+     "tiller": "lee",
+     "rudder": "to-wind",
+     "sheets": {
+      "main": "in",
+      "jib": "in"
+     },
+     "until": {
+      "var": "course",
+      "is": "am-wind"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "ree"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Ohne Pause weiter durch den Wind drehen.",
+     "en": "Turn on through the wind without a pause.",
+     "tr": "Durmadan rüzgârdan geç.",
+     "tiller": "lee",
+     "rudder": "to-wind",
+     "until": {
+      "event": "tack"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "ueber-die-fock"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Auf dem neuen Bug abfallen und die Schoten fieren.",
+     "en": "Bear away on the new tack and ease the sheets.",
+     "tr": "Yeni kontrada kafayı aç, ıskotaları boşla.",
+     "tiller": "luv",
+     "rudder": "off-wind",
+     "sheets": {
+      "main": "out",
+      "jib": "out"
+     },
+     "until": {
+      "var": "absTwa",
+      "min": 85
+     }
+    }
+   ],
+   "end": { "de": "Halbwind bis raumschots auf dem anderen Bug, ohne Halse.", "en": "Beam to broad reach on the other tack, without a gybe.", "tr": "Kavança olmadan diğer kontrada apaz ya da geniş apaz." },
+   "mistakes": [
+    {
+     "id": "gehalst",
+     "text": { "de": "Du hast gehalst statt gewendet.", "en": "You gybed instead of tacking.", "tr": "Tramola yerine kavança attın." },
+     "why": { "de": "Die Q-Wende soll die Halse gerade vermeiden. Drehe zum Wind hin.", "en": "The Q-tack is there to avoid the gybe. Turn towards the wind.", "tr": "Q-tramola kavançadan kaçınmak içindir. Rüzgâra doğru dön." }
+    },
+    {
+     "id": "zu-langsam",
+     "text": { "de": "Beim Anluven ging zu viel Fahrt verloren.", "en": "You lost too much speed while heading up.", "tr": "Orsalarken çok hız kaybettin." },
+     "why": { "de": "Hole die Schoten beim Anluven mit, dann bleibt Fahrt für die Wende.", "en": "Sheet in while heading up to keep speed for the tack.", "tr": "Orsalarken ıskotaları al, tramolaya hız kalsın." }
+    }
+   ],
+   "openQuestions": [
+    "„Klar zur Q-Wende“ oder einfach „Klar zur Wende“?"
+   ]
+  },
+  {
+   "id": "aufschiesser",
+   "title": { "de": "Aufschießer", "en": "Shooting into the wind", "tr": "Rüzgâra dönüp durma" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "wikibooks",
+    "offenburg-mob",
+    "bsp"
+   ],
+   "summary": { "de": "Das Boot dreht mit losen Schoten in den Wind und bleibt am Ziel stehen.", "en": "The boat turns into the wind with free sheets and stops at the target.", "tr": "Tekne boş ıskotalarla rüzgâra döner ve hedefte durur." },
+   "why": { "de": "Ein Segelboot hat keine Bremse. Im Wind ziehen die Segel nicht und das Boot läuft aus.", "en": "A sailing boat has no brake. Head to wind the sails do not pull and the boat coasts to a stop.", "tr": "Yelkenlinin freni yoktur. Rüzgârda yelken çekmez, tekne kayarak durur." },
+   "sequence": [
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Einen Punkt in Lee vom Ziel ansteuern, etwa 3 Bootslängen.",
+     "en": "Steer for a point to leeward of the target, about 3 boat lengths.",
+     "tr": "Hedefin rüzgâraltında, 3 tekne boyu uzağa git.",
+     "distance": {
+      "downwind": 3,
+      "unit": "boat-lengths"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-aufschiessen"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "schoten-los"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Pinne nach Lee, in den Wind drehen und auslaufen.",
+     "en": "Tiller to leeward, turn into the wind and coast.",
+     "tr": "Yeke rüzgâraltına, rüzgâra dön ve kay.",
+     "tiller": "lee",
+     "rudder": "to-wind",
+     "sheets": {
+      "main": "free",
+      "jib": "free"
+     },
+     "until": {
+      "all": [
+       {
+        "var": "absTwa",
+        "max": 35
+       },
+       {
+        "var": "speedKn",
+        "max": 1
+       }
+      ]
+     }
+    }
+   ],
+   "end": { "de": "Das Boot steht im Wind am Ziel, die Segel killen.", "en": "The boat lies head to wind at the target, sails flapping.", "tr": "Tekne hedefte rüzgâra karşı durur, yelkenler yapraklar." },
+   "mistakes": [
+    {
+     "id": "zu-schnell",
+     "text": { "de": "Du bist zu schnell am Ziel.", "en": "You reach the target too fast.", "tr": "Hedefe çok hızlı geldin." },
+     "why": { "de": "Drehe weiter in Lee in den Wind, dann ist der Weg zum Auslaufen länger.", "en": "Turn into the wind further to leeward to have more room to slow down.", "tr": "Rüzgâra daha uzakta dön, yavaşlamak için yolun olsun." }
+    },
+    {
+     "id": "zu-kurz",
+     "text": { "de": "Du bist vor dem Ziel stehen geblieben.", "en": "You stopped before the target.", "tr": "Hedeften önce durdun." },
+     "why": { "de": "Falle ab, hole Fahrt und drehe das nächste Mal etwas näher in den Wind.", "en": "Bear away, gain speed and turn a little closer next time.", "tr": "Kafayı aç, hızlan ve bu kez biraz daha yakında dön." }
+    },
+    {
+     "id": "schoten-dicht",
+     "text": { "de": "Die Schoten waren noch dicht.", "en": "The sheets were still in.", "tr": "Iskotalar hâlâ alınmıştı." },
+     "why": { "de": "Dann ziehen die Segel weiter und das Boot hält nicht an.", "en": "Then the sails keep pulling and the boat does not stop.", "tr": "Yelkenler çeker ve tekne durmaz." }
+    }
+   ],
+   "openQuestions": [
+    "Voller Aufschießer oder „Nahezu-Aufschießer“ mit losen Schoten?",
+    "Wie viele Bootslängen Auslauf beim Schulboot?"
+   ]
+  },
+  {
+   "id": "beidrehen",
+   "title": { "de": "Beidrehen und Beiliegen", "en": "Heaving to", "tr": "Faça edip bekleme" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "hochheim",
+    "nautikfunk",
+    "charly",
+    "bsp",
+    "wikibooks"
+   ],
+   "summary": { "de": "Wenden, die Fock back stehen lassen, Groß fieren und Ruder zum Wind.", "en": "Tack, leave the jib backed, ease the main and steer to the wind.", "tr": "Tramola at, flok ters kalsın, ana yelkeni boşla, dümeni rüzgâra ver." },
+   "why": { "de": "Fock und Ruder heben sich auf. Das Boot treibt ruhig, ideal für Pause oder Reffen.", "en": "Jib and rudder balance each other. The boat drifts calmly, ideal for a break or a reef.", "tr": "Flok ve dümen dengelenir. Tekne sakince sürüklenir, mola ya da camadan için uygundur." },
+   "sequence": [
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-beidrehen"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "ree-fock-back"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Langsam durch den Wind drehen. Die Fockschot bleibt fest.",
+     "en": "Turn slowly through the wind. The jib sheet stays fast.",
+     "tr": "Yavaşça rüzgârdan geç. Flok ıskotası bağlı kalır.",
+     "tiller": "lee",
+     "rudder": "to-wind",
+     "sheets": {
+      "jib": "hold"
+     },
+     "until": {
+      "event": "tack"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "fier-auf-grossschot"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Wenn die Fahrt weg ist: Pinne nach Lee und dort lassen.",
+     "en": "When the way is off: tiller to leeward and leave it there.",
+     "tr": "Hız bitince yeke rüzgâraltına, orada kalsın.",
+     "tiller": "lee",
+     "rudder": "to-wind",
+     "sheets": {
+      "main": "out",
+      "jib": "backed"
+     },
+     "until": {
+      "var": "speedKn",
+      "max": 1.2
+     }
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Weiterfahren: „Über die Fock!“, abfallen und Schoten dicht.",
+     "en": "To go on: \"Über die Fock!\", bear away and sheet in.",
+     "tr": "Devam için: \"Über die Fock!\", kafayı aç, ıskotaları al.",
+     "command": "ueber-die-fock"
+    }
+   ],
+   "end": { "de": "Das Boot treibt langsam seitlich, die Fock steht back.", "en": "The boat drifts slowly sideways with the jib backed.", "tr": "Tekne yavaşça yana sürüklenir, flok ters durur." },
+   "mistakes": [
+    {
+     "id": "fock-ueber",
+     "text": { "de": "Die Fock ist nach Lee gegangen.", "en": "The jib went to leeward.", "tr": "Flok rüzgâraltına geçti." },
+     "why": { "de": "Ohne backe Fock segelt das Boot einfach weiter.", "en": "Without a backed jib the boat simply sails on.", "tr": "Ters flok olmadan tekne seyre devam eder." }
+    },
+    {
+     "id": "zu-schnell",
+     "text": { "de": "Das Boot macht noch zu viel Fahrt.", "en": "The boat is still moving too fast.", "tr": "Tekne hâlâ hızlı." },
+     "why": { "de": "Fiere das Groß weiter und lege das Ruder zum Wind.", "en": "Ease the main more and steer towards the wind.", "tr": "Ana yelkeni daha boşla ve dümeni rüzgâra ver." }
+    }
+   ],
+   "openQuestions": [
+    "„Klar zum Beidrehen“ oder „Klar zur Wende – Fock bleibt back“?"
+   ]
+  },
+  {
+   "id": "boje-ueber-bord",
+   "title": { "de": "Mensch über Bord unter Segel", "en": "Person overboard under sail", "tr": "Yelkenle denize adam düştü" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "spfv4",
+    "offenburg-mob",
+    "charly",
+    "nautikfunk",
+    "bsp"
+   ],
+   "summary": { "de": "Alarm, Abstand auf raumem Kurs, Q-Wende oder Halse, dann Aufschießer zur Person.", "en": "Alarm, distance on a broad reach, Q-tack or gybe, then shoot up to the person.", "tr": "Alarm, geniş apazda mesafe, Q-tramola ya da kavança, sonra kişiye rüzgâra dönerek yaklaş." },
+   "why": { "de": "Nur von Lee und gegen den Wind bleibt das Boot sicher neben der Person stehen.", "en": "Only from leeward and against the wind does the boat stop safely beside the person.", "tr": "Tekne ancak rüzgâraltından, rüzgâra karşı kişinin yanında güvenle durur." },
+   "sequence": [
+    {
+     "kind": "say",
+     "who": "crew",
+     "command": "boje-ueber-bord"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "rettungsmittel"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Abfallen auf raumen Kurs, 3 bis 5 Bootslängen Abstand holen.",
+     "en": "Bear away to a broad reach and get 3 to 5 boat lengths away.",
+     "tr": "Geniş apaza in, 3–5 tekne boyu uzaklaş.",
+     "tiller": "luv",
+     "rudder": "off-wind",
+     "sheets": {
+      "main": "out",
+      "jib": "out"
+     },
+     "until": {
+      "all": [
+       {
+        "var": "absTwa",
+        "min": 95
+       },
+       {
+        "dist": "mob",
+        "min": 20
+       }
+      ]
+     }
+    },
+    {
+     "kind": "manoeuvre",
+     "ref": "q-wende",
+     "alternative": "halse"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Nach Lee der Person fahren, bis sie in Luv voraus liegt.",
+     "en": "Sail to leeward of the person until they are to windward ahead.",
+     "tr": "Kişi rüzgârüstünde önde kalana kadar rüzgâraltına git.",
+     "until": {
+      "downwind": "mob",
+      "min": 8
+     }
+    },
+    {
+     "kind": "manoeuvre",
+     "ref": "aufschiesser"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Person auf der Luvseite oder mittschiffs fassen, sichern und bergen.",
+     "en": "Hold, secure and recover the person at the windward side or amidships.",
+     "tr": "Kişiyi rüzgârüstü yandan ya da ortadan tut, emniyete al ve çıkar."
+    }
+   ],
+   "end": { "de": "Das Boot steht neben der Person, sie ist gesichert und an Bord.", "en": "The boat is stopped beside the person, who is secured and aboard.", "tr": "Tekne kişinin yanında durur, kişi emniyette ve gemide." },
+   "variants": [
+    { "de": "Halse statt Q-Wende: kürzer, aber bei viel Wind riskanter.", "en": "Gybe instead of Q-tack: shorter, but riskier in strong wind.", "tr": "Q-tramola yerine kavança: daha kısa ama sert havada riskli." },
+    { "de": "Auf See ruft man „Mensch über Bord!“. In der Prüfung ist es eine Boje.", "en": "At sea you call \"Mensch über Bord!\". In the exam it is a buoy.", "tr": "Denizde \"Mensch über Bord!\" denir. Sınavda şamandıra kullanılır." }
+   ],
+   "mistakes": [
+    {
+     "id": "zu-schnell",
+     "text": { "de": "Du bist zu schnell bei der Person.", "en": "You reach the person too fast.", "tr": "Kişiye çok hızlı geldin." },
+     "why": { "de": "Die Person kann sich nicht festhalten oder wird verletzt. Drehe früher in den Wind.", "en": "They cannot hold on or may be hurt. Turn into the wind earlier.", "tr": "Kişi tutunamaz ya da yaralanır. Rüzgâra daha erken dön." }
+    },
+    {
+     "id": "von-luv",
+     "text": { "de": "Du kommst von Luv auf die Person zu.", "en": "You approach the person from windward.", "tr": "Kişiye rüzgârüstünden geliyorsun." },
+     "why": { "de": "Das Boot treibt dann auf sie und hält nicht an. Fahre erst nach Lee.", "en": "The boat drifts on to them and will not stop. Go to leeward first.", "tr": "Tekne kişinin üstüne sürüklenir ve durmaz. Önce rüzgâraltına geç." }
+    },
+    {
+     "id": "ausguck",
+     "text": { "de": "Niemand beobachtet die Person.", "en": "Nobody is watching the person.", "tr": "Kimse kişiyi izlemiyor." },
+     "why": { "de": "In Wellen ist ein Kopf schnell verloren. Eine Person zeigt immer mit dem Arm.", "en": "A head is quickly lost in waves. One person always points.", "tr": "Dalgada baş hemen kaybolur. Bir kişi hep eliyle gösterir." }
+    }
+   ],
+   "openQuestions": [
+    "Prüfungsruf: „Boje über Bord“ oder „Mensch über Bord“?",
+    "Q-Wende oder Halse als Standard der Schule?",
+    "Aufnahme an Steuerbord, in Luv oder in Lee?",
+    "Gehört „Rettungsmittel zuwerfen“ in der Prüfung ausgesprochen dazu?"
+   ]
+  },
+  {
+   "id": "mob-motor",
+   "title": { "de": "Mensch über Bord unter Motor", "en": "Person overboard under engine", "tr": "Motorla denize adam düştü" },
+   "confirmed": false,
+   "kind": "engine",
+   "boats": [
+    "yacht"
+   ],
+   "sources": [
+    "spfv4",
+    "nautigo",
+    "bsp"
+   ],
+   "summary": { "de": "Auskuppeln, Heck wegdrehen, Abstand holen, gegen den Wind anfahren und stoppen.", "en": "Neutral, swing the stern away, get distance, approach against the wind and stop.", "tr": "Boşa al, kıçı uzaklaştır, mesafe al, rüzgâra karşı yaklaş ve dur." },
+   "why": { "de": "Der Propeller ist die größte Gefahr. Er muss in der Nähe der Person stillstehen.", "en": "The propeller is the biggest danger. It must stand still near the person.", "tr": "En büyük tehlike pervanedir. Kişinin yanında durmalıdır." },
+   "sequence": [
+    {
+     "kind": "say",
+     "who": "crew",
+     "command": "boje-ueber-bord"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "maschine-stopp"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Ruder zur Seite der Person: Das Heck schwenkt von ihr weg.",
+     "en": "Steer to the side of the person: the stern swings away from them.",
+     "tr": "Dümeni kişinin tarafına kır: kıç ondan uzaklaşır.",
+     "rudder": "to-person"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "rettungsmittel"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Einkuppeln, 3 bis 5 Bootslängen nach Lee fahren.",
+     "en": "Engage ahead and go 3 to 5 boat lengths to leeward.",
+     "tr": "Vitese tak, 3–5 tekne boyu rüzgâraltına git.",
+     "until": {
+      "downwind": "mob",
+      "min": 15
+     }
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "In den Wind drehen und langsam auf die Person zufahren.",
+     "en": "Turn into the wind and approach slowly.",
+     "tr": "Rüzgâra dön ve yavaşça yaklaş.",
+     "until": {
+      "var": "absTwa",
+      "max": 40
+     }
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Eine Bootslänge vorher auskuppeln und auslaufen.",
+     "en": "One boat length before, go to neutral and coast.",
+     "tr": "Bir tekne boyu kala boşa al ve kay.",
+     "throttle": 0
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Person fassen, sichern, Motor aus, bergen.",
+     "en": "Hold and secure the person, engine off, recover.",
+     "tr": "Kişiyi tut, emniyete al, motoru durdur, çıkar."
+    }
+   ],
+   "end": { "de": "Das Boot steht, der Propeller auch. Die Person ist gesichert.", "en": "The boat is stopped and so is the propeller. The person is secured.", "tr": "Tekne ve pervane duruyor. Kişi emniyette." },
+   "mistakes": [
+    {
+     "id": "schraube",
+     "text": { "de": "Der Propeller dreht noch neben der Person.", "en": "The propeller is still turning beside the person.", "tr": "Pervane kişinin yanında hâlâ dönüyor." },
+     "why": { "de": "Das ist lebensgefährlich. Kupple eine Bootslänge vorher aus.", "en": "This can kill. Go to neutral one boat length before.", "tr": "Bu ölümcüldür. Bir tekne boyu önce boşa al." }
+    },
+    {
+     "id": "zu-schnell",
+     "text": { "de": "Du bist zu schnell bei der Person.", "en": "You reach the person too fast.", "tr": "Kişiye çok hızlı geldin." },
+     "why": { "de": "Fahre die letzten Meter ohne Gas und gegen den Wind.", "en": "Do the last metres without throttle and against the wind.", "tr": "Son metreleri gazsız ve rüzgâra karşı git." }
+    }
+   ],
+   "openQuestions": [
+    "Kommando „Auskuppeln“, „Maschine stopp“ oder „Leerlauf“?",
+    "Wird das Rettungsmittel in der Prüfung wirklich geworfen?",
+    "Motor beim Bergen ganz abstellen?"
+   ]
+  },
+  {
+   "id": "ablegen-motor",
+   "title": { "de": "Ablegen unter Motor", "en": "Casting off under engine", "tr": "Motorla avara" },
+   "confirmed": false,
+   "kind": "engine",
+   "boats": [
+    "yacht"
+   ],
+   "sources": [
+    "spfv4",
+    "nautigo",
+    "nautikfunk",
+    "charly"
+   ],
+   "summary": { "de": "Umschauen, die unbelastete Leine zuerst los, dann langsam frei fahren.", "en": "Look round, let go the slack line first, then move clear slowly.", "tr": "Etrafa bak, önce boş halatı çöz, sonra yavaşça açıl." },
+   "why": { "de": "Die Leine, gegen die der Wind drückt, hält das Boot. Sie bleibt bis zuletzt.", "en": "The line that takes the load of the wind holds the boat. It stays until last.", "tr": "Rüzgârın yüklediği halat tekneyi tutar. En son çözülür." },
+   "sequence": [
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Umschauen: Ist hinter und neben mir frei?",
+     "en": "Look round: is it clear behind and beside me?",
+     "tr": "Etrafa bak: arkam ve yanım boş mu?"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-ablegen"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "achterleine-los",
+     "when": {
+      "var": "absTwa",
+      "max": 90
+     },
+     "note": { "de": "Wind von vorn: Die Vorleine hält, also zuerst die Achterleine.", "en": "Wind from ahead: the bow line holds, so the stern line goes first.", "tr": "Rüzgâr önden: baş halatı tutar, önce kıç halatı." }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "vorleine-los",
+     "note": { "de": "Wind von achtern: umgekehrt, zuerst die Vorleine.", "en": "Wind from astern: the other way round, bow line first.", "tr": "Rüzgâr arkadan: tersine, önce baş halatı." }
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Kurz einkuppeln und mit wenig Ruder vom Steg weg.",
+     "en": "Engage briefly and move off with little rudder.",
+     "tr": "Kısa vites ver, az dümenle iskeleden açıl.",
+     "throttle": 0.3,
+     "until": {
+      "var": "wallGap",
+      "min": 4
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "fender-rein"
+    }
+   ],
+   "end": { "de": "Das Boot ist frei vom Steg, Leinen und Fender sind an Bord.", "en": "The boat is clear, lines and fenders are aboard.", "tr": "Tekne iskeleden açık, halat ve usturmaçalar içeride." },
+   "variants": [
+    { "de": "Wind drückt an den Steg: in die Vorspring eindampfen, dann rückwärts weg.", "en": "Wind pushes on to the jetty: motor ahead against the bow spring, then leave astern.", "tr": "Rüzgâr iskeleye itiyorsa: baş spring üzerinde ileri çalış, sonra geri çık." }
+   ],
+   "mistakes": [
+    {
+     "id": "leine-fest",
+     "text": { "de": "Du gibst Gas, aber eine Leine ist noch fest.", "en": "You use the throttle while a line is still fast.", "tr": "Gaz veriyorsun ama bir halat hâlâ bağlı." },
+     "why": { "de": "Das reißt an Klampen und dreht das Boot. Warte auf „Ist los!“.", "en": "That tears at cleats and swings the boat. Wait for \"Ist los!\".", "tr": "Koçboynuzlarını zorlar ve tekneyi döndürür. \"Ist los!\" sesini bekle." }
+    },
+    {
+     "id": "viel-ruder",
+     "text": { "de": "Mit viel Ruder schlägt das Heck an den Steg.", "en": "With a lot of rudder the stern hits the jetty.", "tr": "Çok dümenle kıç iskeleye çarpar." },
+     "why": { "de": "Ein Boot dreht um seine Mitte. Fahre erst flach weg.", "en": "A boat turns about its middle. Move off at a shallow angle first.", "tr": "Tekne ortasından döner. Önce dar açıyla açıl." }
+    }
+   ],
+   "openQuestions": [
+    "Standard der Schule: rückwärts ablegen oder vorwärts?",
+    "„Vorleine los“ und „Achterleine los“ einzeln oder „Leinen los“?"
+   ]
+  },
+  {
+   "id": "anlegen-motor",
+   "title": { "de": "Anlegen unter Motor", "en": "Berthing under engine", "tr": "Motorla yanaşma" },
+   "confirmed": false,
+   "kind": "engine",
+   "boats": [
+    "yacht"
+   ],
+   "sources": [
+    "spfv4",
+    "nautigo",
+    "nautikfunk",
+    "charly",
+    "bsp"
+   ],
+   "summary": { "de": "Gegen den Wind, im spitzen Winkel, langsam. Am Steg kurz rückwärts und stoppen.", "en": "Against the wind, at a shallow angle, slowly. A short burst astern and stop at the jetty.", "tr": "Rüzgâra karşı, dar açıyla, yavaş. İskelede kısa tornistan ve dur." },
+   "why": { "de": "Gegen den Wind bremst das Boot besser und bleibt bei wenig Fahrt steuerbar.", "en": "Against the wind the boat slows better and can still be steered at low speed.", "tr": "Rüzgâra karşı tekne daha iyi yavaşlar ve az hızda dümen dinler." },
+   "sequence": [
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "fender-raus"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-anlegen"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Im spitzen Winkel mit kleinster Fahrt zum Steg.",
+     "en": "Approach at a shallow angle, as slow as you can steer.",
+     "tr": "Dar açıyla, dümen dinleyen en düşük hızla yaklaş.",
+     "until": {
+      "var": "wallGap",
+      "max": 3
+     }
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Kurz vor dem Steg parallel drehen und rückwärts aufstoppen.",
+     "en": "Just before the jetty turn parallel and stop with reverse.",
+     "tr": "İskeleye yakın paralel dön ve tornistanla dur.",
+     "throttle": -0.4,
+     "until": {
+      "var": "speedKn",
+      "max": 0.5
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "vorleine-fest",
+     "note": { "de": "Die Leine gegen den Wind kommt zuerst.", "en": "The line that holds against the wind comes first.", "tr": "Rüzgâra karşı tutan halat önce bağlanır." }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "achterleine-fest"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Auskuppeln, Motor erst abstellen, wenn beide Leinen fest sind.",
+     "en": "Neutral, and stop the engine only when both lines are fast.",
+     "tr": "Boşa al, motoru ancak iki halat bağlanınca durdur.",
+     "throttle": 0
+    }
+   ],
+   "end": { "de": "Das Boot liegt längsseits, Vorleine und Achterleine sind fest.", "en": "The boat lies alongside, bow and stern line fast.", "tr": "Tekne iskeleye yanaşık, baş ve kıç halatı bağlı." },
+   "mistakes": [
+    {
+     "id": "zu-schnell",
+     "text": { "de": "Du kommst zu schnell an den Steg.", "en": "You come to the jetty too fast.", "tr": "İskeleye çok hızlı geliyorsun." },
+     "why": { "de": "Kupple früher aus. Es gilt: nie schneller, als du anstoßen möchtest.", "en": "Go to neutral earlier. Never faster than you want to hit it.", "tr": "Daha erken boşa al. Çarpmak istediğinden hızlı gitme." }
+    },
+    {
+     "id": "mit-wind",
+     "text": { "de": "Du legst mit dem Wind von hinten an.", "en": "You are berthing with the wind from astern.", "tr": "Rüzgâr arkadan gelirken yanaşıyorsun." },
+     "why": { "de": "Der Wind schiebt dich weiter. Fahre einen Bogen und komm gegen den Wind.", "en": "The wind keeps pushing you. Go round and come back against the wind.", "tr": "Rüzgâr seni iter. Dön ve rüzgâra karşı gel." }
+    }
+   ],
+   "openQuestions": [
+    "Welche Leine zuerst: immer Vorleine oder nach Wind?",
+    "Wird die Anlegeseite im Kommando genannt?"
+   ]
+  },
+  {
+   "id": "anlegen-segel",
+   "title": { "de": "Anlegen unter Segel", "en": "Berthing under sail", "tr": "Yelkenle yanaşma" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle"
+   ],
+   "sources": [
+    "spfv4",
+    "wikibooks"
+   ],
+   "summary": { "de": "Mit einem Aufschießer in Lee des Stegs an den Steg laufen und dort stehen.", "en": "Shoot into the wind on the lee side of the jetty and stop at it.", "tr": "İskelenin rüzgâraltında rüzgâra dönerek yaklaş ve orada dur." },
+   "why": { "de": "In Luv vom Steg drückt der Wind dich gegen den Steg. In Lee kannst du abbrechen.", "en": "To windward the wind pushes you on to the jetty. To leeward you can break off.", "tr": "Rüzgârüstünde rüzgâr seni iskeleye iter. Rüzgâraltında vazgeçebilirsin." },
+   "sequence": [
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Fender raus, Leinen klar, Platz vorher anschauen.",
+     "en": "Fenders out, lines ready, look at the spot first.",
+     "tr": "Usturmaçalar dışarı, halatlar hazır, önce yere bak."
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-anlegen"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "In Lee vom Steg anfahren, Fahrt mit den Schoten regeln.",
+     "en": "Approach on the lee side and control speed with the sheets.",
+     "tr": "Rüzgâraltından yaklaş, hızı ıskotalarla ayarla.",
+     "sheets": {
+      "main": "ease"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "schoten-los"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "In den Wind drehen und am Steg auslaufen.",
+     "en": "Turn into the wind and coast to the jetty.",
+     "tr": "Rüzgâra dön ve iskeleye kay.",
+     "tiller": "lee",
+     "rudder": "to-wind",
+     "until": {
+      "all": [
+       {
+        "var": "wallGap",
+        "max": 1.5
+       },
+       {
+        "var": "speedKn",
+        "max": 0.8
+       }
+      ]
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "vorleine-fest"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "achterleine-fest"
+    },
+    {
+     "kind": "manoeuvre",
+     "ref": "segel-bergen"
+    }
+   ],
+   "end": { "de": "Das Boot liegt fest am Steg, die Segel sind unten.", "en": "The boat is made fast at the jetty, sails down.", "tr": "Tekne iskeleye bağlı, yelkenler inik." },
+   "mistakes": [
+    {
+     "id": "zu-schnell",
+     "text": { "de": "Du kommst zu schnell an den Steg.", "en": "You come to the jetty too fast.", "tr": "İskeleye çok hızlı geliyorsun." },
+     "why": { "de": "Schoten früher los oder weiter in Lee in den Wind drehen.", "en": "Free the sheets earlier or turn up further to leeward.", "tr": "Iskotaları daha erken boşalt ya da daha uzakta rüzgâra dön." }
+    },
+    {
+     "id": "zu-kurz",
+     "text": { "de": "Das Boot steht, bevor es den Steg erreicht.", "en": "The boat stops before it reaches the jetty.", "tr": "Tekne iskeleye varmadan durdu." },
+     "why": { "de": "Kein Problem: abfallen, neue Runde, etwas näher in den Wind drehen.", "en": "No problem: bear away, go round and turn up a bit closer.", "tr": "Sorun değil: kafayı aç, tur at, biraz daha yakında dön." }
+    },
+    {
+     "id": "in-luv",
+     "text": { "de": "Du bist auf der Luvseite des Stegs.", "en": "You are on the windward side of the jetty.", "tr": "İskelenin rüzgârüstündesin." },
+     "why": { "de": "Der Wind drückt dich dort gegen den Steg. Lege auf der Leeseite an.", "en": "There the wind pushes you on to it. Use the lee side.", "tr": "Rüzgâr seni iskeleye iter. Rüzgâraltı tarafını kullan." }
+    }
+   ],
+   "openQuestions": [
+    "Kommando beim Anlegen unter Segel: „Klar zum Anlegen“ und „Klar zum Aufschießen“?",
+    "Bug zum Steg oder längsseits?"
+   ]
+  },
+  {
+   "id": "ablegen-segel",
+   "title": { "de": "Ablegen unter Segel", "en": "Leaving under sail", "tr": "Yelkenle ayrılma" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "jolle"
+   ],
+   "sources": [
+    "spfv4",
+    "hochheim"
+   ],
+   "summary": { "de": "Bug im Wind, Segel setzen, Vorleine los, Fock back und auf den neuen Kurs abfallen.", "en": "Head to wind, hoist, let go, back the jib and bear away on to your course.", "tr": "Baş rüzgârda, yelkenleri bas, halatı çöz, floku ters tut ve kafayı aç." },
+   "why": { "de": "Im Wind lassen sich die Segel ohne Druck setzen. Die backe Fock dreht den Bug weg.", "en": "Head to wind the sails go up without load. The backed jib turns the bow away.", "tr": "Rüzgâra karşı yelkenler yüksüz çıkar. Ters flok başı döndürür." },
+   "sequence": [
+    {
+     "kind": "manoeuvre",
+     "ref": "segel-setzen"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-ablegen"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "vorleine-los"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "fock-back"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Rückwärts treibend das Ruder so legen, dass der Bug abfällt.",
+     "en": "While drifting astern set the rudder so that the bow falls off.",
+     "tr": "Geri sürüklenirken dümeni baş açılacak şekilde tut.",
+     "until": {
+      "var": "absTwa",
+      "min": 45
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "ueber-die-fock"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Schoten dicht und Fahrt aufnehmen.",
+     "en": "Sheet in and gather way.",
+     "tr": "Iskotaları al ve hızlan.",
+     "sheets": {
+      "main": "in",
+      "jib": "in"
+     },
+     "until": {
+      "var": "speedKn",
+      "min": 1.5
+     }
+    }
+   ],
+   "end": { "de": "Das Boot segelt frei vom Steg.", "en": "The boat sails clear of the jetty.", "tr": "Tekne iskeleden açık seyreder." },
+   "mistakes": [
+    {
+     "id": "falsche-seite",
+     "text": { "de": "Der Bug fällt zum Steg hin ab.", "en": "The bow falls off towards the jetty.", "tr": "Baş iskeleye doğru açılıyor." },
+     "why": { "de": "Halte die Fock auf der Seite back, die zum Steg zeigt.", "en": "Back the jib on the side facing the jetty.", "tr": "Floku iskele tarafında ters tut." }
+    }
+   ],
+   "openQuestions": [
+    "Wird Ablegen unter Segel am Schulsteg wirklich gesegelt oder vom Steg abgestoßen?"
+   ]
+  },
+  {
+   "id": "segel-setzen",
+   "title": { "de": "Segel setzen", "en": "Hoisting the sails", "tr": "Yelken basma" },
+   "confirmed": false,
+   "kind": "both",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "spfv4",
+    "hochheim",
+    "charly",
+    "nautikfunk"
+   ],
+   "summary": { "de": "Bug in den Wind, zuerst das Großsegel, dann die Fock.", "en": "Bow into the wind, mainsail first, then the jib.", "tr": "Baş rüzgâra, önce ana yelken, sonra flok." },
+   "why": { "de": "Im Wind steht kein Druck im Segel. Das Groß hält den Bug dabei im Wind.", "en": "Head to wind there is no load in the sail. The main helps to keep the bow to the wind.", "tr": "Rüzgâra karşı yelkende yük olmaz. Ana yelken başı rüzgârda tutar." },
+   "sequence": [
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Boot in den Wind drehen und dort halten.",
+     "en": "Turn into the wind and hold it there.",
+     "tr": "Tekneyi rüzgâra döndür ve tut.",
+     "until": {
+      "var": "absTwa",
+      "max": 25
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-segelsetzen"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Großschot und Baumniederholer lose, Fall klar.",
+     "en": "Mainsheet and kicker slack, halyard ready.",
+     "tr": "Ana ıskota ve kicker boş, mandar hazır.",
+     "sheets": {
+      "main": "free"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "heiss-auf-gross"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "heiss-auf-fock"
+    },
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Abfallen, Segel dicht holen, dann den Motor aus.",
+     "en": "Bear away, sheet in, then stop the engine.",
+     "tr": "Kafayı aç, yelkenleri al, sonra motoru durdur.",
+     "until": {
+      "var": "absTwa",
+      "min": 45
+     }
+    }
+   ],
+   "end": { "de": "Beide Segel sind oben, das Boot segelt.", "en": "Both sails are up and the boat is sailing.", "tr": "İki yelken de basılı, tekne seyirde." },
+   "mistakes": [
+    {
+     "id": "nicht-im-wind",
+     "text": { "de": "Der Bug zeigt nicht in den Wind.", "en": "The bow is not into the wind.", "tr": "Baş rüzgârda değil." },
+     "why": { "de": "Das Segel bekommt Druck, klemmt und schlägt. Drehe erst in den Wind.", "en": "The sail fills, jams and flogs. Turn into the wind first.", "tr": "Yelken dolar, sıkışır ve çarpar. Önce rüzgâra dön." }
+    }
+   ],
+   "openQuestions": [
+    "„Heiß auf“ oder „Heißt auf“?",
+    "Wer gibt auf dem Schulboot das Kommando, Rudergänger oder Schiffsführer?"
+   ]
+  },
+  {
+   "id": "segel-bergen",
+   "title": { "de": "Segel bergen", "en": "Lowering the sails", "tr": "Yelken indirme" },
+   "confirmed": false,
+   "kind": "both",
+   "boats": [
+    "jolle",
+    "yacht"
+   ],
+   "sources": [
+    "spfv4",
+    "hochheim",
+    "charly",
+    "nautikfunk"
+   ],
+   "summary": { "de": "Motor an, Bug in den Wind, zuerst die Fock, dann das Großsegel herunter.", "en": "Engine on, bow into the wind, jib down first, then the mainsail.", "tr": "Motor çalışsın, baş rüzgâra, önce flok, sonra ana yelken." },
+   "why": { "de": "Ist die Fock weg, hat die Crew vorn Platz. Das Groß hält das Boot noch im Wind.", "en": "With the jib gone the foredeck is clear. The main still keeps the boat to the wind.", "tr": "Flok inince baş taraf boşalır. Ana yelken tekneyi rüzgârda tutar." },
+   "sequence": [
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Motor starten und in den Wind drehen.",
+     "en": "Start the engine and turn into the wind.",
+     "tr": "Motoru çalıştır ve rüzgâra dön.",
+     "until": {
+      "var": "absTwa",
+      "max": 25
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-segelbergen"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "hol-nieder-fock"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Dirk dicht, Großschot dicht, Fall klar zum Fieren.",
+     "en": "Topping lift and mainsheet tight, halyard ready to ease.",
+     "tr": "Balançina ve ana ıskota gergin, mandar hazır."
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "hol-nieder-gross"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Segel festmachen, Fallen sichern, Leinen aus dem Wasser.",
+     "en": "Tie up the sails, secure halyards, no lines in the water.",
+     "tr": "Yelkenleri bağla, mandarları sabitle, suda halat kalmasın."
+    }
+   ],
+   "end": { "de": "Beide Segel sind unten und festgemacht.", "en": "Both sails are down and secured.", "tr": "İki yelken de inik ve bağlı." },
+   "mistakes": [
+    {
+     "id": "leine-im-wasser",
+     "text": { "de": "Eine Schot hängt im Wasser.", "en": "A sheet is hanging in the water.", "tr": "Bir ıskota suda sallanıyor." },
+     "why": { "de": "Sie kommt in den Propeller. Vor dem Start immer einmal rundum schauen.", "en": "It can foul the propeller. Always look round before starting the engine.", "tr": "Pervaneye dolanır. Motordan önce hep etrafa bak." }
+    },
+    {
+     "id": "nicht-im-wind",
+     "text": { "de": "Der Bug zeigt nicht in den Wind.", "en": "The bow is not into the wind.", "tr": "Baş rüzgârda değil." },
+     "why": { "de": "Unter Druck rutscht das Segel nicht herunter. Drehe erst in den Wind.", "en": "Under load the sail will not slide down. Turn into the wind first.", "tr": "Yük altında yelken kaymaz. Önce rüzgâra dön." }
+    }
+   ],
+   "openQuestions": [
+    "Zuerst Fock oder Großsegel bergen?",
+    "„Hol nieder“ oder „Nieder mit“?"
+   ]
+  },
+  {
+   "id": "reffen",
+   "title": { "de": "Reffen", "en": "Reefing", "tr": "Camadan vurma" },
+   "confirmed": false,
+   "kind": "sail",
+   "boats": [
+    "yacht",
+    "jolle"
+   ],
+   "sources": [
+    "yacht-reffen",
+    "charly"
+   ],
+   "summary": { "de": "Am Wind Druck aus dem Groß nehmen, Fall fieren, Reffkausch einhaken, wieder durchsetzen.", "en": "Close-hauled, depower the main, ease the halyard, hook the cringle, tension again.", "tr": "Orsada ana yelkenin yükünü al, mandarı boşla, gözü tak, yeniden ger." },
+   "why": { "de": "Weniger Fläche: weniger Krängung, weniger Ruderdruck. Reffe, wenn du das erste Mal daran denkst.", "en": "Less sail: less heel, less helm. Reef when you first think of it.", "tr": "Az yelken: az yatma, az dümen baskısı. İlk aklına geldiğinde camadan vur." },
+   "sequence": [
+    {
+     "kind": "do",
+     "who": "helm",
+     "de": "Am Wind steuern, ruhig und mit wenig Fahrt.",
+     "en": "Steer close-hauled, calmly and slowly.",
+     "tr": "Orsada sakin ve yavaş git.",
+     "until": {
+      "var": "course",
+      "is": "am-wind"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "klar-zum-reffen"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "fier-auf-grossschot"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Baumniederholer los, bis das Groß killt.",
+     "en": "Kicker off until the main flaps.",
+     "tr": "Kicker boş, ana yelken yapraklayana kadar.",
+     "sheets": {
+      "main": "free"
+     }
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "fier-auf-grossfall"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "reffleine-dicht"
+    },
+    {
+     "kind": "say",
+     "who": "helm",
+     "command": "hol-dicht-grossschot"
+    },
+    {
+     "kind": "do",
+     "who": "crew",
+     "de": "Loses Tuch mit Reffbändseln locker einbinden.",
+     "en": "Tie in the loose cloth lightly with the reef ties.",
+     "tr": "Boş kumaşı camadan bağlarıyla gevşekçe bağla."
+    }
+   ],
+   "end": { "de": "Das Groß ist kleiner und steht flach, das Boot krängt weniger.", "en": "The main is smaller and flat, the boat heels less.", "tr": "Ana yelken küçük ve düz, tekne az yatar." },
+   "mistakes": [
+    {
+     "id": "zu-spaet",
+     "text": { "de": "Es wurde zu spät gerefft.", "en": "The reef came too late.", "tr": "Camadan geç vuruldu." },
+     "why": { "de": "Bei viel Wind ist Reffen schwer. Schaue früh nach Luv und auf die Sturmwarnung.", "en": "Reefing is hard in strong wind. Look to windward and at the storm warning early.", "tr": "Sert havada zordur. Rüzgârüstüne ve fırtına uyarısına erken bak." }
+    }
+   ],
+   "openQuestions": [
+    "Welches Reffsystem hat das Schulboot (Bindereff, Einleinenreff, Rollreff)?",
+    "Gibt es einen festen Wortlaut? Es wurde keiner gefunden."
+   ]
+  }
+ ],
+ "sources": {
+  "spfv4": {
+   "title": "Sportbootführerscheinverordnung (SpFV), Anlage 4: Pflichtmanöver",
+   "url": "https://www.gesetze-im-internet.de/spfv/anlage_4.html"
+  },
+  "bsp": {
+   "title": "Landratsamt Bodenseekreis: Leitfaden Praxisprüfung Bodenseeschifferpatent",
+   "url": "https://bodenseekreis.de/fileadmin/02_verkehr_wirtschaft/schifffahrt/downloads/bodenseeschifferpatent/Leitfaden_Praxispruefung_bsp.pdf"
+  },
+  "hochheim": {
+   "title": "Segelclub Hochheim: Segelkommandos",
+   "url": "https://www.segelclubhochheim.de/rund-ums-segeln/72-segelkommandos.html"
+  },
+  "nautikfunk": {
+   "title": "Nautik-Funk-Berlin: SKS-Kommandos",
+   "url": "https://www.nautik-funk-berlin.de/Download/sks-kommados.pdf"
+  },
+  "charly": {
+   "title": "Skipper Charly: Segel- und Motormanöver",
+   "url": "https://www.skippercharly.de/Download/Segeln/Manoever.pdf"
+  },
+  "offenburg-wh": {
+   "title": "Hochschule Offenburg, Segelsportgruppe: Wenden und Halsen",
+   "url": "https://www.hs-offenburg.de/fileadmin/Sonstige_Unterseiten/Segelsportgruppe/PDFs/Wenden_und_Halsen.pdf"
+  },
+  "offenburg-mob": {
+   "title": "Hochschule Offenburg, Segelsportgruppe: Person über Bord",
+   "url": "https://www.hs-offenburg.de/fileadmin/Sonstige_Unterseiten/Segelsportgruppe/PDFs/Person_%C3%BCber_Bord_19_5_2025.pdf"
+  },
+  "wikibooks": {
+   "title": "Wikibooks: Segeln / Manöver",
+   "url": "https://de.wikibooks.org/wiki/Segeln/_Man%C3%B6ver"
+  },
+  "nautigo": {
+   "title": "Nautigo: SBF Praxiskarte 2025",
+   "url": "https://nautigo-bootsschule.de/wp-content/uploads/2025/05/SBF-Praxiskarte-2025-Mobil.pdf"
+  },
+  "yacht-reffen": {
+   "title": "YACHT: In zehn Schritten zum Reffmanöver",
+   "url": "https://www.yacht.de/segelwissen/manoever/segelpraxis-in-zehn-schritten-zum-reffmanoever-in-rauschefahrt/"
+  },
+  "bso610": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 6.10 (Häfen)",
+   "url": "https://www.gesetze-bayern.de/Content/Pdf/BayBodSchO-NN50?all=False"
+  },
+  "bso605": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 6.05 (Ausweichpflicht)",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayBodSchO-NN45"
+  },
+  "bso1202": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 12.02 (Schifferpatent)",
+   "url": "https://www.gesetze-bayern.de/Content/Pdf/BayBodSchO-NN85?all=False"
+  },
+  "patent": {
+   "title": "Verfahrensbeschreibung Bodenseeschifferpatent (4,4 kW, 12 m²)",
+   "url": "https://www.heidelberg.de/-/Verfahrensbeschreibung/bodenseeschifferpatent---pruefung-ablegen/vbid846"
+  },
+  "bsoh": {
+   "title": "Bodensee-Schifffahrts-Ordnung Anlage 2, H (Sturmwarnung)",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayBodSchO-ANL_2"
+  }
+ }
+}

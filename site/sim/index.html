@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Segelsimulator Bodensee</title>
+<meta name="description" content="Segeln und Hafenmanöver am Bodensee in 3D üben, mit deutschen Kommandos und Erklärungen. Auch auf Englisch.">
+<meta name="theme-color" content="#062c48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/sim/sim.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="menu"></div>
+<div id="sim" hidden><canvas id="view" tabindex="0"></canvas><div id="hud"></div></div>
+<div id="load" hidden role="status"></div>
+<noscript><p style="padding:24px">Diese Seite braucht JavaScript. This page needs JavaScript.</p></noscript>
+<script type="module" src="/sim/main.js"></script>
+</body>
+</html>

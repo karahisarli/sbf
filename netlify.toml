@@ -13,3 +13,14 @@
   from = "/tr"
   to = "/index.html"
   status = 200
+
+# The simulator, same three languages (see site/sim/main.js).
+[[redirects]]
+  from = "/en/sim"
+  to = "/sim/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/tr/sim"
+  to = "/sim/index.html"
+  status = 200

@@ -1,0 +1,885 @@
+{
+ "note": "Traffic of the simulator: vessel types, how many of them, the rules and what the learner is told. Metres, m/s, degrees. Vessel sizes and speeds are typical values; names are invented. Nothing here is confirmed by the instructor.",
+ "confirmed": false,
+ "waters": "bodensee",
+ "scopeNote": {
+  "de": "bodensee = Bodensee-Schifffahrts-Ordnung (BSO), binnen = Binnenschifffahrtsstraßen-Ordnung, see = Kollisionsverhütungsregeln (KVR). Im Simulator gilt die BSO.",
+  "en": "bodensee = Lake Constance rules (BSO), binnen = German inland waterways, see = collision regulations at sea. The simulator uses the BSO.",
+  "tr": "bodensee = Bodensee kuralları (BSO), binnen = Almanya iç suları, see = denizde çatışmayı önleme kuralları. Simülatörde BSO geçerlidir."
+ },
+ "levels": [
+  {},
+  {
+   "yacht": 2,
+   "dinghy": 1,
+   "motorboat": 1,
+   "rowing": 1
+  },
+  {
+   "yacht": 4,
+   "dinghy": 3,
+   "motorboat": 2,
+   "ferry": 1,
+   "fishing": 1,
+   "rowing": 1,
+   "sup": 1
+  },
+  {
+   "yacht": 9,
+   "dinghy": 7,
+   "motorboat": 4,
+   "ferry": 1,
+   "fishing": 1,
+   "rowing": 3,
+   "sup": 4
+  }
+ ],
+ "limits": {
+  "radius": 900,
+  "spawnFromOwn": 180,
+  "encounterFromOwn": 60,
+  "shoreZone": 300,
+  "safe": 14,
+  "safeLarge": 50,
+  "warnCpa": 26,
+  "warnTime": 60,
+  "nearMiss": 5,
+  "nearMissLarge": 25,
+  "lastMoment": 12,
+  "ownBasinCpa": 14,
+  "shipTurnBack": 125
+ },
+ "types": {
+  "dinghy": {
+   "name": {
+    "de": "Jolle",
+    "en": "Sailing dinghy",
+    "tr": "Salma tekne"
+   },
+   "length": 5,
+   "beam": 1.8,
+   "propulsion": "sail",
+   "turn": 22,
+   "accel": 0.5,
+   "sail": {
+    "hull": 3.9,
+    "windScale": 4,
+    "closeHauled": 45,
+    "run": 160,
+    "polar": [
+     [
+      0,
+      0
+     ],
+     [
+      30,
+      0
+     ],
+     [
+      40,
+      0.76
+     ],
+     [
+      45,
+      0.82
+     ],
+     [
+      60,
+      0.93
+     ],
+     [
+      90,
+      1
+     ],
+     [
+      110,
+      0.97
+     ],
+     [
+      130,
+      0.83
+     ],
+     [
+      150,
+      0.76
+     ],
+     [
+      170,
+      0.66
+     ],
+     [
+      180,
+      0.64
+     ]
+    ]
+   },
+   "heel": 16,
+   "escape": 11,
+   "shoreMin": 25,
+   "area": "open"
+  },
+  "yacht": {
+   "name": {
+    "de": "Segelyacht",
+    "en": "Sailing yacht",
+    "tr": "Yelkenli yat"
+   },
+   "length": 9.5,
+   "beam": 3.1,
+   "propulsion": "sail",
+   "turn": 12,
+   "accel": 0.35,
+   "sail": {
+    "hull": 4.1,
+    "windScale": 4,
+    "closeHauled": 45,
+    "run": 160,
+    "polar": [
+     [
+      0,
+      0
+     ],
+     [
+      30,
+      0
+     ],
+     [
+      40,
+      0.76
+     ],
+     [
+      45,
+      0.82
+     ],
+     [
+      60,
+      0.93
+     ],
+     [
+      90,
+      1
+     ],
+     [
+      110,
+      0.97
+     ],
+     [
+      130,
+      0.83
+     ],
+     [
+      150,
+      0.76
+     ],
+     [
+      170,
+      0.66
+     ],
+     [
+      180,
+      0.64
+     ]
+    ]
+   },
+   "heel": 20,
+   "escape": 14,
+   "shoreMin": 45,
+   "area": "open"
+  },
+  "motorboat": {
+   "name": {
+    "de": "Motorboot",
+    "en": "Motorboat",
+    "tr": "Motorlu tekne"
+   },
+   "length": 6.5,
+   "beam": 2.4,
+   "propulsion": "engine",
+   "turn": 18,
+   "accel": 1.0,
+   "speed": [
+    4.5,
+    8
+   ],
+   "slow": 2.7,
+   "heel": 0,
+   "escape": 12,
+   "shoreMin": 45,
+   "area": "open"
+  },
+  "ferry": {
+   "name": {
+    "de": "Fahrgastschiff",
+    "en": "Passenger ship",
+    "tr": "Yolcu gemisi"
+   },
+   "length": 32,
+   "beam": 7.5,
+   "propulsion": "engine",
+   "signal": "green-ball",
+   "turn": 4.5,
+   "accel": 0.22,
+   "speed": [
+    5,
+    5.6
+   ],
+   "slow": 2.4,
+   "gate": 1.6,
+   "heel": 0,
+   "escape": 22,
+   "shoreMin": 25,
+   "area": "lane",
+   "patience": 150,
+   "wait": [
+    35,
+    70
+   ],
+   "away": [
+    50,
+    130
+   ],
+   "hold": 130
+  },
+  "fishing": {
+   "name": {
+    "de": "Berufsfischer",
+    "en": "Professional fishing boat",
+    "tr": "Balıkçı teknesi"
+   },
+   "length": 8,
+   "beam": 2.6,
+   "propulsion": "engine",
+   "signal": "white-ball",
+   "turn": 10,
+   "accel": 0.5,
+   "speed": [
+    3,
+    4
+   ],
+   "slow": 2.7,
+   "hauling": 0.6,
+   "haulTime": [
+    150,
+    320
+   ],
+   "heel": 0,
+   "escape": 14,
+   "shoreMin": 40,
+   "area": "open"
+  },
+  "rowing": {
+   "name": {
+    "de": "Ruderboot",
+    "en": "Rowing boat",
+    "tr": "Kürekli tekne"
+   },
+   "length": 4.6,
+   "beam": 1.5,
+   "propulsion": "oars",
+   "turn": 25,
+   "accel": 0.4,
+   "speed": [
+    1.1,
+    1.7
+   ],
+   "heel": 0,
+   "escape": 12,
+   "shoreMin": 14,
+   "area": "shore"
+  },
+  "sup": {
+   "name": {
+    "de": "Stehpaddler (SUP)",
+    "en": "Stand-up paddler (SUP)",
+    "tr": "Ayakta kürek (SUP)"
+   },
+   "length": 3.3,
+   "beam": 0.8,
+   "propulsion": "oars",
+   "turn": 35,
+   "accel": 0.4,
+   "speed": [
+    0.8,
+    1.3
+   ],
+   "heel": 0,
+   "escape": 11,
+   "shoreMin": 12,
+   "area": "shore"
+  }
+ },
+ "names": {
+  "ferry": [
+   "MS Seeschwalbe",
+   "MS Uferblick"
+  ],
+  "yacht": [
+   "Luvina",
+   "Windspiel",
+   "Seestern",
+   "Alpenglühn",
+   "Morgenrot",
+   "Bora",
+   "Kiebitz",
+   "Nordlicht",
+   "Föhnwind",
+   "Mariposa"
+  ],
+  "dinghy": [
+   "Flitzer",
+   "Pinguin",
+   "Libelle",
+   "Krabbe",
+   "Spatz",
+   "Wirbel",
+   "Moritz"
+  ],
+  "motorboat": [
+   "Forelle",
+   "Blitz",
+   "Undine",
+   "Rosalie"
+  ],
+  "fishing": [
+   "Felchen"
+  ],
+  "rowing": [],
+  "sup": []
+ },
+ "advice": {
+  "passAstern": {
+   "de": "Fahre hinter seinem Heck vorbei, früh und deutlich.",
+   "en": "Pass behind its stern, early and clearly.",
+   "tr": "Kıçının arkasından geç, erken ve belirgin şekilde."
+  },
+  "starboard": {
+   "de": "Drehe jetzt deutlich nach Steuerbord.",
+   "en": "Turn clearly to starboard now.",
+   "tr": "Şimdi belirgin şekilde sancağa dön."
+  },
+  "wideBerth": {
+   "de": "Überhole mit viel Abstand.",
+   "en": "Overtake with plenty of room.",
+   "tr": "Bol mesafeyle geç."
+  },
+  "lastMoment": {
+   "de": "Das andere Boot weicht nicht aus: Weich jetzt selbst aus (Manöver des letzten Augenblicks).",
+   "en": "The other boat is not giving way: act now yourself (last-moment manoeuvre).",
+   "tr": "Diğer tekne yol vermiyor: Şimdi kendin kaçın (son an manevrası)."
+  },
+  "lastMomentGiveWay": {
+   "de": "Sofort ausweichen, Fahrt wegnehmen!",
+   "en": "Give way now, slow down!",
+   "tr": "Hemen yol ver, yavaşla!"
+  }
+ },
+ "rules": {
+  "sail-port-starboard": {
+   "title": {
+    "de": "Segler, Wind von verschiedenen Seiten",
+    "en": "Sailing boats, wind on different sides",
+    "tr": "Yelkenliler, rüzgâr farklı taraftan"
+   },
+   "giveWay": {
+    "de": "Du hast Wind von Backbord, das andere Boot von Steuerbord: Du musst ausweichen.",
+    "en": "You have the wind from port, the other boat from starboard: you must give way.",
+    "tr": "Sen rüzgârı iskeleden, diğer tekne sancaktan alıyor: Yol vermelisin."
+   },
+   "standOn": {
+    "de": "Du hast Wind von Steuerbord, das andere Boot von Backbord: Kurs und Geschwindigkeit halten.",
+    "en": "You have the wind from starboard, the other boat from port: hold course and speed.",
+    "tr": "Sen rüzgârı sancaktan, diğer tekne iskeleden alıyor: Rotanı ve hızını koru."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "binnen": "binnen",
+    "see": "see"
+   },
+   "sources": [
+    "bso607",
+    "binschstro602a",
+    "kvr12"
+   ],
+   "questions": [
+    "binnen-144",
+    "binnen-185"
+   ],
+   "confirmed": false
+  },
+  "sail-windward": {
+   "title": {
+    "de": "Segler, Wind von derselben Seite",
+    "en": "Sailing boats, wind on the same side",
+    "tr": "Yelkenliler, rüzgâr aynı taraftan"
+   },
+   "giveWay": {
+    "de": "Beide haben Wind von derselben Seite. Du bist in Luv: Du musst ausweichen.",
+    "en": "Both have the wind on the same side. You are to windward: you must give way.",
+    "tr": "İkiniz de rüzgârı aynı taraftan alıyorsunuz. Rüzgâr üstündesin: Yol vermelisin."
+   },
+   "standOn": {
+    "de": "Beide haben Wind von derselben Seite. Du bist in Lee: Kurs und Geschwindigkeit halten.",
+    "en": "Both have the wind on the same side. You are to leeward: hold course and speed.",
+    "tr": "İkiniz de rüzgârı aynı taraftan alıyorsunuz. Rüzgâr altındasın: Rotanı ve hızını koru."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "binnen": "binnen",
+    "see": "see"
+   },
+   "sources": [
+    "bso607",
+    "binschstro602a",
+    "kvr12"
+   ],
+   "questions": [
+    "see-126",
+    "binnen-186",
+    "binnen-188"
+   ],
+   "confirmed": false
+  },
+  "overtaking": {
+   "title": {
+    "de": "Überholen",
+    "en": "Overtaking",
+    "tr": "Yetişip geçme"
+   },
+   "giveWay": {
+    "de": "Du überholst: Halte dich vom anderen Boot frei.",
+    "en": "You are overtaking: keep clear of the other boat.",
+    "tr": "Sen yetişip geçiyorsun: Diğer tekneden açık dur."
+   },
+   "standOn": {
+    "de": "Du wirst überholt: Kurs und Geschwindigkeit halten.",
+    "en": "You are being overtaken: hold course and speed.",
+    "tr": "Sana yetişip geçiyorlar: Rotanı ve hızını koru."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "binnen": "binnen",
+    "see": "see"
+   },
+   "sources": [
+    "bso609",
+    "kvr13",
+    "binschstro602a"
+   ],
+   "questions": [
+    "see-81",
+    "see-137",
+    "binnen-174"
+   ],
+   "confirmed": false
+  },
+  "power-sail": {
+   "title": {
+    "de": "Motor und Segel",
+    "en": "Engine and sail",
+    "tr": "Motor ve yelken"
+   },
+   "giveWay": {
+    "de": "Du fährst mit Motor, das andere Boot segelt: Du musst ausweichen.",
+    "en": "You are under engine, the other boat is sailing: you must give way.",
+    "tr": "Sen motorla gidiyorsun, diğer tekne yelkenle: Yol vermelisin."
+   },
+   "standOn": {
+    "de": "Du segelst, das andere Boot fährt mit Motor: Kurs und Geschwindigkeit halten.",
+    "en": "You are sailing, the other boat is under engine: hold course and speed.",
+    "tr": "Sen yelkenle gidiyorsun, diğer tekne motorla: Rotanı ve hızını koru."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "binnen": "binnen",
+    "see": "see"
+   },
+   "sources": [
+    "bso605",
+    "binschstro602a",
+    "kvr18"
+   ],
+   "questions": [
+    "see-128",
+    "binnen-140",
+    "binnen-143",
+    "binnen-182",
+    "basis-6"
+   ],
+   "confirmed": false
+  },
+  "power-head-on": {
+   "title": {
+    "de": "Motorboote auf Gegenkurs",
+    "en": "Power vessels head-on",
+    "tr": "Karşılıklı gelen motorlular"
+   },
+   "giveWay": {
+    "de": "Beide fahren mit Motor aufeinander zu: Jeder ändert den Kurs nach Steuerbord.",
+    "en": "Both are under engine and meet head-on: each alters course to starboard.",
+    "tr": "İkiniz de motorla karşılıklı geliyorsunuz: Herkes sancağa döner."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "binnen": "binnen",
+    "see": "see"
+   },
+   "sources": [
+    "bso604",
+    "binschstro602a",
+    "kvr"
+   ],
+   "questions": [
+    "basis-14",
+    "see-127"
+   ],
+   "confirmed": false,
+   "both": true,
+   "standOn": null
+  },
+  "power-crossing": {
+   "title": {
+    "de": "Motorboote auf kreuzenden Kursen",
+    "en": "Power vessels crossing",
+    "tr": "Rotaları kesişen motorlular"
+   },
+   "giveWay": {
+    "de": "Das andere Motorboot kommt von Steuerbord: Du musst ausweichen.",
+    "en": "The other power vessel comes from starboard: you must give way.",
+    "tr": "Diğer motorlu tekne sancaktan geliyor: Yol vermelisin."
+   },
+   "standOn": {
+    "de": "Das andere Motorboot kommt von Backbord: Kurs und Geschwindigkeit halten.",
+    "en": "The other power vessel comes from port: hold course and speed.",
+    "tr": "Diğer motorlu tekne iskeleden geliyor: Rotanı ve hızını koru."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "binnen": "binnen",
+    "see": "see"
+   },
+   "sources": [
+    "bso604",
+    "binschstro602a",
+    "kvr"
+   ],
+   "questions": [
+    "basis-15"
+   ],
+   "confirmed": false
+  },
+  "power-rowing": {
+   "title": {
+    "de": "Motor und Ruderboot",
+    "en": "Engine and rowing boat",
+    "tr": "Motor ve kürekli tekne"
+   },
+   "giveWay": {
+    "de": "Du fährst mit Motor, das andere Boot wird gerudert oder gepaddelt: Du musst ausweichen.",
+    "en": "You are under engine, the other boat is rowed or paddled: you must give way.",
+    "tr": "Sen motorla gidiyorsun, diğeri kürekle: Yol vermelisin."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "binnen": "binnen",
+    "see": "see"
+   },
+   "sources": [
+    "bso605",
+    "bso605-2022",
+    "binschstro602a"
+   ],
+   "questions": [
+    "binnen-142"
+   ],
+   "confirmed": false,
+   "standOn": null
+  },
+  "sail-rowing": {
+   "title": {
+    "de": "Segel und Ruderboot",
+    "en": "Sail and rowing boat",
+    "tr": "Yelken ve kürekli tekne"
+   },
+   "standOn": {
+    "de": "Du segelst, das andere Boot wird gerudert oder gepaddelt und muss ausweichen: Kurs und Geschwindigkeit halten. Achte trotzdem auf Abstand.",
+    "en": "You are sailing, the other boat is rowed or paddled and must give way: hold course and speed. Still watch the distance.",
+    "tr": "Sen yelkenle gidiyorsun, diğeri kürekle ve yol vermeli: Rotanı ve hızını koru. Yine de mesafeye dikkat et."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "binnen": "binnen",
+    "see": "see"
+   },
+   "sources": [
+    "bso605",
+    "bso605-2022",
+    "binschstro602a"
+   ],
+   "questions": [],
+   "confirmed": false,
+   "giveWay": null
+  },
+  "priority": {
+   "title": {
+    "de": "Vorrangfahrzeug (grüner Ball)",
+    "en": "Priority vessel (green ball)",
+    "tr": "Öncelikli gemi (yeşil küre)"
+   },
+   "giveWay": {
+    "de": "Das Fahrgastschiff mit grünem Ball hat Vorrang vor allen: Weich aus und halte mindestens 50 m Abstand.",
+    "en": "The passenger ship with the green ball has priority over everyone: give way and keep at least 50 m clear.",
+    "tr": "Yeşil küreli yolcu gemisi herkesten önceliklidir: Yol ver ve en az 50 m açık dur."
+   },
+   "scope": {
+    "bodensee": "bodensee"
+   },
+   "sources": [
+    "bso605",
+    "bso606",
+    "bso610",
+    "bso"
+   ],
+   "questions": [],
+   "confirmed": false,
+   "clearance": 50,
+   "standOn": null
+  },
+  "fishing": {
+   "title": {
+    "de": "Berufsfischer mit weißem Ball",
+    "en": "Professional fishing boat with white ball",
+    "tr": "Beyaz küreli balıkçı teknesi"
+   },
+   "giveWay": {
+    "de": "Der Berufsfischer mit weißem Ball fischt gerade: Weich aus. Abstand 50 m, hinter seinem Heck 200 m.",
+    "en": "The fishing boat with the white ball is fishing: give way. Keep 50 m clear, 200 m behind its stern.",
+    "tr": "Beyaz küreli balıkçı avlanıyor: Yol ver. 50 m, kıçının arkasında 200 m açık dur."
+   },
+   "scope": {
+    "bodensee": "bodensee",
+    "see": "see"
+   },
+   "sources": [
+    "bso605",
+    "bso606",
+    "kvr18"
+   ],
+   "questions": [
+    "see-131",
+    "see-132"
+   ],
+   "confirmed": false,
+   "clearance": 50,
+   "asternClearance": 200,
+   "standOn": null
+  },
+  "large-vessel": {
+   "title": {
+    "de": "Kleinfahrzeug und großes Schiff",
+    "en": "Small craft and large vessel",
+    "tr": "Küçük tekne ve büyük gemi"
+   },
+   "giveWay": {
+    "de": "Das andere Schiff ist 20 m lang oder länger, du bist ein Kleinfahrzeug: Du musst ausweichen.",
+    "en": "The other vessel is 20 m or longer, you are a small craft: you must give way.",
+    "tr": "Diğer gemi 20 m veya daha uzun, sen küçük teknesin: Yol vermelisin."
+   },
+   "scope": {
+    "binnen": "binnen"
+   },
+   "sources": [
+    "binschstro602"
+   ],
+   "questions": [
+    "binnen-137",
+    "binnen-141",
+    "binnen-177",
+    "binnen-181"
+   ],
+   "confirmed": false,
+   "standOn": null
+  }
+ },
+ "differences": [
+  {
+   "id": "passenger-ship",
+   "bodensee": {
+    "de": "Vorrangfahrzeuge mit grünem Ball haben Vorrang vor allen anderen, auch vor Seglern. Mindestens 50 m Abstand.",
+    "en": "Priority vessels with a green ball go before everyone, sailing boats too. Keep at least 50 m clear.",
+    "tr": "Yeşil küreli öncelikli gemiler yelkenliler dahil herkesten önceliklidir. En az 50 m."
+   },
+   "binnen": {
+    "de": "Kleinfahrzeuge (unter 20 m) weichen Fahrzeugen aus, die keine Kleinfahrzeuge sind, auch unter Segel.",
+    "en": "Small craft (under 20 m) give way to vessels that are not small craft, under sail too.",
+    "tr": "Küçük tekneler (20 m altı) yelkenle de olsa büyük gemilere yol verir."
+   },
+   "see": {
+    "de": "Außerhalb des Fahrwassers weicht das Maschinenfahrzeug dem Segler aus, die Länge zählt nicht. In engen Fahrwassern darf der Segler es nicht behindern.",
+    "en": "Outside the fairway the power vessel gives way to the sailing boat, whatever its length. In narrow channels the sailing boat must not impede it.",
+    "tr": "Seyir kanalı dışında motorlu gemi boyuna bakılmadan yelkenliye yol verir. Dar kanalda yelkenli onu engellememelidir."
+   },
+   "sources": [
+    "bso605",
+    "bso606",
+    "binschstro602",
+    "kvr18",
+    "kvr"
+   ]
+  },
+  {
+   "id": "fishing",
+   "bodensee": {
+    "de": "Berufsfischer mit weißem Ball haben Vorrang vor Seglern. 50 m Abstand, hinter dem Heck 200 m.",
+    "en": "Professional fishermen with a white ball go before sailing boats. 50 m clear, 200 m behind the stern.",
+    "tr": "Beyaz küreli balıkçılar yelkenlilerden önceliklidir. 50 m, kıç arkasında 200 m."
+   },
+   "binnen": {
+    "de": "Keine eigene Rangstufe in § 6.02a: Ein kleines Fischerboot mit Motor zählt als Kleinfahrzeug mit Maschinenantrieb.",
+    "en": "No rank of its own in § 6.02a: a small fishing boat under engine counts as a small craft with engine.",
+    "tr": "§ 6.02a'da ayrı bir sırası yok: Motorlu küçük balıkçı, motorlu küçük tekne sayılır."
+   },
+   "see": {
+    "de": "Motor- und Segelfahrzeuge weichen fischenden Fahrzeugen aus. Feste Meterzahlen nennt Regel 18 nicht.",
+    "en": "Power and sailing vessels give way to vessels engaged in fishing. Rule 18 gives no fixed distance.",
+    "tr": "Motorlular ve yelkenliler avlanan teknelere yol verir. Kural 18 sabit mesafe vermez."
+   },
+   "sources": [
+    "bso605",
+    "bso606",
+    "binschstro602a",
+    "kvr18"
+   ]
+  },
+  {
+   "id": "overtaking",
+   "bodensee": {
+    "de": "Überholen ist nur erlaubt, wenn niemand gefährdet oder behindert wird. Art. 6.05 (Rangfolge) gilt auch beim Überholen.",
+    "en": "Overtaking is allowed only if nobody is endangered or hindered. The order of Art. 6.05 also applies when overtaking.",
+    "tr": "Yalnızca kimse tehlikeye girmez ve engellenmezse geçilir. Madde 6.05 sırası geçerken de geçerlidir."
+   },
+   "binnen": {
+    "de": "Unter Seglern soll der Überholende in Luv überholen.",
+    "en": "Among sailing boats the overtaking one should pass to windward.",
+    "tr": "Yelkenliler arasında geçen, rüzgâr üstünden geçmelidir."
+   },
+   "see": {
+    "de": "Wer überholt, weicht immer aus, auch ein Segler gegenüber einem Motorboot. Überholt wird aus mehr als 22,5° achterlicher als querab.",
+    "en": "The overtaking vessel always keeps clear, even a sailing boat overtaking a motorboat. Overtaking means coming from more than 22.5° abaft the beam.",
+    "tr": "Geçen daima yol verir, motorluyu geçen yelkenli de. Geçme: kemerenin 22,5°'den fazla gerisinden yaklaşma."
+   },
+   "sources": [
+    "bso605",
+    "bso609",
+    "binschstro602a",
+    "kvr13"
+   ]
+  },
+  {
+   "id": "wind-side-unknown",
+   "bodensee": {
+    "de": "In Art. 6.07 steht dazu keine eigene Regel.",
+    "en": "Art. 6.07 has no rule of its own for this.",
+    "tr": "Madde 6.07'de bunun için ayrı kural yoktur."
+   },
+   "binnen": {
+    "de": "Mit Wind von Backbord und einem Segler in Luv, dessen Windseite unklar ist: ausweichen.",
+    "en": "Wind from port and a boat to windward whose tack is unclear: give way.",
+    "tr": "Rüzgâr iskeleden ve rüzgâr üstündeki teknenin kontrası belirsizse: yol ver."
+   },
+   "see": {
+    "de": "Mit Wind von Backbord und einem Segler in Luv, dessen Windseite unklar ist: ausweichen.",
+    "en": "Wind from port and a boat to windward whose tack is unclear: give way.",
+    "tr": "Rüzgâr iskeleden ve rüzgâr üstündeki teknenin kontrası belirsizse: yol ver."
+   },
+   "sources": [
+    "bso607",
+    "binschstro602a",
+    "kvr12"
+   ]
+  },
+  {
+   "id": "harbour",
+   "bodensee": {
+    "de": "Ausfahrende haben Vorrang vor Einfahrenden. Vorrangfahrzeuge und Schutzsuchende haben Vorrang vor allen. Bahn und Landestelle der Fahrgastschiffe freihalten.",
+    "en": "Boats leaving go before boats entering. Priority vessels and boats seeking shelter go before all. Keep the track and landing place of passenger ships clear.",
+    "tr": "Çıkanlar girenlerden önceliklidir. Öncelikli gemiler ve sığınanlar herkesten önceliklidir. Yolcu gemilerinin yolunu ve iskelesini boş bırak."
+   },
+   "binnen": null,
+   "see": null,
+   "sources": [
+    "bso610"
+   ]
+  },
+  {
+   "id": "shore-zone",
+   "bodensee": {
+    "de": "Motorboote fahren bis 300 m vom Ufer höchstens 10 km/h und nur auf dem kürzesten Weg.",
+    "en": "Within 300 m of the shore motorboats do at most 10 km/h and take the shortest way.",
+    "tr": "Motorlular kıyıya 300 m içinde en çok 10 km/h gider ve en kısa yolu kullanır."
+   },
+   "binnen": null,
+   "see": null,
+   "sources": [
+    "bso"
+   ]
+  }
+ ],
+ "sources": {
+  "bso604": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 6.04 (Begegnen und Überholen)",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayBodSchO-NN44"
+  },
+  "bso605": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 6.05 (Ausweichpflichtige Fahrzeuge)",
+   "url": "https://www.gesetze-bayern.de/Content/Pdf/BayBodSchO-NN45?all=False"
+  },
+  "bso605-2022": {
+   "title": "Bodenseekreis: Änderungen der BSO 2022, mit Rangfolge nach Art. 6.05",
+   "url": "https://bodenseekreis.de/fileadmin/02_verkehr_wirtschaft/schifffahrt/downloads/aktuelles/bodenseeschifffahrtsordnung_aenderungen_2022.pdf"
+  },
+  "bso606": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 6.06 (Abstände 50 m und 200 m)",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayBodSchO-NN46"
+  },
+  "bso607": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 6.07 (Segelfahrzeuge untereinander)",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayBodSchO-NN47"
+  },
+  "bso609": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 6.09 (Überholen)",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayBodSchO-NN49"
+  },
+  "bso610": {
+   "title": "Bodensee-Schifffahrts-Ordnung Art. 6.10 (Häfen und Landestellen)",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayBodSchO-NN50"
+  },
+  "bso": {
+   "title": "Bodensee-Schifffahrts-Ordnung, ganzer Text (Art. 0.02, 3.09, 3.10, 6.11)",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayBodSchO/true"
+  },
+  "binschstro602": {
+   "title": "BinSchStrO § 6.02 (Kleinfahrzeuge gegenüber anderen Fahrzeugen)",
+   "url": "https://www.gesetze-im-internet.de/binschstro_2012/__6_02.html"
+  },
+  "binschstro602a": {
+   "title": "BinSchStrO § 6.02a (Kleinfahrzeuge untereinander)",
+   "url": "https://www.gesetze-im-internet.de/binschstro_2012/__6_02a.html"
+  },
+  "kvr12": {
+   "title": "KVR Regel 12 (Segelfahrzeuge)",
+   "url": "https://www.gesetze-im-internet.de/seestro_1972/regel_12.html"
+  },
+  "kvr13": {
+   "title": "KVR Regel 13 (Überholen)",
+   "url": "https://www.gesetze-im-internet.de/seestro_1972/regel_13.html"
+  },
+  "kvr18": {
+   "title": "KVR Regel 18 (Verantwortlichkeiten der Fahrzeuge untereinander)",
+   "url": "https://www.gesetze-im-internet.de/seestro_1972/regel_18.html"
+  },
+  "kvr": {
+   "title": "KVR, ganzer Text (Regeln 9, 14 bis 17)",
+   "url": "https://www.gesetze-im-internet.de/seestro_1972/BJNR008160977.html"
+  }
+ }
+}
