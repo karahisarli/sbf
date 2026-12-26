@@ -21,3 +21,23 @@ for f in glob.glob(f'{R}/content/help/*.txt'):
             n,en,tr=l.rstrip('\n').split('|'); k=f'{c}-{n}'; assert k in q and k not in H,k; H[k]=[en,tr]
 for n,d in(('topics',T),('help',H)): json.dump(d,open(f'{R}/site/data/{n}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(T),'topics',len(q),'questions',len(H),'with help; missing:',[x for x in q if x not in H][:10])
+
+# parts of the yacht: content/boat.txt -> site/data/boat.json
+B=dict(groups=[],parts=[],videos={})
+for l in open(f'{R}/content/boat.txt',encoding='utf-8'):
+    l=l.rstrip('\n')
+    if l.startswith('#') or not l.strip(): continue
+    f=[x.strip() for x in l.split('|')]
+    if f[0]=='@': B['groups'].append(dict(id=f[1],de=f[2],en=f[3],tr=f[4])); continue
+    if f[0]=='=': B['videos'][f[1]]=dict(id=f[2],title=f[3],by=f[4],len=f[5],note=f[6]); continue
+    assert len(f)==8,l
+    ids=[]
+    for p in f[6].split():
+        a,_,b=p[1:].partition('-'); ids+=[f'{C[p[0]]}-{n}' for n in range(int(a),int(b or a)+1)]
+    assert set(ids)<=set(q),l
+    assert f[7] and all(v in B['videos'] for v in f[7].split()),l
+    B['parts'].append(dict(id=f[0],group=B['groups'][-1]['id'],de=f[1],en=f[2],tr=f[3],help=[f[4],f[5]],q=ids,v=f[7].split()))
+assert len({p['id'] for p in B['parts']})==len(B['parts'])
+assert set(B['videos'])=={v for p in B['parts'] for v in p['v']}
+json.dump(B,open(f'{R}/site/data/boat.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print(len(B['parts']),'yacht parts',len(B['videos']),'videos')
