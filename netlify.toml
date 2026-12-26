@@ -3,7 +3,12 @@
   publish = "site"
   command = ""
 
-# Same page with Turkish help switched on (see TR in site/app.js).
+# One page, three languages: the address decides (see site/lang.js).
+[[redirects]]
+  from = "/en"
+  to = "/index.html"
+  status = 200
+
 [[redirects]]
   from = "/tr"
   to = "/index.html"

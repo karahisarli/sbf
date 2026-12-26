@@ -1,12 +1,18 @@
 # SBF training
 
-Theory training for the German boating licences SBF See and SBF Binnen (engine and sail). All 513 official questions by topic, with the answer and short help in English and Turkish. Tests are optional and have no clock. Turkish help shows only at `/tr`; the main address shows English. Nothing is stored: no accounts, sessions or saved progress.
+Theory training for the German boating licences SBF See and SBF Binnen (engine and sail). All 513 official questions by topic, with the answer and a short explanation in German, English or Turkish. Tests are optional and have no clock. The main address is in German, `/en` in English, and `/tr` adds Turkish help to the English page (see `site/lang.js`). Nothing is stored: no accounts, sessions or saved progress.
 
 - `site/` is the finished website. Netlify publishes this folder, with no build step.
-- `content/topics.txt` sorts the questions into topics. `content/help/` holds the English and Turkish help, one line per question.
+- `site/theme.css` holds the colours and type sizes for all pages (light and dark). Change them there, not in the page styles.
+- `site/hero.webp` is a picture of our own 3D yacht from `site/models/yacht.js`.
+- `site/play.js` holds the exercises to tap and turn, each tied to a question id in `EXERCISES`. The drawings are our own.
+- `site/boat.js` and `site/boat.css` are the page "Parts of the yacht" (`#/boat`, or `#/boat/vorstag` for one part). The 3D model is `site/models/yacht.js`: `createYacht()` returns the boat, a map from part id to meshes, and `rig.set()` to move boom, sails and rudder. The simulator can use the same model.
+- `content/boat.txt` holds the part names, explanations, question links and YouTube videos. To replace a video, change its line there and run the build script.
+- `site/vendor/three/` is three.js 0.188.0 (MIT), minified with esbuild 0.25.0. It loads only when a 3D page is opened.
+- `content/topics.txt` sorts the questions into topics. `content/help/` holds the English and Turkish help, `content/help_de/` the German help and `content/en/` the English questions and answers, one line per question (`number|question|a|b|c|d`, right answer first, `[1]` for a picture).
 - After changing `content/`, run `python3 tools/build.py`.
 - To look at it locally: `python3 -m http.server -d site`, then open http://localhost:8000.
 
 Questions, answers and pictures come from [www.elwis.de](https://www.elwis.de) (catalogue of 1 August 2023). Their terms allow reuse if the content stays unchanged, the source is named and the use is not commercial. The fonts are Barlow, under the SIL Open Font License.
 
-The English and Turkish help is not official and has not been checked by an instructor.
+The English translation of the questions and the help in all three languages are not official and have not been checked by an instructor.

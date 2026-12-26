@@ -1,0 +1,213 @@
+73|Die KVR gelten auf der Hohen See und auf allen damit verbundenen Gewässern, die Seeschiffe befahren können.
+74|Die örtliche Regel geht vor: SeeSchStrO vor KVR.
+75|Kein Führerschein nötig: ohne Motor, bis 11,03 kW (15 PS) mit Verbrennungsmotor oder bis 7,5 kW mit Elektromotor.
+76|Verantwortlich ist der Fahrzeugführer oder die Person, die ihn vertritt.
+77|Seemännische Sorgfalt heißt: vorsichtiger sein, als die Regeln es vorschreiben, wenn die Lage es verlangt.
+78|Vor dem Ablegen allen die Rettungsmittel und Feuerlöscher zeigen und erklären, wie niemand über Bord fällt. Am besten hilft eine ständig getragene Rettungsweste.
+79|Das Manöver des letzten Augenblicks macht der Kurshalter, der sonst seinen Kurs behält.
+80|Wenn der Ausweichpflichtige den Zusammenstoß allein nicht mehr verhindern kann.
+81|Überholer kommen von mehr als 22,5° hinter querab. Nachts sehen sie nur das Hecklicht.
+82|Unfähig: Etwas ist ausgefallen, zum Beispiel Ruder oder Maschine. Das Fahrzeug kann nicht ausweichen.
+83|Behindert: Die Arbeit, zum Beispiel Baggern oder Kabellegen, hindert das Fahrzeug am Ausweichen.
+84|Sichere Geschwindigkeit, Schallsignale, Lichter an und guter Ausguck.
+85|Drei Regelwerke: KVR, SeeSchStrO und EmsSchO.
+86|Nur Baumuster mit Zulassung vom BSH oder einer gleichwertigen Zulassung eines EU-Staates.
+87|Schifffahrtswege, die durch Linien oder Zonen in Einbahnwege geteilt sind.
+88|In Richtung des Einbahnwegs fahren, rechts von Trennlinie oder Trennzone.
+89|In Sicht heißt: Man sieht sich mit den Augen. Radar zählt nicht.
+90|So langsam, dass es zu Verkehr und Sicht passt und du jederzeit anhalten kannst.
+91|Ein weißes Topplicht, Seitenlichter und Hecklicht: Maschinenfahrzeug unter 50 m.
+92|Zwei weiße Topplichter, das hintere höher: Maschinenfahrzeug ab 50 m.
+93|Rot-Weiß-Rot: manövrierbehindert. Zwei Topplichter übereinander: Schleppverband bis 200 m. Gelb über dem Hecklicht: schleppt.
+94|Wie eben, aber drei Topplichter übereinander: Der Schleppverband ist länger als 200 m.
+95|Geschleppte Fahrzeuge führen kein Topplicht, nur Rot, Grün und das weiße Hecklicht.
+96|Ein schwarzer Rhombus auf jedem Fahrzeug: Der Schleppverband ist länger als 200 m.
+97|Zwei rote Lichter übereinander: manövrierunfähig. Keine Seitenlichter: keine Fahrt durchs Wasser.
+98|Zwei rote Lichter mit Seitenlichtern und Hecklicht: manövrierunfähig, aber noch mit Fahrt durchs Wasser.
+99|Zwei schwarze Bälle sind am Tag das, was nachts zwei rote Lichter sind: manövrierunfähig.
+100|Nur zwei rote Rundumlichter, denn das Fahrzeug macht keine Fahrt durchs Wasser.
+101|Zwei rote Rundumlichter, Seitenlichter und Hecklicht, denn das Fahrzeug macht Fahrt durchs Wasser.
+102|Rot-Weiß-Rot: manövrierbehindert.
+103|Rot-Weiß-Rot mit Seitenlichtern: mit Fahrt. Zwei Topplichter: 50 m und mehr.
+104|Ball, Rhombus, Ball: die Tagform von Rot-Weiß-Rot. Manövrierbehindert.
+105|Zwei rote Lichter und ein Ankerlicht: Grundsitzer unter 50 m.
+106|Drei schwarze Bälle: Grundsitzer.
+107|Zwei rote Lichter und zwei Ankerlichter: Grundsitzer ab 50 m.
+108|Drei rote Lichter übereinander: tiefgangbehindert. Zwei Topplichter: 50 m und mehr.
+109|Schwarzer Zylinder: tiefgangbehindert.
+110|Grün über Weiß: Trawler mit Schleppnetz. Das zusätzliche Topplicht: 50 m und mehr.
+111|Rot über Weiß: fischt, aber trawlt nicht.
+112|Zwei schwarze Kegel, Spitzen zusammen: fischt.
+113|Nur Seitenlichter und Hecklicht, kein Topplicht: Segler, Ruderer oder Geschleppte.
+114|Vor Anker, unter 50 m: ein weißes Rundumlicht.
+115|Zwei Ankerlichter und beleuchtetes Deck: Ankerlieger ab 100 m.
+116|Nebel, alle zwei Minuten ein langer Ton: Maschinenfahrzeug mit Fahrt durchs Wasser.
+117|Nebel, zwei lange Töne: Maschinenfahrzeug in Fahrt, aber gestoppt.
+118|Nebel, lang-kurz-kurz: alle, die schlecht ausweichen können, auch Segler.
+119|Nebel, lang-kurz-kurz-kurz: das letzte bemannte Fahrzeug eines Schleppverbandes.
+120|Segler ab 12 m im Nebel: alle zwei Minuten lang-kurz-kurz.
+121|Unter 12 m: mindestens alle zwei Minuten ein kräftiges Signal, das man nicht verwechseln kann.
+122|Jede Minute 5 Sekunden schnelle Glocke: Ankerlieger unter 100 m.
+123|Erst Glocke, dann Gong: Ankerlieger ab 100 m. Lange Schiffe brauchen zwei Signale.
+124|Im Nebel vor Anker darfst du zusätzlich kurz-lang-kurz geben: „Hier liege ich.“
+125|Der andere kommt näher und die Peilung bleibt gleich: Kollisionskurs.
+126|Wind von derselben Seite: Luv weicht Lee aus.
+127|Entgegenkommer unter Motor: Beide drehen nach Steuerbord.
+128|Motor weicht Segel aus.
+129|Du kannst manövrieren, der andere nicht. Also weichst du aus.
+130|Seine Arbeit behindert ihn. Also weichst du aus.
+131|Motor weicht Fischern aus.
+132|Auch Segler weichen Fischern aus.
+133|Der schwarze Zylinder bedeutet großer Tiefgang. Nicht behindern.
+134|Drei rote Lichter bedeuten großer Tiefgang. Nicht behindern.
+135|Der Kurshalter behält Kurs und Geschwindigkeit und beobachtet den anderen genau.
+136|Früh, deutlich und mit einer großen Änderung ausweichen.
+137|Wer überholt, weicht aus, auch unter Segeln.
+138|Nebelsignal voraus: selbst Signal geben, nur noch so schnell, dass du steuern kannst, notfalls ganz stoppen.
+139|Mindestens fünf kurze Töne, dann das Manöver des letzten Augenblicks, so wie es am besten hilft.
+140|Fünf kurze Töne: „Achtung, du musst ausweichen!“
+141|Kurz-lang-kurz: Ein Ankerlieger warnt, dass du zu nah kommst.
+142|Mit der Fahrtrichtung fahren, von der Trennzone wegbleiben, an den Enden einfahren oder seitlich im kleinen Winkel.
+143|Queren möglichst vermeiden. Wenn es sein muss: Kiel im rechten Winkel zum Verkehr, auch wenn der Strom dich versetzt.
+144|In den KVR.
+145|Es gilt die normale Regel: Der andere kommt von Steuerbord, also weichst du aus.
+146|Ein querender Segler darf ein Maschinenfahrzeug im Einbahnweg nicht behindern.
+147|Boote unter 20 m und Segler dürfen ein Maschinenfahrzeug im Einbahnweg nicht behindern.
+148|Ball-Rhombus-Ball: Bagger bei der Arbeit. Zwei Bälle: gesperrte Seite. Zwei Rhomben: hier vorbei.
+149|Rot-Weiß-Rot mit Seitenlichtern: Bagger mit Fahrt, der den Verkehr nicht behindert. An der Seite vorbei, die in Fahrtrichtung rechts liegt.
+150|Bei der Arbeit, ohne Fahrt. Zwei rote Lichter: gesperrte Seite. Zwei grüne: hier vorbei.
+151|Am Tag rote Flagge, nachts rotes Licht: gefährliche Ladung. Abstand halten, nicht rauchen, kein Feuer.
+152|In der SeeSchStrO und der EmsSchO.
+153|In den Bekanntmachungen der GDWS stehen die örtlichen Regeln für jede Wasserstraße.
+154|Blaues Funkellicht: Polizei oder ein anderer öffentlicher Dienst im Einsatz. Er darf von den Regeln abweichen.
+155|Weiße Sterne: Bundeswehr, Bundespolizei oder Scheibenschlepper bei einer Übung. Frei halten.
+156|Das Fahrwasser liegt zwischen den seitlichen Tonnen. In Flussmündungen gehören auch unbezeichnete Teile dazu, die der Durchgangsverkehr nutzt.
+157|Von See kommend ist es die rechte Seite.
+158|Wer ein UKW-Funkgerät hat, muss die Verkehrszentrale mithören und ihre Informationen beachten.
+159|Kleine Segel- und Ruderboote, die die normalen Lichter nicht führen können: Ein weißes Rundumlicht genügt.
+160|Kleines Motorboot ohne richtige Lichter: nachts und bei schlechter Sicht nicht fahren, außer im Notfall.
+161|Ein langer Ton: „Achtung, ich laufe ein.“
+162|Zweimal ein langer und vier kurze Töne: allgemeines Gefahrsignal.
+163|Zwei Gruppen aus einem langen und vier kurzen Tönen.
+164|Wenn du ein anderes Fahrzeug gefährdest oder es dich.
+165|Wer dem Fahrwasser folgt, hat Vorfahrt. Wer einläuft, quert, dreht oder ablegt, wartet.
+166|Segler, die das Fahrwasser queren, weichen sich nach den KVR aus, solange sie Vorfahrtberechtigte nicht stören.
+167|Außerhalb des Fahrwassers gelten die KVR.
+168|An Engstellen, in unübersichtlichen Kurven, an Schleusen, bei Überholverbot und nahe fahrenden Seilfähren.
+169|Außerhalb des Fahrwassers, wenn es nicht verboten ist. Im Fahrwasser nur, wo es bekannt gemacht oder mit blauen Tafeln erlaubt ist.
+170|Zugboote mit Wasserski, Wassermotorräder und Surfer weichen aus.
+171|Nicht ankern: im Fahrwasser, an Engstellen und Kurven, nahe Häfen, Schleusen und Fähren und im Umkreis von 300 m um Wracks, schwimmende Geräte und Verbotszeichen.
+172|Der Strom- und Schifffahrtspolizei melden, möglichst mit Position.
+173|Schleusen am Nord-Ostsee-Kanal: Sportboote dürfen bei unterbrochenem weißem Licht einfahren.
+174|Im Kanal-Abschnitt der SeeSchStrO und in den Bekanntmachungen der GDWS.
+175|Drei unterbrochene rote Lichter: Niemand darf die Weiche verlassen. Warten, bis das Signal aus ist.
+176|Höchstgeschwindigkeit in km/h durch das Wasser. Im Nord-Ostsee-Kanal gilt sie über Grund.
+177|Am Tag rote Tafel, nachts Weiß-Rot-Weiß: schutzbedürftige Anlage.
+178|Vier kurze Töne: Brücke oder Schleuse kann gerade nicht öffnen. Anhalten und warten.
+179|Gelbes X an einer Stange: Badegebiet, höchstens 8 km/h bis 500 m vom Ufer.
+180|Weiße Tonne mit gelbem Kreuz: Badegebiet, gesperrt für Motorboote und Wassermotorräder.
+181|4,3 Knoten sind 8 km/h.
+182|Gelbe Tonne: besonderes Gebiet oder besondere Stelle. Was es ist, steht in der Seekarte.
+183|Durch feste Tag- und Nachtzeichen nach der Verordnung über Sicherheitszonen und Sperrgebiete.
+184|Gelb mit Rot: Sperrgebiet, keine Einfahrt.
+185|Gelb-schwarze Flagge „L“: anhalten.
+186|Kurz-lang-kurz-kurz ist der Buchstabe L: Die Polizei verlangt, dass du anhältst.
+187|Ball über zwei Kegeln oder Rot-Grün-Weiß: dauerhaft gesperrt. Nicht weiterfahren.
+188|Drei lange Töne, wiederholt: Die Wasserstraße ist gesperrt. Nicht weiterfahren.
+189|Zwei Bälle über einem Kegel oder Rot-Rot-Grün: außergewöhnliche Behinderung.
+190|Rot-weiße Streifen mit rotem Ball: Mitte des Schifffahrtswegs, sicheres Wasser.
+191|Besen abwärts, mit den Zweigen nach unten gebunden: Steuerbordseite.
+192|Besen aufwärts, mit den Zweigen nach oben, oder ein Bäumchen: Backbordseite.
+193|Grün und spitz: Steuerbordseite, von See kommend.
+194|Rot und stumpf: Backbordseite, von See kommend.
+195|Grün mit rotem Band: Steuerbordseite im durchgehenden, Backbordseite im abzweigenden Fahrwasser.
+196|Rot mit grünem Band: Backbordseite im durchgehenden, Steuerbordseite im abzweigenden Fahrwasser.
+197|Oc = unterbrochen, (2) = Gruppen von zwei, R = rot, Whis = Heultonne.
+198|Steuerbordseite: grünes Licht.
+199|Backbordseite: rotes Licht.
+200|Nord: beide Kegel nach oben, Schwarz über Gelb. Nördlich vorbei.
+201|Ost: Kegel auseinander, Schwarz-Gelb-Schwarz. Östlich vorbei.
+202|Süd: beide Kegel nach unten, Gelb über Schwarz. Südlich vorbei.
+203|West: Kegelspitzen zusammen wie ein Weinglas, Gelb-Schwarz-Gelb. Westlich vorbei.
+204|Dauerndes Funkeln ohne Pause: Nord, die 12 auf der Uhr.
+205|Gruppen von 3: Ost, die 3 auf der Uhr.
+206|6 und ein langer Blink: Süd, die 6 auf der Uhr.
+207|Gruppen von 9: West, die 9 auf der Uhr.
+208|Zwei schwarze Bälle, Schwarz-Rot-Schwarz: Einzelgefahrenstelle. Auf jeder Seite vorbei.
+209|Zwei Blitze wie zwei Bälle: Einzelgefahrenstelle. Auf jeder Seite vorbei.
+210|Ein Feuer mit farbigen Sektoren, das ein Fahrwasser bezeichnet.
+211|In deiner Blickrichtung auf der rechten Seite des weißen Sektors bleiben.
+212|Zwei Feuer, eins unten und eins oben. In Linie halten, also genau übereinander.
+213|Ein seitliches Sektorenfeuer, das dir zeigt, wo du den Kurs änderst.
+214|Kurs ändern, wenn du vom Ankündigungssektor in den Kursänderungssektor kommst.
+215|Unterbrochen: länger hell als dunkel.
+216|In den Seekarten des BSH.
+217|Auch in den Seekarten des BSH.
+218|Damit die Seehunde nicht gestört oder vertrieben werden.
+219|300 bis 500 Meter.
+220|Blink: ein langer Lichtschein, mindestens 2 Sekunden.
+221|Blitz: ein kurzer Lichtschein, unter 2 Sekunden.
+222|Funkel: schnelle Blitze, 50 bis 60 pro Minute.
+223|Gleichtakt: gleich lang hell und dunkel.
+224|Die Zeit vom Beginn einer Taktkennung bis zum Beginn der nächsten.
+225|Die örtlichen Befahrensregeln beachten.
+226|Sperrungen, Beschränkungen, Höchstgeschwindigkeiten und besondere Regeln für den Wassersport.
+227|Nur bestimmte Wassersportgeräte.
+228|Bezeichnete Schnellfahrstrecken für die gewerbliche Schifffahrt.
+229|12 Knoten über Grund, wenn nichts anderes festgelegt ist.
+230|Abfall, Öl und Kraftstoff an Bord sammeln und an Land abgeben.
+231|Seekarten, Leuchtfeuerverzeichnis, Seehandbücher, Gezeitentafeln und der Funkdienst für die Klein- und Sportschifffahrt.
+232|NfS und BfS melden Änderungen: Tonnen, Feuer, Wracks, Untiefen.
+233|Wind gegen Strom macht kurze, steile, brechende Wellen.
+234|In See- und Hafenhandbüchern.
+235|Prüfe, ob die Karte auf den neuesten Stand berichtigt ist.
+236|Meter und Dezimeter.
+237|In der Karte 1 (INT 1): Sie erklärt alle Zeichen der Seekarten.
+238|Leuchtfeuerverzeichnis, Seehandbuch und Seekarten.
+239|Am linken oder rechten Kartenrand, auf Höhe deines Ortes. Nie oben oder unten.
+240|Eine Bogenminute auf einem Großkreis: 1.852 m.
+241|Knoten sind Seemeilen pro Stunde.
+242|Aus der Ablenkungstabelle, die für dieses Boot erstellt wurde.
+243|Peilen heißt: die Richtung zu einem bekannten festen Objekt messen.
+244|Ein bekanntes Objekt peilen und die rechtweisende Peilung in die Karte eintragen.
+245|Wie weit und in welche Richtung der Strom dich über Grund versetzt.
+246|Wie weit und in welche Richtung der Wind dich über Grund versetzt.
+247|Der Ort, den du aus Kurs, Fahrt, Zeit und den erwarteten Einflüssen wie Strom und Wind berechnest.
+248|Der Steuerstrich muss parallel zum Kiel liegen. Gut ablesbar und weit weg von magnetischen Dingen.
+249|Ebbe: Das Wasser fällt, von Hoch- zu Niedrigwasser.
+250|Flut: Das Wasser steigt, von Niedrig- zu Hochwasser.
+251|Tide: von einem Niedrigwasser zum nächsten.
+252|Niedrigwasser: der tiefste Stand, wenn Fallen in Steigen übergeht.
+253|Hochwasser: der höchste Stand, wenn Steigen in Fallen übergeht.
+254|Der Höhenunterschied zwischen Hoch- und Niedrigwasser.
+255|In den Gezeitentafeln oder im Gezeitenkalender des BSH.
+256|Mindestens zwei bis drei Wellenlängen, damit nichts ruckt.
+257|Leine an die Wellen anpassen, nicht schneller als die Rumpfgeschwindigkeit des Geschleppten und Rucken vermeiden.
+258|Ein Treibanker über den Bug hält das Boot im Wind.
+259|Damit die Schläge der Wellen keine Schäden machen.
+260|Der Pfeil zeigt, woher der Wind kommt: Nordwest. Anderthalb Federn: 3 Bft. Leerer Kreis: wolkenlos.
+261|Windstärke von 0 bis 12 und wie die See dabei aussieht.
+262|Mit Isobaren, in Hektopascal (hPa).
+263|Der Druck fällt schnell: Starkwind oder Sturm.
+264|Isobaren verbinden Orte mit gleichem Luftdruck.
+265|H = Hoch: In der Mitte ist der Druck am höchsten.
+266|T = Tief: In der Mitte ist der Druck am tiefsten, mit Warm- und Kaltfront.
+267|Starkwindwarnung: 6 und 7 Bft.
+268|Sturmwarnung: ab 8 Bft.
+269|Frischer Wind: 5 Bft.
+270|10 = schwerer Sturm, 11 = orkanartiger Sturm, 12 = Orkan.
+271|Nebel ohne Radar: Fahrwasser verlassen und im flachen Wasser ankern. Geht das nicht, ganz rechts halten.
+272|Um Zusammenstöße zu vermeiden.
+273|Feste und veränderliche Schiffsdaten und Reisedaten.
+274|Alle Navigationsgeräte nutzen, mit Radarreflektor oder AIS sichtbar sein und über UKW die Radarberatung mithören.
+275|Öffnungen schließen, lose Dinge festzurren, Westen an, Sicherheitsmittel bereit und notfalls einen Schutzhafen anlaufen.
+276|Leine, Rettungsschlinge, Netz, Talje, Leiter oder Großbaum.
+277|Beim Boot und zusammen bleiben, Kräfte schonen und auf euch aufmerksam machen.
+278|Strecktaue spannen, Sicherheitsgurt anlegen und einpicken.
+279|Rote Rakete oder Handfackel, Dauerton, SOS, MAYDAY über Funk, Arme heben und senken, Flaggen NC, EPIRB, DSC, Radartransponder.
+280|Flaggen N und C: Seenot.
+281|Ein Nebelsignal, das nicht aufhört: Seenot.
+282|Dreimal kurz, dreimal lang, dreimal kurz: SOS.
+283|Rakete mit rotem Stern: Seenot.
+284|N über C: Seenot.
+285|Ball über oder unter einer viereckigen Flagge: Seenot.

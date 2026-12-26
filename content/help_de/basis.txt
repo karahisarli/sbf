@@ -1,0 +1,72 @@
+1|Vor der Fahrt muss ein Schiffsführer bestimmt sein. Bestimmt heißt festgelegt, nicht gewählt.
+2|Die Grenze liegt bei 0,5 ‰. Auch darunter gilt: nicht fahren, wenn Krankheit, Alkohol oder Drogen dich beeinträchtigen.
+3|In Fahrt heißt: nicht vor Anker, nicht festgemacht, nicht auf Grund. Das Boot muss sich dabei nicht bewegen.
+4|Kurzer Ton: etwa 1 Sekunde.
+5|Langer Ton: etwa 4 bis 6 Sekunden.
+6|Läuft der Motor als Antrieb, gilt das Boot als Maschinenfahrzeug, auch mit gesetzten Segeln.
+7|Schwarzer Kegel, Spitze unten. Er sagt: Segel oben, aber unter Motor.
+8|Luv ist die Seite, von der der Wind kommt.
+9|Lee ist die Seite, zu der der Wind weht.
+10|Von Sonnenuntergang bis Sonnenaufgang und immer bei schlechter Sicht.
+11|An den Lichtern erkennen andere, wohin du fährst und wie du liegst.
+12|Unter 20 m Länge genügt beim Segeln eine Dreifarbenlaterne im Topp.
+13|Motor an heißt: Lichter eines Maschinenfahrzeugs.
+14|Entgegenkommer unter Motor: Beide drehen nach Steuerbord, also nach rechts.
+15|Kreuzende Kurse unter Motor: Wer den anderen an Steuerbord hat, weicht aus.
+16|Kurz-lang im Wechsel: Gefahr durch austretende Ladung. Abstand halten und den Bereich verlassen.
+17|Zwei Pfeile in gleicher Richtung, durchgestrichen: nicht überholen.
+18|Zwei Pfeile gegeneinander, durchgestrichen: an der Engstelle nicht begegnen.
+19|Wellen durchgestrichen: langsam fahren und keine Wellen machen.
+20|So viele Meter Abstand musst du vom Ufer mit dem Schild halten.
+21|Waagerechter schwarzer Balken: vor Brücke, Sperrwerk oder Schleuse anhalten.
+22|Anker durchgestrichen: nicht ankern.
+23|Poller durchgestrichen: nicht festmachen. P durchgestrichen: überhaupt nicht liegen.
+24|Der Punkt steht für ein Schallsignal, der Balken darunter für einen langen Ton.
+25|Blaue Tafeln erlauben etwas oder geben Hinweise. Hier: Wasserski und Wassermotorrad.
+26|Weiße Schräge auf Blau: Hier endet das Gebot oder Verbot.
+27|Rot-Weiß-Rot: keine Durchfahrt, für alle gesperrt.
+28|Zwei rote Lichter nebeneinander: vorerst geschlossen. Warten.
+29|Zwei rote Lichter übereinander: dauerhaft gesperrt.
+30|Zwei grüne Lichter: Du darfst einfahren, der Gegenverkehr ist gesperrt.
+31|Das Merkblatt heißt „Die 10 goldenen Regeln für Wassersportler“.
+32|Rücksicht auf die Natur nehmen und die zehn goldenen Regeln beachten.
+33|Im Schilf rasten und brüten Vögel, und Fische laichen dort.
+34|Die Wellen können dich kentern lassen, der Sog kann dich heranziehen.
+35|Strom und Wind von vorn bremsen das Boot. So bleibt es gut steuerbar.
+36|Langsamer werden und genug Abstand lassen.
+37|Stau, Sog und Schwell drücken das kleine Boot vom Kurs, in flachem Wasser sogar auf Grund.
+38|Zuständig ist das Umweltbundesamt.
+39|Kein Rucken an der Kette und gleiche Peilungen: Der Anker hält.
+40|In einem möglichst spitzen, also kleinen Winkel an den Steg fahren.
+41|Rechtsdrehender Propeller im Rückwärtsgang: Das Heck geht nach Backbord.
+42|Der Quickstopp unterbricht Zündung oder Kraftstoff, zum Beispiel wenn du über Bord fällst.
+43|Mit Lappen aufnehmen und richtig entsorgen. Nie über Bord pumpen.
+44|Von hinten gesehen, in Vorausfahrt: Er dreht im Uhrzeigersinn.
+45|Von hinten gesehen, in Vorausfahrt: Er dreht gegen den Uhrzeigersinn.
+46|Radeffekt: Der Propeller schiebt das Heck zur Seite.
+47|Wer die Drehrichtung kennt, kann den Radeffekt beim Manövrieren nutzen.
+48|Mit Backbord anlegen: Beim Aufstoppen im Rückwärtsgang zieht es das Heck nach Backbord, also zum Steg.
+49|Motor aus, keine Schalter, kein offenes Feuer und nichts überlaufen lassen.
+50|Ein Außenborder steuert mit der Richtung seines Schraubenstroms.
+51|Das Ruder wirkt nur, wenn Wasser daran vorbeiströmt. Rückwärts dauert das länger.
+52|Auf Temperatur, Öldruck und Ladekontrolle achten.
+53|Zu heiß heißt Problem mit der Kühlung: Thermostat, Impeller, geschlossenes Seeventil oder zu wenig Kühlwasser.
+54|Die Ladekontrolle bleibt an: Lichtmaschine oder Regler ist defekt.
+55|Die Ölkontrolle bleibt an: Druckschalter oder Ölpumpe ist defekt.
+56|Der Motor geht beim Einkuppeln aus: Etwas blockiert den Propeller.
+57|Es kommt kein Kraftstoff an: Die Belüftung am Tank ist zu oder die Leitung verstopft.
+58|Merke dir die Broschüren „Sicherheit auf dem Wasser“ und „Sicher auf See“.
+59|Elektromotor bis 7,5 kW im Dauerbetrieb (S1): kein Führerschein nötig.
+60|Alle Seeventile schließen und den Hauptschalter ausschalten.
+61|Langsam fahren, denn Sog und Wellen beschädigen festgemachte Boote.
+62|An Deck im Schatten oder in einem abgeschlossenen Kasten mit Öffnung unten nach außenbords.
+63|Propan und Butan sind schwerer als Luft. Sie sammeln sich unten in der Bilge und können explodieren.
+64|Gas abdrehen und lüften. Keine Schalter, kein Funk, kein Handy: Ein Funke genügt.
+65|Anlage abgenommen, Leitungen und Anschlüsse dicht, dann die Ventile öffnen.
+66|Haupthahn und alle Absperrventile schließen.
+67|Nach Angabe des Herstellers, aber mindestens alle 2 Jahre.
+68|ABC-Pulver- oder Schaumlöscher, Prüfung mindestens alle 2 Jahre.
+69|Luft wegnehmen, erst direkt am Brand löschen und von unten zielen.
+70|Helfen, bleiben, bis keine Hilfe mehr nötig ist, und die Daten austauschen.
+71|Druckänderung, Luftfeuchtigkeit und Temperatur machen das Wetter.
+72|Nur wenn Menschen in Gefahr sind und Hilfe brauchen.

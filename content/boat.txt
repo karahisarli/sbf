@@ -1,0 +1,129 @@
+# Parts of the yacht. Three kinds of lines:
+# @ group | id | German | English | Turkish
+# = video | key | YouTube id | title | channel | length | note
+# part id | German name | English | Turkish | help in English | help in Turkish | question numbers (b=basis s=see i=binnen g=segeln) | video keys
+# The part ids are the ones in site/models/yacht.js. The videos were opened on 2026-12-26 and chosen by title and description.
+=|parts|hJHkil8HOHo|Sailboat Parts Explained: Overview and Names|Improve Sailing|8:28|
+=|learn|67e5N2BsQfE|Learn to Sail, Part 1: Parts of the Boat and Sailing Terminology|Carpe Diem Sailing|13:19|
+=|hull|utNBAsSMIok|The Hull Explained|Improve Sailing|8:51|
+=|keel|w4MuCz1Z8-k|Types and functions of Sailboat Keels|Couch Cruiser|13:34|
+=|rudder|Y_slCsU1Xpk|Sailboat Rudder Types Explained|David Walters Yachts|12:42|
+=|prop|1TMB4-EPMAI|Boat Handling: Prop Wash and Prop Walk|Royal Yachting Association|5:00|
+=|rigging|BXNANoQ2BbE|Rigging Explained: Standing & Running|Improve Sailing|9:31|
+=|rig1|tRgWtPaCQQc|Rigging for beginners 1: Sailboat rigging explained|searching for coconuts|8:16|
+=|sailparts|CVWIquQKWyc|Sail Parts Explained: Names, Terminology & Diagram|Improve Sailing|6:48|
+=|sailtrim|MnUWFFYgEOk|Parts of a sail and basic sail trim|The School of Sailing|5:28|
+=|batten|LPYIHiAPm10|How to fit battens to a mainsail|Sail Exchange|1:17|
+=|hoist|yTHdfe7l5mM|Hoisting a Mainsail|Sail Fanatics|6:11|
+=|reef|PsISW4NgPFE|Reefing a main sail: Demonstration|GreekIslandVideo|1:27|
+=|unfurl|aVNLN0aYOQE|How to Unfurl a Jib or Genoa|TMG Yachts|5:36|shown on a catamaran
+=|car|nngun5Y867U|Sail Trim: Positioning the jib car|Sail Fanatics|6:36|
+=|main|DsXzPQNs1uU|Mainsail Trim Explained: Mainsheet, Traveller and Vang|Sailfree|10:53|
+=|vang|1hgwktJWlsg|Using the Boom Vang|ExpertVillage Leaf Group|1:30|
+=|outhaul|fyDNDKoxxQ8|How to Use Your Mainsail Outhaul to Sail Faster|Captain John's Skipper Tips|1:28|
+=|winch|J_gDz1DSTis|How to safely use Winches and Clutches on a Sailing yacht|Southern Cross Yachting|7:48|
+=|anchor|By0y8O7AbZw|How To Sail: Anchoring|Nautilus Sailing|11:19|
+=|cleat|BBqsF72xNSU|How to Cleat a Line: Three Ways|APS|6:18|
+=|fender|4eZIGTUeWy0|How to tie boat fenders, and why we need them|Wayne The Boat Guy|9:20|
+=|dock|EKLbTIBrZO8|Fender Placement and Securing Dock Lines|LMC Marine Center|2:07|shown on a motorboat
+=|lights|r-mgZHN7FKA|Navigation Lights|Maritime New Zealand|2:11|the general idea; German inland rules differ
+=|wind|yyN8kaghCvU|The Difference between True Wind & Apparent Wind|Captain Lang Sailing Tutorials|4:10|
+
+@|richtung|Richtungen|Directions on board|Teknede yönler
+bug|der Bug|bow|baş|The front of the boat.|Teknenin ön kısmı.||parts learn
+heck|das Heck|stern|kıç|The back of the boat. In reverse, the propeller pushes it sideways.|Teknenin arka kısmı. Tornistanda pervane kıçı yana iter.|b41 b46|parts prop
+backbord|Backbord|port side|iskele|The left side when you look forward. Its light is red.|Başa bakarken sol taraf. Feneri kırmızıdır.|b48 i138|parts lights
+steuerbord|Steuerbord|starboard side|sancak|The right side when you look forward. Its light is green.|Başa bakarken sağ taraf. Feneri yeşildir.|b14 i138|parts lights
+luv|Luv|windward|rüzgâr üstü|The side the wind comes from. Here the wind comes over the starboard side.|Rüzgârın geldiği taraf. Burada rüzgâr sancaktan geliyor.|b8 i186|wind
+lee|Lee|leeward|rüzgâr altı|The side the wind blows to. The sails and the boom are on this side.|Rüzgârın gittiği taraf. Yelkenler ve bumba bu taraftadır.|i186 i187|wind
+
+@|rumpf|Rumpf und Unterwasserschiff|Hull and underwater|Gövde ve su altı
+rumpf|der Rumpf|hull|gövde|The body of the boat. A wide hull resists heeling by its shape (Formstabilität).|Teknenin gövdesi. Geniş gövde, biçimiyle yatmaya direnir (Formstabilität).|g258|hull parts
+spiegel|der Spiegel|transom|ayna kıç|The flat end of the hull at the stern. Here the rudder hangs on it.|Gövdenin kıçtaki düz yüzeyi. Burada dümen ona asılıdır.||hull
+kiel|der Kiel|keel|salma omurga|Heavy ballast deep down. It rights the boat and reduces sideways drift (Abdrift). A dinghy has a lifting board instead: das Schwert.|Derindeki ağırlık. Tekneyi doğrultur ve yana sürüklenmeyi (Abdrift) azaltır. Jollede bunun yerine kaldırılabilen salma vardır: das Schwert.|g254-256 g259-260 g264|keel
+ruder|das Ruder|rudder|dümen|Steers the boat. It only works when water flows past the blade.|Tekneyi yönlendirir. Yalnızca su akışı varken çalışır.|b51 g265|rudder
+pinne|die Pinne|tiller|yeke|The lever that turns the rudder. Push it to one side and the bow turns to the other.|Dümeni çeviren kol. Bir yana itince baş öbür yana döner.|g266 g291-292|rudder
+ausleger|der Pinnenausleger|tiller extension|yeke uzatması|A jointed stick on the tiller, so you can steer while sitting high on the windward side.|Yekeye bağlı mafsallı çubuk. Rüzgâr üstünde otururken dümen tutmayı sağlar.|g266|rudder
+propeller|der Propeller|propeller|pervane|Drives the boat under engine. When it starts turning in reverse, it also pushes the stern sideways (Radeffekt).|Motorla seyirde tekneyi iter. Tornistanda kıçı yana da iter (Radeffekt).|b41 b44-48 b56|prop
+
+@|deck|Deck und Cockpit|Deck and cockpit|Güverte ve havuzluk
+deck|das Deck|deck|güverte|The surface you walk on. Move along the windward side and hold on.|Üzerinde yürünen yüzey. Rüzgâr üstü taraftan, tutunarak ilerle.||parts
+aufbau|der Kajütaufbau|coachroof|kamara üstü|The raised part of the deck that gives headroom in the cabin.|Kamarada baş yüksekliği sağlayan yükseltilmiş bölüm.||hull
+fenster|das Fenster|window|lumboz|Lets light into the cabin.|Kamaraya ışık verir.||hull
+cockpit|das Cockpit (die Plicht)|cockpit|havuzluk|Where helmsman and crew sit and work.|Dümencinin ve mürettebatın oturup çalıştığı yer.||parts
+suell|das Süll|coaming|havuzluk kenarı|The raised edge round the cockpit. It keeps water out and carries the winches.|Havuzluğun yüksek kenarı. Suyu dışarıda tutar, vinçleri taşır.||hull
+niedergang|der Niedergang|companionway|kamara girişi|The way from the cockpit down into the cabin.|Havuzluktan kamaraya iniş.||hull
+steckschott|das Steckschott|washboards|kapı tahtaları|Loose boards that close the companionway against water.|Kamara girişini suya karşı kapatan sökülebilir tahtalar.|s275|hull
+schiebeluk|das Schiebeluk|sliding hatch|sürgülü kapak|The sliding roof over the companionway.|Kamara girişinin üstündeki sürgülü kapak.|s275|hull
+vorluk|das Vorluk|fore hatch|baş kaporta|The hatch on the foredeck. Close it before sailing.|Baş güvertedeki kapak. Seyirden önce kapat.|s275|hull
+handlauf|der Handlauf|grab rail|tutamak|A rail to hold when you go forward.|Başa giderken tutunulan ray.||parts
+fussreling|die Fußreling|toe rail|küpeşte çıtası|The low edge that stops feet from slipping off the deck.|Ayağın güverteden kaymasını önleyen alçak kenar.||hull
+bugkorb|der Bugkorb|pulpit|baş korkuluk|The steel frame round the bow. It keeps the crew on board.|Baştaki çelik korkuluk. Mürettebatı teknede tutar.||parts
+heckkorb|der Heckkorb|pushpit (stern rail)|kıç korkuluk|The steel frame round the stern.|Kıçtaki çelik korkuluk.||parts
+reling|die Reling (der Relingsdraht)|lifelines (guardrail)|vardavela teli|The wires round the deck that keep people on board.|Güverteyi çevreleyen, insanları teknede tutan teller.||parts
+relingsstuetze|die Relingsstütze|stanchion|puntel|A post that holds the lifelines. Do not push the boat off by it.|Vardavela tellerini taşıyan direk. Tekneyi buradan itme.||parts
+kompass|der Kompass|compass|pusula|Shows the heading. Its lubber line must be parallel to the keel, and it must be away from iron.|Rotayı gösterir. Pruva çizgisi omurgaya paralel olmalı ve demirden uzak durmalıdır.|s248|learn
+fahrhebel|der Fahrhebel (Gashebel)|throttle and gear lever|gaz ve şanzıman kolu|Forward, neutral, reverse, and engine speed. Pause in neutral before you change direction.|İleri, boş, tornistan ve motor devri. Yön değiştirmeden önce boşta bekle.||prop
+badeleiter|die Badeleiter|boarding ladder|yüzme merdiveni|For climbing on board. It helps to get a person out of the water.|Tekneye çıkmak için. Sudaki kişiyi almaya yardım eder.|s276|parts
+rettungskragen|der Rettungskragen|horseshoe buoy|at nalı can simidi|Thrown at once to a person in the water. It hangs ready at the stern.|Denize düşen kişiye hemen atılır. Kıçta hazır durur.||parts
+nationale|die Nationale (Flagge)|ensign|milli bayrak|The flag of the boat's country, flown at the stern.|Teknenin ülkesinin bayrağı, kıçta taşınır.||parts
+
+@|rigg|Mast und stehendes Gut|Mast and standing rigging|Direk ve sabit donanım
+mast|der Mast|mast|direk|Carries the sails.|Yelkenleri taşır.||rigging rig1
+grossbaum|der Großbaum|boom|bumba|Holds the foot of the mainsail. It swings over in a gybe (Halse), so keep your head down.|Ana yelkenin altını tutar. Kavançada (Halse) karşıya savrulur, başını eğ.|g297 s276|rigging rig1
+luemmel|der Lümmelbeschlag|gooseneck|bumba mafsalı|The joint between boom and mast.|Bumba ile direk arasındaki mafsal.||rigging
+saling|die Saling|spreader|gurcata|Holds the shroud away from the mast, so the mast stays straight.|Çarmıkları direkten açık tutar, direk düz kalır.||rigging rig1
+vorstag|das Vorstag|forestay|baş ıstralya|Holds the mast forwards. If it breaks, bear away before the wind at once.|Direği öne doğru tutar. Koparsa hemen pupaya dön.|g299-300|rigging rig1
+achterstag|das Achterstag|backstay|kıç ıstralya|Holds the mast backwards. Here it splits in two near the stern.|Direği arkaya doğru tutar. Burada kıça yakın ikiye ayrılır.||rigging rig1
+oberwant|das Oberwant|upper shroud|üst çarmık|Holds the mast sideways, over the spreader. If the windward one breaks, tack at once.|Direği yandan, gurcata üzerinden tutar. Rüzgâr üstündeki koparsa hemen tramola at.|g298|rigging rig1
+unterwant|das Unterwant|lower shroud|alt çarmık|Holds the middle of the mast sideways.|Direğin ortasını yandan tutar.|g298|rigging rig1
+wantenspanner|der Wantenspanner|turnbuckle (bottlescrew)|liftin uskur|Sets the tension of a shroud or stay.|Çarmık ve ıstralya gerginliğini ayarlar.||rigging
+puetting|das Pütting|chainplate|landa|The strong fitting that joins a shroud to the hull.|Çarmığı gövdeye bağlayan sağlam parça.||rigging
+
+@|laufend|Laufendes Gut und Beschläge|Lines and sail controls|Hareketli donanım ve yelken ayarı
+grossfall|das Großfall|main halyard|ana yelken mandarı|Pulls the mainsail up. Coil it neatly, so it can be let go fast.|Ana yelkeni yukarı çeker. Hızla bırakılabilmesi için düzgün roda et.|g267-268 g300|hoist rig1
+fockfall|das Fockfall|jib halyard|flok mandarı|Pulls the jib up. It can replace a broken forestay for a while.|Floku yukarı çeker. Kopan baş ıstralyanın yerini geçici tutabilir.|g268 g300|rig1 rigging
+grossschot|die Großschot|mainsheet|ana yelken ıskotası|Pulls the mainsail in and lets it out. Let it out when a gust heels the boat too much.|Ana yelkeni alır ve boşlar. Sağanakta tekne çok yatarsa boşla.|g285|main rig1
+fockschot|die Fockschot|jib sheet|flok ıskotası|Pulls the jib in. One each side: the lee one works, the other hangs loose.|Floku alır. Her yanda bir tane: rüzgâr altındaki çalışır, öteki boştadır.|g286-287|unfurl car
+traveller|der Traveller|traveller|ana yelken arabası|A car on a track that moves the mainsheet to windward or leeward.|Ana yelken ıskotasını rüzgâr üstüne ya da altına kaydıran raylı araba.||main
+baumniederholer|der Baumniederholer|boom vang (kicker)|pupa palangası|Stops the boom from rising when the mainsail is let out.|Ana yelken boşlanınca bumbanın kalkmasını önler.||vang main
+unterliekstrecker|der Unterliekstrecker|outhaul|altabaşo gergisi|Stretches the foot of the mainsail. Tight makes the lower part flat, loose makes it full.|Ana yelkenin altını gerer. Gergin olunca alt kısım düzleşir, boş olunca torlanır.|g288-290|outhaul
+dirk|die Dirk|topping lift|balançina|Holds the boom up when the mainsail is down.|Ana yelken inikken bumbayı yukarıda tutar.||rig1
+holepunkt|der Holepunkt (Schotwagen)|jib car (sheet lead)|flok ıskota arabası|Sets the angle of the jib sheet. Too far forward: the foot flaps. Too far aft: the leech flaps.|Flok ıskotasının açısını belirler. Fazla önde: alt yaka çırpar. Fazla arkada: arka yaka çırpar.|g286-287|car
+schotwinsch|die Schotwinsch|sheet winch|ıskota vinci|Holds and pulls in the jib sheet. Keep your fingers clear of the turns.|Flok ıskotasını tutar ve çeker. Parmaklarını sarımlardan uzak tut.||winch
+fallwinsch|die Fallwinsch|halyard winch|mandar vinci|Tightens the halyards.|Mandarları gerer.||winch
+winschkurbel|die Winschkurbel|winch handle|vinç kolu|Turns the winch for more power. Take it out after use.|Vinci daha güçlü çevirir. İşin bitince çıkar.||winch
+stopper|der Fallenstopper (Klemme)|clutch (jammer)|mandar kilidi|Holds a halyard, so the winch is free for the next one.|Mandarı kilitler, vinç başka halat için boşalır.||winch
+rollanlage|die Rollanlage|furler|sarma sistemi|Rolls the jib round the forestay.|Floku baş ıstralyaya sarar.||unfurl
+reffleine-fock|die Reffleine der Rollfock|furling line|sarma halatı|Pull it to roll the jib in. Let the jib sheet out slowly at the same time.|Floku sarmak için çek. Aynı anda flok ıskotasını yavaşça boşla.||unfurl
+
+@|segel|Segel|Sails|Yelkenler
+grosssegel|das Großsegel|mainsail|ana yelken|The sail on mast and boom. Full in light wind, flat in strong wind.|Direk ve bumbadaki yelken. Hafif rüzgârda torlu, sert rüzgârda düz.|g272-273 g285 g288-289|sailparts hoist
+fock|die Fock (das Vorsegel)|jib (headsail)|flok|The sail in front of the mast.|Direğin önündeki yelken.|g286-287 g300|sailtrim unfurl
+vorliek|das Vorliek|luff|orsa yakası (ön yaka)|The front edge of a sail.|Yelkenin ön kenarı.|g270|sailparts sailtrim
+achterliek|das Achterliek|leech|güngörmez yakası (arka yaka)|The back edge of a sail.|Yelkenin arka kenarı.|g270 g286-287|sailparts sailtrim
+unterliek|das Unterliek|foot|altabaşo yakası (alt yaka)|The bottom edge of a sail.|Yelkenin alt kenarı.|g270 g286-287 g290|sailparts sailtrim
+kopf|der Kopf|head|çördek (üst köşe)|The top corner. The halyard goes here.|Üst köşe. Mandar buraya bağlanır.|g269|sailparts sailtrim
+hals|der Hals|tack|karula köşesi (ön alt)|The front bottom corner.|Ön alt köşe.|g269|sailparts sailtrim
+schothorn|das Schothorn|clew|ıskota köşesi (arka alt)|The back bottom corner. On the jib, the sheets go here.|Arka alt köşe. Flokta ıskotalar buraya bağlanır.|g269|sailparts sailtrim
+segellatten|die Segellatten|battens|balenler|Thin strips that keep the sail in shape.|Yelkenin biçimini koruyan ince çubuklar.|g271|batten sailparts
+reffkausch|die Reffkauschen und Reffbändsel|reef points|camadan matafyonları|Rings and ties for making the sail smaller in strong wind (Reffen).|Sert rüzgârda yelkeni küçültmek (Reffen) için halkalar ve bağlar.|g279|reef
+
+@|hafen|Anker und Festmachen|Anchor and mooring|Demir ve bağlama
+klampe|die Klampe|cleat|koç boynuzu|Mooring lines are made fast here.|Bağlama halatları buraya volta edilir.||cleat
+fender|der Fender|fender|usturmaça|Protects the hull against the jetty or another boat. No car tyres: they sink.|Gövdeyi iskeleye ya da başka tekneye karşı korur. Araba lastiği olmaz: batar.|i245|fender dock
+vorleine|die Vorleine|bow line|baş halatı|Runs from the bow forward to the jetty.|Baştan ileriye, iskeleye gider.||cleat dock
+achterleine|die Achterleine|stern line|kıç halatı|Runs from the stern back to the jetty.|Kıçtan geriye, iskeleye gider.||cleat dock
+vorspring|die Vorspring|fore spring (from the bow)|baş spring halatı|Runs from the bow back to the jetty. It stops the boat moving forward.|Baştan geriye, iskeleye gider. Teknenin ileri kaymasını önler.||cleat dock
+achterspring|die Achterspring|aft spring (from the stern)|kıç spring halatı|Runs from the stern forward to the jetty. It stops the boat moving back.|Kıçtan ileriye, iskeleye gider. Teknenin geri kaymasını önler.||cleat dock
+anker|der Anker|anchor|çapa (demir)|Holds the boat on the ground. Check with your hand on the chain: no jerking means it holds.|Tekneyi dibe tutar. Elini zincire koy: sarsıntı yoksa tutuyordur.|b39 s171|anchor
+ankerkette|die Ankerkette|anchor chain|demir zinciri|Its weight keeps the pull on the anchor low and flat.|Ağırlığı, çapaya gelen çekişi alçak ve yatay tutar.|b39|anchor
+bugrolle|die Bugrolle|bow roller|baş makarası|The anchor and its chain run over it.|Çapa ve zincir bunun üzerinden kayar.||anchor
+ankerkasten|der Ankerkasten|anchor locker|zincirlik|The box in the foredeck for chain and line.|Baş güvertede zincir ve halat için bölme.||anchor
+
+@|licht|Lichter und Windanzeige|Lights and wind indicator|Fenerler ve rüzgâr göstergesi
+seitenlichter|die Seitenlichter|sidelights|borda fenerleri|Red to port, green to starboard. Each shows over 112.5°.|İskelede kırmızı, sancakta yeşil. Her biri 112,5° görünür.|s113 i138|lights
+hecklicht|das Hecklicht|sternlight|pupa feneri|White, seen from behind over 135°.|Beyaz, arkadan 135° görünür.|s81 s113 i138|lights
+topplicht|das Topplicht|masthead light (steaming light)|silyon feneri|White, seen from ahead over 225°. On a sailing yacht, only when the engine is running.|Beyaz, önden 225° görünür. Yelkenlide yalnızca motor çalışırken yanar.|i138 i195|lights
+ankerlicht|das Ankerlicht|anchor light|demir feneri|A white all-round light, on when the boat is at anchor.|Her yönden görünen beyaz fener, demirdeyken yanar.|s114 i105|lights
+verklicker|der Verklicker|wind vane|rüzgâr gülü (yelkovan)|Shows the apparent wind, which is the wind you feel on the moving boat.|Zahiri rüzgârı gösterir: hareket eden teknede hissedilen rüzgâr.|g275-278|wind
