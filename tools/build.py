@@ -6,11 +6,11 @@ C={'b':'basis','s':'see','i':'binnen','g':'segeln'}
 T=[];used=[]
 for l in open(f'{R}/content/topics.txt',encoding='utf-8'):
     if l.startswith('#') or not l.strip(): continue
-    i,g,de,en,tr,r=[x.strip() for x in l.split('|')]
+    i,g,de,en,tr,r,part,sim=[x.strip() for x in l.split('|')]
     ids=[]
     for p in r.split():
         a,_,b=p[1:].partition('-'); ids+=[f'{C[p[0]]}-{n}' for n in range(int(a),int(b or a)+1)]
-    used+=ids; g,ge=g.split(' / '); T.append(dict(id=i,group=g,groupEn=ge,de=de,en=en,tr=tr,q=ids))
+    used+=ids; g,ge=g.split(' / '); T.append(dict(id=i,group=g,groupEn=ge,de=de,en=en,tr=tr,q=ids,**{k:v for k,v in(('part',part),('sim',sim)) if v!='-'}))
 assert len(used)==len(set(used)),[x for x in used if used.count(x)>1]
 assert set(used)==set(q),(set(q)-set(used),set(used)-set(q))
 H={}
@@ -74,3 +74,21 @@ for b in B['boats']:
 assert all(len(r['cells'])==len(B['boats']) for r in B['rows'])
 json.dump(B,open(f'{R}/site/data/boat.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(P),'boat parts',{b['id']:len(b['parts']) for b in B['boats']},len(B['videos']),'videos')
+
+# what goes with a question: parts from boat.json, lessons from the simulator -> site/data/links.json
+LE={l['id']:l for l in json.load(open(f'{R}/site/sim/data/lessons.json',encoding='utf-8'))['lessons']}
+name=lambda x:[x['de'],x['en'],x['tr']]
+BO={b['id']:b['parts'] for b in B['boats']}; PA={}
+for p in B['parts']:
+    b=next(b for b in('yacht','jolle','opti') if p['id'] in BO[b]); PA[f"{b}/{p['id']}"]=name(p)
+for t in T:
+    if 'part' in t: b,p=t['part'].split('/'); assert p in BO[b],t; PA[t['part']]=name(next(x for x in B['parts'] if x['id']==p))
+    assert t.get('sim','wende') in LE,t
+ask={}
+for i,l in LE.items():
+    for k in dict.fromkeys(re.findall(r'"((?:basis|see|binnen|segeln)-\d+)"',json.dumps(l))): assert k in q,k; ask.setdefault(k,[]).append(i)
+pq={}
+for k in PA:
+    for i in next(x for x in B['parts'] if x['id']==k.split('/')[1])['q']: pq.setdefault(i,[]).append(k)
+json.dump(dict(lessons={i:name(l['title']) for i,l in LE.items()},parts=PA,ask=ask,pq=pq),open(f'{R}/site/data/links.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print(len(ask),'questions in the simulator,',len(pq),'with parts')
