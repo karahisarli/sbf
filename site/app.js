@@ -42,6 +42,7 @@ function home(){
     }
     const tries=topicIds(TRY).length;
     if(tries)out.append(el('a',{class:'try',href:'#/learn/try'},el('span',{},el('strong',{lang:'de'},TRY.de),el('small',{},[ui.en&&TRY.en,ui.tr&&TRY.tr].filter(Boolean).join(' · ')||TRY.en),el('span',{},'Tap the boat that gives way, switch on the lights, turn the boat in the wind.')),el('b',{'aria-label':tries+' questions'},String(tries))));
+    out.append(el('a',{class:'try',href:'#/boat'},el('span',{},el('strong',{lang:'de'},'Die Teile der Yacht'),el('small',{},[ui.en&&'Parts of the yacht',ui.tr&&'Yatın parçaları'].filter(Boolean).join(' · ')||'Parts of the yacht'),el('span',{},'Turn a 3D yacht, zoom in, and tap sails, lines and fittings to see their names.')),el('b',{},'3D')));
     for(const g of new Set(T.map(t=>t.group))){
       const ts=T.filter(t=>t.group===g&&topicIds(t).length);if(!ts.length)continue;
       out.append(el('section',{class:'group'},el('h2',{},g),el('ul',{class:'topics'},ts.map(t=>el('li',{},el('a',{href:`#/learn/${t.id}`},el('strong',{lang:'de'},t.de),el('small',{},[ui.en&&t.en,ui.tr&&t.tr].filter(Boolean).join(' · ')||t.en),el('b',{'aria-label':topicIds(t).length+' questions'},String(topicIds(t).length))))))));
@@ -62,7 +63,7 @@ function chart(){
 <g stroke="var(--ink)" stroke-width="2"><path d="m1068 142 11-24 11 24Z" fill="#1f9a55"/><path d="M1066 142h26l4 9h-34Z" fill="#1f9a55"/><rect x="1070" y="234" width="20" height="24" fill="#d6312b"/><path d="M1062 258h36l-4 9h-28Z" fill="#d6312b"/></g>
 <g class="boat"><g transform="translate(872 232) rotate(52)"><path d="M0-62C22-30 24 14 15 46H-15C-24 14-22-30 0-62Z" fill="#fff" stroke="#12313f" stroke-width="2.5"/><path d="M0-34C11-16 12 8 9 32H-9C-12 8-11-16 0-34Z" fill="#e3b96f"/><path d="M0-22Q26 8 24 48" fill="none" stroke="#a3126e" stroke-width="7" stroke-linecap="round"/><path d="M0-60Q17-40 13-18" fill="none" stroke="#a3126e" stroke-width="5" stroke-linecap="round"/><circle cy="-22" r="4" fill="#12313f"/></g></g>
 <g transform="translate(760 70) rotate(-38)" fill="var(--mag)"><path d="M-5-34H5V14H16L0 40-16 14H-5Z"/></g><text x="792" y="66" fill="var(--mag)" font-family="Barlow,sans-serif" font-weight="600" font-size="18">Wind</text></svg>`;
-  h.append(el('div',{class:'wrap'},el('h1',{},'Learn the SBF theory at your own pace'),el('p',{},`${Q.size} official questions for SBF See and SBF Binnen, with the answer and a short explanation. No clock, no account.`),el('div',{class:'row'},el('a',{class:'btn main',href:'#/learn/wind'},'Start with wind and courses'),el('a',{class:'btn',href:'#/test'},'Test me'))));
+  h.append(el('div',{class:'wrap'},el('h1',{},'Learn the SBF theory at your own pace'),el('p',{},`${Q.size} official questions for SBF See and SBF Binnen, with the answer and a short explanation. No clock, no account.`),el('div',{class:'row'},el('a',{class:'btn main',href:'#/learn/wind'},'Start with wind and courses'),el('a',{class:'btn',href:'#/boat'},'Explore the yacht'),el('a',{class:'btn',href:'#/test'},'Test me'))));
   return h;
 }
 
@@ -117,12 +118,18 @@ function result(){
     el('div',{class:'row'},again.length?el('button',{class:'main',onclick:()=>{test={ids:shuffle(again),i:0,pick:{},order:Object.fromEntries(again.map(x=>[x,shuffle([0,1,2,3])]))};location.hash='#/run'}},'Try those again'):null,el('a',{class:'btn',href:'#/test'},'New test'),el('a',{class:'btn',href:'#/'},'All topics')),list));
 }
 
-let keys=null;
+let keys=null,yacht=null;   // boat.js and the 3D library load only when the yacht is opened
+function boat(part){
+  const here=()=>/^#\/boat(\/|$)/.test(location.hash);
+  if(!yacht)app.replaceChildren(el('p',{class:'wrap'},'Loading the yacht…'));
+  import('/boat.js').then(m=>{yacht=m;if(here())return m.open({app,el,ui,topics:T,text:id=>plain(Q.get(id).q),current:here},part)}).catch(()=>here()&&app.replaceChildren(el('p',{class:'wrap'},'The yacht could not be loaded. Check your connection and reload the page.')));
+}
 addEventListener('keydown',e=>{if(keys&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))keys(e)});
 function render(){
   keys=null;
   const [p,a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
-  ({learn:()=>learn(a,b),test:()=>setup(a),run,result}[p]||home)();
+  if(p!=='boat')yacht?.close();
+  ({boat:()=>boat(a),learn:()=>learn(a,b),test:()=>setup(a),run,result}[p]||home)();
   scrollTo(0,0);
 }
 addEventListener('hashchange',()=>{render();app.focus({preventScroll:true})});
