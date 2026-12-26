@@ -1,0 +1,47 @@
+254|Ein Kimmkieler ist eine Yacht mit zwei seitlichen Kielen.
+255|Die zwei Kiele wirken wie Beine: Bei Ebbe steht das Boot aufrecht.
+256|Flacher Ballastkiel und dazu ein Schwert, das man aufholen kann: Kiel und Schwert in einem Boot.
+257|Die Strömung saugt das Wasser aus dem Boot. Ohne Fahrt kein Sog, darum die Lenzer dann schließen.
+258|Formstabilität: Ein breiter, flacher Rumpf wehrt sich gegen das Krängen.
+259|Gewichtsstabilität: Tiefer Ballast im Kiel richtet das Boot auf.
+260|Kielyachten sind gewichtsstabil: Der Ballast sitzt tief im Kiel.
+261|Jollen sind formstabil: breiter, flacher Rumpf, kein Ballast.
+262|Die Crew ist der bewegliche Ballast: ausreiten oder ins Trapez gehen.
+263|Bei der Jolle wächst das aufrichtende Moment erst, erreicht ein Maximum und fällt dann. Danach kentert sie.
+264|Eine Kielyacht richtet sich viel länger wieder auf. Ihr kritischer Winkel liegt über 90°.
+265|Ein Notruder bauen, das Fahrwasser verlassen und zeigen, dass du manövrierunfähig bist.
+266|Mit dem Pinnenausleger steuerst du, während du auf der hohen Kante sitzt.
+267|Aufschießen heißt: Leine in Buchten legen. So läuft sie ohne Knoten aus.
+268|Fallen halten die Segel oben. Gut aufgeschossen lassen sie sich schnell und sicher fieren.
+269|Kopf: oben. Hals: vorn unten. Schothorn: hinten unten, dort greift die Schot an.
+270|Vorliek: vorn. Achterliek: hinten. Unterliek: unten.
+271|Segellatten versteifen das Segel und halten seine Form.
+272|Killen heißt flattern. Es verschleißt das Tuch und öffnet die Nähte.
+273|Der Winddruck macht aus einem kleinen Riss schnell einen großen.
+274|Land bewegt sich nicht. Darum zeigen Flaggen an Land den wahren Wind.
+275|Auf einem fahrenden Boot spürst du immer den scheinbaren Wind: wahrer Wind plus Fahrtwind.
+276|Direkt vor dem Wind liegen beide Winde auf einer Linie. Darum ist die Richtung gleich.
+277|Du fährst mit dem Wind. Der Fahrtwind wird abgezogen.
+278|Du fährst gegen den Wind. Der Fahrtwind kommt dazu.
+279|Am Wind ist der scheinbare Wind stärker, auf raumen Kursen schwächer. Darum refft das eine Boot und das andere nicht.
+280|Raumen heißt: Der Wind kommt mehr von hinten. In der Bö wächst zuerst der wahre Wind, die Fahrt bleibt noch gleich.
+281|Wenn der Wind raumt, mitluven: So gewinnst du Höhe.
+282|Vor dem Wind gibt es wenig Abdrift. Schwert hoch heißt: weniger Widerstand und weniger Gefahr zu kentern.
+283|Weniger Schwert heißt weniger Halt im Wasser: mehr Abdrift, aber weniger Krängung.
+284|Eine Jolle aufrecht segeln. Krängung macht Abdrift und lässt das Boot anluven.
+285|Zu dicht geholt: Die Kraft geht zur Seite statt nach vorn. Mehr Krängung, weniger Fahrt.
+286|Holepunkt zu weit vorn: Er zieht am Achterliek, das Unterliek ist lose und killt.
+287|Holepunkt zu weit hinten: Er zieht am Unterliek, das Achterliek ist lose und killt.
+288|Leichter Wind: bauchiges Segel für mehr Kraft.
+289|Starker Wind: flaches Segel für weniger Kraft und weniger Krängung.
+290|Unterliekstrecker dicht: unten flach. Lose: unten bauchig.
+291|Du ziehst die Pinne von den Segeln weg: Das Boot will anluven, es ist luvgierig. Groß flacher und Gewicht nach hinten.
+292|Du drückst die Pinne zu den Segeln: Das Boot will abfallen, es ist leegierig. Groß bauchiger und Gewicht nach vorn.
+293|Lässt du die Pinne los, dreht das Boot in den Wind und bleibt von selbst stehen.
+294|Je mehr Krängung, desto mehr will das Boot anluven.
+295|Der Wind kommt von links. 1: Bug durch den Wind = Wende. 2: Heck durch den Wind = Halse. 3: eine Wende im Bogen statt einer Halse = Q-Wende.
+296|Schwert und Ruder hoch, damit das Boot frei im Wind schwingt.
+297|Eine ungewollte Halse. Der Baum schlägt über: Verletzte, Schäden am Rigg, Kentern.
+298|Sofort wenden. Dann ist das gebrochene Want in Lee und ohne Last.
+299|Das Vorstag hält den Mast nach vorn. Vor den Wind abfallen, dann drückt der Wind den Mast nach vorn.
+300|Das Vorliek der Fock oder ein freies Fall zum Bug kann den Mast vorerst halten.

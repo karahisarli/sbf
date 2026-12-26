@@ -1,0 +1,181 @@
+73|Für Boote unter 20 m: Führerschein nötig ab mehr als 11,03 kW (15 PS) mit Verbrennungsmotor oder mehr als 7,5 kW mit Elektromotor.
+74|Auf den Binnenschifffahrtsstraßen des Bundes.
+75|Er muss entzogen werden, wenn du nicht mehr tauglich oder nicht mehr zuverlässig bist.
+76|Niemanden gefährden, keine Boote und Ufer beschädigen, den Verkehr nicht behindern und die Natur schonen.
+77|Nur um eine unmittelbare Gefahr für dich oder andere abzuwenden.
+78|Mindestens 16 Jahre alt.
+79|Auf dem Rhein brauchst du zusätzlich den Sportbootführerschein Binnen unter Motor oder einen gleichwertigen Nachweis.
+80|Wer für dich steuert, muss mindestens 16 und geeignet sein.
+81|Von der Wasserstraßen- und Schifffahrtsverwaltung, www.elwis.de und der Wasserschutzpolizei.
+82|Wer steuert, muss alles hören und rundum sehen und Informationen und Anweisungen weitergeben können.
+83|Boote unter 20 m Länge, ohne Ruder und Bugspriet.
+84|BinSchStrO für die Binnenschifffahrtsstraßen, RheinSchPV für den Rhein.
+85|Mosel und Donau haben jeweils eine eigene Schifffahrtspolizeiverordnung.
+86|Für Wassermotorräder und für Wasserski gibt es je eine eigene Verordnung.
+87|Die genaue Stelle der Schifffahrtsverwaltung oder der Wasserschutzpolizei melden, denn sie ist eine Gefahr für andere.
+88|Fahrwasser: der Teil der Wasserstraße, den der durchgehende Verkehr wirklich nutzt.
+89|Fahrrinne: der Teil, der auf einer bestimmten Breite und Tiefe gehalten wird.
+90|Über Binnenschifffahrtsfunk, Radio, Fernsehen und Internet.
+91|Am Pegel und an den Hochwassermarken.
+92|Marke I: langsamer fahren und nicht ohne UKW-Funk.
+93|Marke II: Die Schifffahrt wird eingestellt.
+94|Von der Quelle zur Mündung: Stromabwärts gesehen gibt es ein linkes und ein rechtes Ufer.
+95|Zu Berg heißt stromaufwärts, zur Quelle hin.
+96|Ein Kanal hat keine natürliche Richtung. Darum legt Teil II der BinSchStrO sie fest.
+97|Rechte Seite: rot und stumpf.
+98|Linke Seite: grün und spitz.
+99|Bei der Bergfahrt liegt an Steuerbord die linke Seite: grün.
+100|Rot-grüne Streifen: Das Fahrwasser teilt sich. Du kannst auf beiden Seiten vorbei.
+101|Hindernis rechts: roter Kegel, Spitze unten, oder rot-weiße Streifen mit rotem Zylinder.
+102|Grün-weiße Streifen mit grünem Kegel, Spitze oben: Hindernis auf der linken Seite.
+103|In Kanälen ist Ankern verboten.
+104|Zwei weiße Lichter übereinander: Der Anker kann die Schifffahrt gefährden.
+105|Ein weißes Rundumlicht auf der Fahrwasserseite.
+106|Ein gelber Döpper zeigt den Anker an.
+107|Drei Kegel im Zeichen: Liegestelle für Fahrzeuge mit drei blauen Kegeln, also Sprengstoff. Nicht für Kleinfahrzeuge.
+108|Keine Kegel im Zeichen: Liegestelle für Fahrzeuge ohne Gefahrgut. Kleinfahrzeuge dürfen dort liegen.
+109|In Schifffahrts- und Schleusenkanälen immer, auch ohne Schild.
+110|Eine gelbe Raute: empfohlene Durchfahrt, mit Gegenverkehr.
+111|Zwei gelbe Rauten: empfohlene Durchfahrt, Gegenverkehr verboten.
+112|Rot-Weiß: Du musst zwischen den beiden Tafeln durchfahren.
+113|Grün-Weiß: Die Fahrt zwischen den Tafeln ist empfohlen, aber nicht Pflicht.
+114|Eine gelbe Raute: mit Gegenverkehr rechnen.
+115|Zwei gelbe Rauten: kein Gegenverkehr.
+116|Rot-Weiß-Rot am Wehr: keine Durchfahrt.
+117|Rot oder Rot mit Grün: noch nicht einfahren, die Schleuse wird vorbereitet.
+118|Erst die Großen, dann die Kleinfahrzeuge.
+119|Talschleusung: nicht auf dem Drempel am Obertor aufsetzen. Die Leinen gleichmäßig nachgeben, wenn das Wasser fällt.
+120|Zwei weiße Topplichter übereinander: Fahrzeug mit Maschine, länger als 110 m.
+121|Gelber Zylinder mit schwarz-weißen Streifen: Schlepper an der Spitze eines Verbandes.
+122|Gelber Ball: Fahrzeug, das geschleppt wird.
+123|Drei weiße Lichter im Dreieck: Schubverband von vorn.
+124|Grün über Weiß ohne Seitenlichter: Fähre am Seil, nicht frei fahrend.
+125|Grün über Weiß mit Seitenlichtern: frei fahrende Fähre.
+126|Ein blaues Licht: brennbare Ladung. Beim Stillliegen 10 m Abstand.
+127|Ein blauer Kegel: brennbare Ladung, 10 m.
+128|Zwei blaue Lichter: gesundheitsschädlich, 50 m.
+129|Zwei blaue Kegel: gesundheitsschädlich, 50 m.
+130|Drei blaue Lichter: Sprengstoff, 100 m. Merke: 1-2-3 = 10-50-100.
+131|Drei blaue Kegel: Sprengstoff, 100 m.
+132|Roter Wimpel am Bug: Dieses Fahrzeug hat Vorrang, wo eine feste Reihenfolge gilt, zum Beispiel an Schleusen.
+133|Die eigenen Segel anleuchten. So sehen dich andere und werden nicht geblendet.
+134|Mit Motor bist du ein Kleinfahrzeug mit Maschinenantrieb. Dazu kommen Seitenlichter, nebeneinander oder in einer Laterne.
+135|Die normalen Lichter eines Kleinfahrzeugs mit Motor. Das Schleppen eines Kleinfahrzeugs ändert nichts.
+136|Das geschleppte Kleinfahrzeug zeigt ein weißes Rundumlicht.
+137|Ab 20 m Länge ist es kein Kleinfahrzeug mehr.
+138|Topplicht 225° und Hecklicht 135° ergeben 360°. Jedes Seitenlicht 112,5°: Backbord rot, Steuerbord grün.
+139|Mindestens ein weißes Licht, das von allen Seiten sichtbar ist.
+140|Unter Kleinfahrzeugen weicht Motor dem Segel aus. Der Segler behält Kurs und Geschwindigkeit.
+141|Topplicht und Seitenlichter: hier kein Kleinfahrzeug. Kleinfahrzeuge weichen ihm aus, also behält es Kurs und Geschwindigkeit.
+142|Ein Segelsurfer ist ein Kleinfahrzeug ohne Motor. Du weichst aus.
+143|Der schwarze Kegel zeigt: Die Yacht läuft unter Motor. Sie gilt als Maschinenfahrzeug und weicht aus.
+144|Wind von verschiedenen Seiten: Wind von Backbord weicht Wind von Steuerbord aus.
+145|Rot über Weiß auf beiden Seiten: auf beiden Seiten vorbei, aber langsam und ohne Wellen.
+146|Rot-weiße Tafeln auf beiden Seiten: auf jeder Seite vorbei, ohne Wellen.
+147|Festgefahren oder gesunken. Nur Rot: gesperrte Seite. Rot über Weiß: hier vorbei, ohne Wellen.
+148|Die Tagform: rote Tafel gesperrt, rot-weiße Tafel hier vorbei, ohne Wellen.
+149|Ein rotes Licht: gesperrte Seite. Zwei grüne Lichter: hier vorbei.
+150|Roter Ball: gesperrte Seite. Zwei grüne Rauten: hier vorbei.
+151|Grün-Weiß-Grün: hier vorbei. Rot-Weiß-Rot: gesperrte Seite.
+152|Zwei grüne Lichter auf beiden Seiten: auf jeder Seite vorbei.
+153|Zwei grüne Rauten auf beiden Seiten: auf jeder Seite vorbei.
+154|Grün-Weiß-Grün auf beiden Seiten: auf jeder Seite vorbei.
+155|Rot-weiße Flagge oder Rot über Weiß: schutzbedürftiges Fahrzeug. Weit weg bleiben und langsam fahren.
+156|Rundes Zeichen: Wasserfläche gesperrt, aber Kleinfahrzeuge ohne Motor dürfen darauf fahren.
+157|Schraube durchgestrichen: keine Fahrzeuge mit Maschinenantrieb.
+158|Gelbe Tonnen begrenzen einen geschützten Badebereich.
+159|Ein langer Ton: „Achtung!“
+160|Vier kurze Töne: „Ich bin manövrierunfähig.“
+161|Fünf kurze Töne: „Überholen nicht möglich.“
+162|Ein langer, dann ein kurzer Ton. Einmal kurz heißt immer Steuerbord: Ich wende über Steuerbord.
+163|Ein langer, dann zwei kurze Töne. Zweimal kurz heißt immer Backbord: Ich wende über Backbord.
+164|Zweimal lang: überholen. Einmal kurz: an deiner Steuerbordseite.
+165|Zweimal lang: überholen. Zweimal kurz: an deiner Backbordseite.
+166|Dreimal lang: Hafen ein- oder ausfahren. Einmal kurz: nach Steuerbord.
+167|Dreimal lang: Hafen ein- oder ausfahren. Zweimal kurz: nach Backbord.
+168|Mindestens 6 Töne von je einer Viertelsekunde, mit Viertelsekunde Pause.
+169|Viele sehr kurze Töne: Gefahr eines Zusammenstoßes.
+170|Vier kurze Töne. Am Tag eine rote Flagge, nachts ein rotes Licht im unteren Halbkreis schwenken.
+171|Blaue Tafel: Große Fahrzeuge begegnen sich Steuerbord an Steuerbord. Für Kleinfahrzeuge gilt das Zeichen nicht.
+172|Blaue Tafel: Die Großen fahren Steuerbord an Steuerbord vorbei. Du musst nur besonders aufmerksam sein.
+173|In der BinSchStrO, bei der Schifffahrtsverwaltung und bei der Wasserschutzpolizei.
+174|Zügig überholen, Abstand halten, niemanden behindern und auf Schallzeichen achten.
+175|Er kommt näher und die Peilung bleibt gleich: Kollisionskurs.
+176|Rechtzeitig, klar erkennbar und entschlossen.
+177|Kleinfahrzeuge weichen Fahrzeugen über 20 m aus.
+178|Kleinfahrzeuge, die geschleppt werden oder längsseits gekuppelt sind.
+179|Beim Kreuzen in Ufernähe darfst du ein Kleinfahrzeug, das sein Steuerbordufer hält, nicht zum Ausweichen zwingen.
+180|Der andere ist kein Kleinfahrzeug. Also weicht der Segler aus.
+181|Kleinfahrzeuge weichen allen aus, die keine Kleinfahrzeuge sind.
+182|Schwarzer Kegel: Motor läuft. Zwei Maschinenfahrzeuge kreuzen: Wer von Backbord kommt, weicht aus.
+183|A zeigt den schwarzen Kegel, gilt also als Maschinenfahrzeug und weicht dem Segler aus.
+184|Beide sind Kleinfahrzeuge: Motor weicht Segel aus.
+185|Wind von verschiedenen Seiten: A hat Wind von Backbord und weicht aus.
+186|Wind von derselben Seite: B ist in Luv und weicht aus.
+187|Großsegel an Steuerbord heißt Wind von Backbord. Ist nicht klar, woher das Boot in Luv den Wind hat, weichst du aus.
+188|C hat Wind von Backbord und weicht aus. A und B haben ihn von derselben Seite, und A ist in Lee. A behält den Kurs.
+189|A hat Wind von Steuerbord und behält den Kurs. B und C haben ihn von Backbord, und B ist in Lee von C.
+190|Erst die Crew zählen und helfen. Dann am Boot festhalten oder daraufklettern und warten.
+191|Du nimmst nicht an der Regatta teil. Also gelten die normalen Verkehrsregeln.
+192|Grünes Seitenlicht und weißes Licht: Kleinfahrzeug unter Motor.
+193|Das Kleinfahrzeug unter Motor weicht dir unter Segeln aus.
+194|Nur ein weißes Licht: Kleinfahrzeug ohne Motor.
+195|Zweifarbenlaterne und Topplicht: Kleinfahrzeug unter Motor.
+196|Rot über Weiß: Sog und Wellen vermeiden.
+197|Vor Hafeneinfahrten, an Liegestellen, nahe Seilfähren, bei schwimmenden Geräten und auf bezeichneten Strecken.
+198|Schwarzer Pfeil im roten Rahmen: Du musst in diese Richtung fahren.
+199|Das rote Licht am Pfeil brennt: nicht in den Hafen oder die Nebenwasserstraße einfahren.
+200|Höchstens 10 km/h, gemessen gegenüber dem Ufer.
+201|Senkrechter Balken: besondere Vorsicht.
+202|Wendepfeil durchgestrichen: hier nicht wenden.
+203|Blauer Wendepfeil: Wendestelle. Darum darf dort niemand liegen.
+204|Ein Wehr. Bleib weg davon.
+205|Nebel, Schneefall oder starker Regen.
+206|Für die Binnenschifffahrt zugelassenes Radar und Binnenschifffahrtsfunk.
+207|Auf bestimmten Wasserstraßen musst du ohne Radar und Funk sofort anhalten.
+208|Andere sehen dich besser auf ihrem Radar.
+209|Der FI-Schalter schützt vor einem Stromschlag.
+210|Wiederholte lange Töne oder Gruppen von Glockenschlägen.
+211|Rote Flagge im Kreis schwenken: in Not, braucht Hilfe.
+212|Arme oder einen Gegenstand im Kreis bewegen.
+213|An Bord sammeln und an Land richtig entsorgen.
+214|Mindestens 16 Jahre alt und körperlich und geistig geeignet.
+215|Nichts ins Wasser. Fäkalien und Öl an Land entsorgen.
+216|Großflächig abdecken. Altes Antifouling ist Sondermüll.
+217|Westen an, Segel runter und in einen Hafen oder eine geschützte Bucht.
+218|Bei der Talfahrt liegt an Backbord die linke Seite: grün und spitz.
+219|Der Druck fällt schnell und stetig: schlechtes Wetter, Starkwind oder Sturm.
+220|Der Druck steigt langsam und stetig: Das Wetter wird besser.
+221|Nur auf Strecken, die mit Tafeln freigegeben sind.
+222|Von Sonnenaufgang bis Sonnenuntergang und mit mindestens 1.000 m Sicht.
+223|Im Kielwasser des Zugbootes bleiben.
+224|Nur zum Wandern, auf klarem, geradem Kurs.
+225|Klaren, geraden Kurs fahren, keine Kunststücke.
+226|Segeln nur mit Führerschein gilt nur auf bestimmten Gewässern in Berlin und Brandenburg.
+227|Die Regeln sind auf jedem Gewässer anders, und du musst die örtlichen beachten.
+228|Das Sportpatent, für Boote bis 25 m auf dem Rhein.
+229|20 bis 25 m außerhalb des Rheins: Sportschifferzeugnis oder Sportpatent.
+230|In Teil II der BinSchStrO.
+231|Wenn nötig, den Eigentümer um Erlaubnis fragen und die örtlichen Regeln beachten.
+232|Es gibt zwei Arten: amtliche und amtlich anerkannte.
+233|Amtliche: jedes Wasserstraßen- und Schifffahrtsamt (WSA).
+234|Die Nummer des Internationalen Bootsscheins und der Buchstabe des Verbandes, der ihn ausgestellt hat.
+235|Anerkannte: DMYV, DSV und ADAC.
+236|Ab 10 Kubikmeter Wasserverdrängung.
+237|Geschwindigkeit anpassen und möglichst in der Mitte fahren.
+238|Marke II erreicht: sofort die Fahrt einstellen.
+239|Rot heißt rechte Seite. Bei der Talfahrt bleibt es an Steuerbord.
+240|Rot heißt rechte Seite. Bei der Bergfahrt bleibt es an Backbord.
+241|Grün heißt linke Seite. Bei der Bergfahrt bleibt es an Steuerbord.
+242|Sie machen die Brückenpfeiler auf dem Radar sichtbar.
+243|Eine gelbe Raute: Gegenverkehr möglich. Rot-weiße Tafeln: dazwischen bleiben.
+244|Rot-Weiß-Rot: durch diese Öffnung nicht fahren.
+245|Reifen schwimmen nicht. Ein verlorener Reifen kann die Schleuse blockieren.
+246|Drei weiße Lichter im Dreieck, Seitenlichter und drei weiße Hecklichter nebeneinander.
+247|Ein Fahrzeug mit Vorrang an der Schleuse.
+248|Unter 20 m lang.
+249|Rot-weiße Flagge: schutzbedürftig. Langsam fahren, keine Wellen.
+250|Rote Flagge im unteren Halbkreis schwenken.
+251|Rotes Licht im unteren Halbkreis schwenken.
+252|Das UKW-Sprechfunkzeugnis für den Binnenschifffahrtsfunk (UBI).
+253|Fahrt nach Radar bei schlechter Sicht.
