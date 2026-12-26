@@ -1,0 +1,84 @@
+# German help for the parts in boat.txt: part id | help
+bug|Der vordere Teil des Bootes.
+heck|Der hintere Teil des Bootes. Im Rückwärtsgang schiebt der Propeller es zur Seite.
+backbord|Links, wenn du nach vorn schaust. Das Licht ist rot.
+steuerbord|Rechts, wenn du nach vorn schaust. Das Licht ist grün.
+luv|Die Seite, von der der Wind kommt. Hier kommt der Wind von Steuerbord.
+lee|Die Seite, zu der der Wind weht. Hier sind die Segel und der Baum.
+rumpf|Der Körper des Bootes. Ein breiter Rumpf wehrt sich durch seine Form gegen das Krängen (Formstabilität).
+spiegel|Das flache Ende des Rumpfes am Heck. Hier hängt das Ruder daran.
+kiel|Schwerer Ballast tief unten. Er richtet das Boot auf und verringert die Abdrift. Eine Jolle hat stattdessen ein Schwert.
+ruder|Damit steuerst du das Boot. Es wirkt nur, wenn Wasser am Blatt vorbeiströmt.
+pinne|Der Hebel, der das Ruder dreht. Drückst du sie zur einen Seite, dreht der Bug zur anderen.
+ausleger|Ein beweglicher Stab an der Pinne. Damit steuerst du, während du hoch in Luv sitzt.
+propeller|Treibt das Boot unter Motor an. Beim Anfahren rückwärts schiebt er das Heck auch zur Seite (Radeffekt).
+deck|Die Fläche, auf der du gehst. Geh auf der Luvseite und halte dich fest.
+aufbau|Der erhöhte Teil des Decks. Er gibt Stehhöhe in der Kajüte.
+fenster|Lässt Licht in die Kajüte.
+cockpit|Hier sitzen und arbeiten Rudergänger und Crew.
+suell|Der erhöhte Rand um das Cockpit. Er hält Wasser ab und trägt die Winschen.
+niedergang|Der Weg vom Cockpit hinunter in die Kajüte.
+steckschott|Lose Bretter, die den Niedergang gegen Wasser verschließen.
+schiebeluk|Das Schiebedach über dem Niedergang.
+vorluk|Die Luke auf dem Vordeck. Vor dem Segeln schließen.
+handlauf|Hier hältst du dich fest, wenn du nach vorn gehst.
+fussreling|Die niedrige Kante, an der der Fuß nicht vom Deck rutscht.
+bugkorb|Der Stahlrahmen um den Bug. Er hält die Crew an Bord.
+heckkorb|Der Stahlrahmen um das Heck.
+reling|Die Drähte rund um das Deck, damit niemand über Bord fällt.
+relingsstuetze|Eine Stütze, die den Relingsdraht hält. Das Boot nicht daran abdrücken.
+kompass|Zeigt den Kurs. Der Steuerstrich muss parallel zum Kiel liegen, und Eisen muss weit weg sein.
+fahrhebel|Vorwärts, Leerlauf, rückwärts und Drehzahl. Vor dem Umschalten kurz im Leerlauf warten.
+badeleiter|Zum Einsteigen aus dem Wasser. Sie hilft auch, eine Person an Bord zu holen.
+rettungskragen|Wird einer Person im Wasser sofort zugeworfen. Er hängt griffbereit am Heck.
+nationale|Die Flagge des Landes, zu dem das Boot gehört. Sie weht am Heck.
+mast|Trägt die Segel.
+grossbaum|Hält das Unterliek des Großsegels. Bei der Halse schlägt er über, also Kopf runter.
+luemmel|Das Gelenk zwischen Baum und Mast.
+saling|Hält das Want vom Mast weg, damit der Mast gerade bleibt.
+vorstag|Hält den Mast nach vorn. Bricht es, sofort vor den Wind abfallen.
+achterstag|Hält den Mast nach hinten. Hier teilt es sich kurz vor dem Heck.
+oberwant|Hält den Mast zur Seite und läuft über die Saling. Bricht das Want in Luv, sofort wenden.
+unterwant|Hält die Mitte des Mastes zur Seite.
+wantenspanner|Damit stellst du die Spannung von Wanten und Stagen ein.
+puetting|Der starke Beschlag, der das Want mit dem Rumpf verbindet.
+grossfall|Zieht das Großsegel hoch. Gut aufschießen, damit es schnell ausläuft.
+fockfall|Zieht die Fock hoch. Es kann ein gebrochenes Vorstag vorerst ersetzen.
+grossschot|Holt das Großsegel dicht und fiert es. Fieren, wenn eine Bö das Boot zu stark krängt.
+fockschot|Holt die Fock dicht. Eine auf jeder Seite: Die in Lee arbeitet, die andere hängt lose.
+traveller|Ein Schlitten auf einer Schiene. Er bewegt die Großschot nach Luv oder Lee.
+baumniederholer|Verhindert, dass der Baum steigt, wenn du das Großsegel fierst.
+unterliekstrecker|Spannt das Unterliek des Großsegels. Dicht: unten flach. Lose: unten bauchig.
+dirk|Hält den Baum oben, wenn das Großsegel unten ist.
+holepunkt|Bestimmt den Winkel der Fockschot. Zu weit vorn: Das Unterliek killt. Zu weit hinten: Das Achterliek killt.
+schotwinsch|Hält die Fockschot und holt sie dicht. Finger weg von den Törns.
+fallwinsch|Damit setzt du die Fallen durch.
+winschkurbel|Dreht die Winsch mit mehr Kraft. Nach dem Gebrauch herausnehmen.
+stopper|Hält ein Fall fest. So ist die Winsch für das nächste frei.
+rollanlage|Rollt die Fock um das Vorstag.
+reffleine-fock|Daran ziehst du, um die Fock einzurollen. Dabei die Fockschot langsam fieren.
+grosssegel|Das Segel an Mast und Baum. Bei wenig Wind bauchig, bei viel Wind flach.
+fock|Das Segel vor dem Mast.
+vorliek|Die vordere Kante eines Segels.
+achterliek|Die hintere Kante eines Segels.
+unterliek|Die untere Kante eines Segels.
+kopf|Die obere Ecke. Hier greift das Fall an.
+hals|Die vordere untere Ecke.
+schothorn|Die hintere untere Ecke. An der Fock greifen hier die Schoten an.
+segellatten|Dünne Leisten, die das Segel in Form halten.
+reffkausch|Ringe und Bänder, um das Segel bei starkem Wind zu verkleinern (Reffen).
+klampe|Hier belegst du die Festmacher.
+fender|Schützt den Rumpf vor dem Steg oder einem anderen Boot. Keine Autoreifen: Sie gehen unter.
+vorleine|Führt vom Bug nach vorn zum Steg.
+achterleine|Führt vom Heck nach hinten zum Steg.
+vorspring|Führt vom Bug nach hinten zum Steg. Sie hält das Boot davon ab, nach vorn zu fahren.
+achterspring|Führt vom Heck nach vorn zum Steg. Sie hält das Boot davon ab, nach hinten zu fahren.
+anker|Hält das Boot am Grund. Hand auf die Kette: Kein Rucken heißt, er hält.
+ankerkette|Ihr Gewicht sorgt dafür, dass der Zug am Anker flach bleibt.
+bugrolle|Über sie laufen Anker und Kette.
+ankerkasten|Der Kasten im Vordeck für Kette und Leine.
+seitenlichter|Backbord rot, Steuerbord grün. Jedes leuchtet über 112,5°.
+hecklicht|Weiß, von hinten zu sehen, über 135°.
+topplicht|Weiß, von vorn zu sehen, über 225°. Auf einer Segelyacht nur, wenn der Motor läuft.
+ankerlicht|Ein weißes Rundumlicht. Es brennt, wenn das Boot vor Anker liegt.
+verklicker|Zeigt den scheinbaren Wind, also den Wind, den du auf dem fahrenden Boot spürst.
