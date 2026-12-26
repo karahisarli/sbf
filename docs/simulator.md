@@ -90,3 +90,24 @@ coach.effects() // things the sim must do now, drained: {type:'set', controls:{.
 ```
 
 A manoeuvre is described once in manoeuvres.json (German commands, who says them, when, what the boat must do, typical mistakes) and lessons refer to it by id. Every text has `de`, `en`, `tr`. Turkish is only shown when the page is opened at `/sim/tr`. Everything not confirmed by the instructor carries `"confirmed": false`; nothing is confirmed yet. Bodensee-only rules carry `"scope": "bodensee"`.
+
+## Ports (second round)
+
+The person picks a start port: `uebung` (invented training harbour, `data/harbour.json`) or one of three real ones, `data/ports/langenargen.json`, `lindau.json`, `konstanz.json`. Same format as harbour.json, real north up, own origin in the middle of that port's entrance. Every port has: `id, name{de,en,tr}, real, lat, lon` (of the origin), `entrance {a:[x,z], b:[x,z], out}` (a, b the two pier heads, `out` = compass heading for leaving), `basin {polygon, depth}`, `walls`, `lights`, `berths.home` (alongside, with heading and side), `fairway` (points from the home berth to open water, collision free for a 9 m yacht), `buoys` A, B, C and `openWater [x,z]` (equivalent of [0,260] in the training harbour: at least 400 m of free deep water around it), `attribution`.
+`createWorld({port: portJson, ...})`; `world.harbour` is that port. Rules must not assume the entrance faces south: use `a`, `b`, `out`.
+
+## traffic.js (pure logic, runs in Node)
+
+```js
+export function createTraffic({port, level:0..3, seed, depthAt, wind})
+traffic.update(dt, own, env)   // own = {x,z,heading,speed,length,beam, propulsion:'sail'|'engine', tack, twd, course}
+traffic.vessels  // [{id, type:'dinghy'|'yacht'|'motorboat'|'ferry'|'fishing'|'rowing'|'sup', x,z,heading,speed,heel,boom,side,tack,propulsion,length,beam, blinker, name}]
+traffic.situations // nearest first: [{vessel, rule, duty:'give-way'|'stand-on', dist, cpa, tcpa, text:{de,en,tr}, scope}]
+traffic.encounter({rule, type, ...}) // stage a certain meeting for a lesson, returns vessel id
+traffic.takeEvents() // 'near-miss','collision','gave-way','forced-other' {vessel, rule, text}
+```
+Levels: 0 none, 1 quiet, 2 normal, 3 busy summer weekend. Other boats also keep the rules.
+
+## traffic-models.js
+
+`createVessel(type, {seed, quality}) -> {group, set({boom, side, heel, time, speed, windSpeed}), dims}`; low triangle counts, geometry shared between vessels of a type.
