@@ -17,15 +17,13 @@ function question(seg){ // pictures after the text go below it, pictures inside 
   const pics=seg.slice(cut);
   return[el('h2',{lang:'de'},inline(seg.slice(0,cut))),pics.length?el('div',{class:'pic'},pics.map((p,i)=>el('span',{},el('img',{src:p.img,alt:'Picture '+(i+1)+' for this question'})))):null];
 }
-const voice=()=>'speechSynthesis'in window;
-function say(...parts){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(parts.join('. '));u.lang='de-DE';u.rate=.9;speechSynthesis.speak(u)}
 const option=(seg,letter,cls,tag)=>el('div',{class:'opt '+(cls||'')},el('i',{},letter),el('span',{lang:'de'},inline(seg),tag?el('span',{class:'tag',lang:'en'},tag):null));
 function help(id){
   const h=H[id];if(!h||!(ui.en||ui.tr))return null;
   return el('div',{class:'why'},ui.en?el('div',{},el('h3',{},'In English'),el('p',{},h[0])):null,ui.tr?el('div',{lang:'tr'},el('h3',{},'Türkçe'),el('p',{},h[1])):null);
 }
 function head(q,label){
-  return el('div',{class:'q'},el('p',{class:'n'},el('span',{},label),voice()?el('button',{class:'say',onclick:()=>say(plain(q.q))},'Listen'):null),question(q.q));
+  return el('div',{class:'q'},el('p',{class:'n'},el('span',{},label)),question(q.q));
 }
 function wrongs(q){return el('details',{},el('summary',{},'Show the wrong answers'),el('ul',{class:'opts'},q.a.slice(1).map(a=>el('li',{},option(a,'✕')))))}
 
@@ -117,7 +115,7 @@ function result(){
 let keys=null;
 addEventListener('keydown',e=>{if(keys&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))keys(e)});
 function render(){
-  keys=null;if(voice())speechSynthesis.cancel();
+  keys=null;
   const [p,a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
   ({learn:()=>learn(a,b),test:()=>setup(a),run,result}[p]||home)();
   scrollTo(0,0);
