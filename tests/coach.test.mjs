@@ -306,9 +306,8 @@ test('courses in the text fit the port', () => {
   }
 });
 
-test('the yacht has a wheel: other words, same step', () => {
-  const words = boat => { const l = lesson('wende'), c = createCoach({ lesson: l, manoeuvres, questions, common, harbour, start: resolveStart(l, null, harbour, { boat }) }); c.update(0.1, snapshot()); return JSON.stringify(c.view.steps.map(s => [s.text.de, s.text.en])); };
-  assert.match(words('jolle'), /Pinne/); assert.doesNotMatch(words('yacht'), /Pinne|[Tt]iller/); assert.match(words('yacht'), /Rad zum Wind/);
+test('both boats have a tiller, no text speaks of a wheel', () => {
+  for (const [id, o] of Object.entries(DIMS)) for (const l of common.lessons.filter(l => l.boats.includes(id))) assert.doesNotMatch(JSON.stringify(l), /Rad zum|Steuerrad|[Ww]heel /, l.id);
 });
 
 const other = (o = {}) => ({ id: 'yacht-1', rule: 'sail-port-starboard', duty: 'give-way', both: false, dist: 150, cpa: 3, tcpa: 40, phase: 'normal', text: { de: 'Du musst ausweichen.', en: 'You must give way.', tr: 'Yol ver.' }, vessel: { id: 'yacht-1', x: 0, z: 100 }, ...o });

@@ -427,3 +427,10 @@ export function createVessel(type, { seed = 1, quality = 'high', length, beam } 
   last = null;
   return { group, set, dims: { length: L, beam: B, height: D.height }, dispose() { fm.dispose(); group.removeFromParent(); } };
 }
+
+/** People for another boat model, one mesh: seats [{at:[x,y,z] hip, yaw, pose, lean, hands, k}] */
+export function createCrew(seats) {
+  const b = mk(), looks = [{ hat: S('#ecebe4', 0.9) }, { hair: S('#8a6238', 0.9), top: S('#d8d4c8', 0.9) }, { hair: S('#2b221c', 0.9) }];
+  seats.forEach((s, i) => person(b, s.at, s.yaw, { ...looks[i % 3], ...s }));
+  const m = new THREE.Mesh(b.geometry(), material(TYPES.yacht.pal[0], false, false)); m.castShadow = m.receiveShadow = true; m.name = 'crew'; return m;
+}
