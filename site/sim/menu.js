@@ -15,9 +15,10 @@ export function createMenu(root, D, start) {
   const main = el('main', { class: 'pick' }), side = el('section', { class: 'set', 'aria-label': tx('Hafen, Boot und Wind', 'Port, boat and wind') });
   const path = p => location.pathname.replace(/^\/(en|tr)(?=\/sim)/, '').replace(/^/, p === 'de' ? '' : '/en').replace(/\/+$/, '');
   const other = lang === 'de' ? 'en' : 'de', sw = el('a', { class: 'btn', lang: other, hreflang: other }, lang === 'de' ? 'English' : 'Deutsch');
-  const tabs = el('nav', { class: 'tabs', 'aria-label': tx('Bereiche', 'Areas') });
-  root.append(el('header', { class: 'top' }, el('a', { class: 'brand', href: home }, svg('<path d="M11 2v15H3z"/><path d="M13 6v11h7z"/><path d="M2 19h20l-3 3H5z"/>', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }), tx('SBF-Training', 'SBF training')), tabs, sw),
-    el('div', { class: 'cols' }, main, side),
+  const tabs = el('nav', { class: 'tabs', 'aria-label': tx('Im Simulator', 'In the simulator') });
+  const areas = el('nav', { class: 'areas', 'aria-label': tx('Bereiche', 'Areas') }, el('a', { href: '#/lektionen', 'aria-current': 'true' }, 'Simulator'), el('a', { href: home + '#/boat' }, tx('Boote', 'Boats'), el('span', { class: 'long' }, ' in 3D')), el('a', { href: home + '#/learn' }, tx('Fragen', 'Questions'), el('span', { class: 'long' }, tx(' und Lernen', ' and learning')))); // the same menu as in site/index.html
+  root.append(el('header', { class: 'top' }, el('a', { class: 'brand', href: home }, svg('<path d="M11 2v15H3z"/><path d="M13 6v11h7z"/><path d="M2 19h20l-3 3H5z"/>', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }), tx('SBF-Training', 'SBF training')), areas, sw),
+    el('div', { class: 'cols' }, el('div', {}, tabs, main), side),
     el('footer', {}, tx('Zum Üben, nicht zur Navigation: Tiefen, Tonnen und der Übungshafen sind erfunden. Kommandos und Erklärungen hat noch kein Segellehrer geprüft.', 'For training, not for navigation: depths, buoys and the training harbour are invented. No sailing instructor has checked the commands and explanations yet.'), ' ',
       tx('Karten: ', 'Maps: '), '© OpenStreetMap contributors, Overture Maps Foundation (ODbL). ', tx('Gelände: ', 'Terrain: '), 'Mapzen/Tilezen, Copernicus EU-DEM, DGM Österreich, USGS. ', tx('Wetter: ', 'Weather: '), el('a', { href: 'https://open-meteo.com/' }, 'Open-Meteo.com'), ' (CC BY 4.0).'));
 
