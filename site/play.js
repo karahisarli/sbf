@@ -7,13 +7,13 @@ const norm=a=>((a%360)+540)%360-180, pick=a=>a[Math.floor(Math.random()*a.length
 const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const node=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props))k.startsWith('on')?e.addEventListener(k.slice(2),v):e.setAttribute(k,v);e.append(...kids.filter(Boolean));return e};
 // Only fixed strings and numbers from this file go into the SVG markup.
-const picture=(w,h,label)=>{const d=node('div',{class:'stage'});d.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="${label}"></svg>`;return[d,d.firstChild]};
+const picture=(w,h,label)=>{const d=node('div',{class:'stage',style:`--r:${(w/h).toFixed(3)}`});d.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="${label}"></svg>`;return[d,d.firstChild]};
 const {tx}=SITE, nm=(de,en)=>SITE.turkish?de:tx(de,en);   // nm: names on the drawings, German at / and /tr
 let langs=()=>[true,false,false];
 const words=([en,tr,de])=>{const[e,t,d]=langs(),out=[];if(d)return[node('p',{},de)];if(e||!t)out.push(node('p',{},en));if(t)out.push(node('p',{lang:'tr'},tr));return out};
 const task=t=>node('div',{class:'task'},...words(t));
 const arrow=(x1,y1,x2,y2,c,w=4)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<3)return'';const a=Math.atan2(y2-y1,x2-x1)*180/Math.PI,k=Math.min(13,L*.6);return`<g transform="translate(${x1} ${y1}) rotate(${a})" fill="${c}"><path d="M0 ${-w/2}H${L-k+1}V${w/2}H0Z"/><path d="M${L-k} ${-k*.6}L${L} 0L${L-k} ${k*.6}Z"/></g>`};
-const windArrow=W=>{const[x,y]=dir(W);return arrow(40+x*22,38+y*22,40-x*22,38-y*22,'var(--mag)',7)+'<text class="lab" x="40" y="82" fill="var(--mag)">Wind</text>'};
+const windArrow=W=>{const[x,y]=dir(W);return arrow(40+x*22,38+y*22,40-x*22,38-y*22,'var(--wind)',7)+'<text class="lab" x="40" y="82" fill="var(--wind)">Wind</text>'};
 
 /* Boat from above, bow up before turning. wind = where the wind comes from; boom = angle off the centreline. */
 function boat(kind,h,wind,boom,flap){
@@ -25,7 +25,7 @@ function boat(kind,h,wind,boom,flap){
     const r=norm(wind-h),side=r>0?-1:1,b=rad(boom??Math.min(85,Math.max(12,Math.abs(r)*.75-22)));
     const line=(x,y,L)=>{const ex=x+side*L*Math.sin(b),ey=y+L*Math.cos(b),k=flap?0:side*L*.16,mx=(x+ex)/2+k*Math.cos(b),my=(y+ey)/2-k*Math.sin(b);
       return flap?`<path d="M${x} ${y}l${(ex-x)*.25+3} ${(ey-y)*.25}l${(ex-x)*.25-6} ${(ey-y)*.25}l${(ex-x)*.25+6} ${(ey-y)*.25}L${ex} ${ey}"/>`:`<path d="M${x} ${y}Q${mx} ${my} ${ex} ${ey}"/>`};
-    s+=`<g fill="none" stroke="#a3126e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${line(0,-9,31)}${line(0,-28,17)}</g><circle cy="-9" r="2.6" fill="#12313f"/>`;
+    s+=`<g fill="none" stroke="var(--sail)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${line(0,-9,31)}${line(0,-28,17)}</g><circle cy="-9" r="2.6" fill="#12313f"/>`;
   }
   if(kind==='cone')s+='<path d="M-6-26H6L0-15Z" fill="#12313f" stroke="#fff"/>';
   return`<g transform="rotate(${h})">${s}</g>`;
@@ -137,7 +137,7 @@ function walkRound(){
     // the viewer looks at the boat: its bow points to the right when you stand on its starboard side
     const fwd=ahead*46,sb=-Math.cos(rad(a))*16;
     svg.innerHTML=`<rect width="360" height="322" fill="var(--deep)"/>${wedge(-112.5,112.5,92,'#f2c200',top?.45:.15)}${wedge(112.5,247.5,92,'#7d99a6',stern?.6:.2)}${wedge(-112.5,112.5,66,'var(--deep)',1)}${wedge(-112.5,0,66,'#e0392c',red?.9:.35)}${wedge(0,112.5,66,'#1f9a55',green?.9:.35)}<g transform="translate(180 112)">${boat('motor',0,0)}</g>
-      <text class="lab" x="180" y="38">${nm('Topplicht','Masthead light')} 225°</text><text class="lab" x="180" y="192">${nm('Hecklicht','Stern light')} 135°</text><g class="hit"><circle cx="${180+x*101}" cy="${112+y*101}" r="24" fill="transparent"/><circle cx="${180+x*101}" cy="${112+y*101}" r="10" fill="var(--mag)" stroke="var(--deep)" stroke-width="2"/></g>
+      <text class="lab" x="180" y="38">${nm('Topplicht','Masthead light')} 225°</text><text class="lab" x="180" y="192">${nm('Hecklicht','Stern light')} 135°</text><g class="hit"><circle cx="${180+x*101}" cy="${112+y*101}" r="24" fill="transparent"/><circle cx="${180+x*101}" cy="${112+y*101}" r="10" fill="var(--wind)" stroke="var(--deep)" stroke-width="2"/></g>
       <rect x="20" y="226" width="320" height="86" rx="8" fill="#071722"/><path d="M${180-50*Math.abs(ahead)-18} 288H${180+50*Math.abs(ahead)+18}L${180+42*Math.abs(ahead)+12} 300H${180-42*Math.abs(ahead)-12}Z" fill="#1b3543"/>${top?spot(180+fwd*.2,244,'#fff7c2'):''}${stern?spot(180-fwd,280,'#fff7c2'):''}${green?spot(180+fwd*.5+sb,272,'#35d07f'):''}${red?spot(180+fwd*.5-sb,272,'#ff4a3d'):''}`;
     const see=[top&&['white masthead light','beyaz silyon','weißes Topplicht'],red&&['red','kırmızı','Rot'],green&&['green','yeşil','Grün'],stern&&['white stern light','beyaz pupa feneri','weißes Hecklicht']].filter(Boolean);
     const move=a===0?['It is coming straight at you.','Doğruca sana geliyor.','Es kommt genau auf dich zu.']:abs===180?['You are right behind it.','Tam arkasındasın.','Du bist genau dahinter.']:ahead>0?['Its bow points to your right.','Pruvası sağını gösteriyor.','Der Bug zeigt nach rechts.']:['Its bow points to your left.','Pruvası solunu gösteriyor.','Der Bug zeigt nach links.'];
@@ -160,15 +160,15 @@ function windLab(start,ask){
     const [fxw,fyw]=dir(a.from);
     svg.innerHTML=`<rect width="360" height="270" fill="var(--deep)"/><g opacity=".3">${[30,80,130,180].map(X=>arrow(X,8,X,36,'var(--ink)',3)).join('')}</g>
       <g transform="translate(112 152) scale(1.75)">${boat('sail',h,dead?h+(h||1):a.from,dead?r:Math.min(85,Math.max(9,ra-20)),dead)}</g>
-      ${arrow(112+fxw*92,152+fyw*92,112+fxw*56,152+fyw*56,'var(--mag)',6)}
-      ${arrow(ox,oy,tx,ty,'var(--ink)',4)}${arrow(tx+flat,ty,fx+flat,fy,'var(--windboat)',4)}${arrow(ox-flat,oy,fx-flat,fy,'var(--mag)',5)}
-      <text class="lab" x="278" y="230">${nm('Wahrer Wind','True wind')} 10 kn</text><text class="lab" x="278" y="252" fill="var(--mag)">${nm('Scheinbarer','Apparent')} ${a.force.toFixed(0)} kn</text>`;
+      ${arrow(112+fxw*92,152+fyw*92,112+fxw*56,152+fyw*56,'var(--wind)',6)}
+      ${arrow(ox,oy,tx,ty,'var(--ink)',4)}${arrow(tx+flat,ty,fx+flat,fy,'var(--windboat)',4)}${arrow(ox-flat,oy,fx-flat,fy,'var(--wind)',5)}
+      <text class="lab" x="278" y="230">${nm('Wahrer Wind','True wind')} 10 kn</text><text class="lab" x="278" y="252" fill="var(--wind)">${nm('Scheinbarer','Apparent')} ${a.force.toFixed(0)} kn</text>`;
     const K=(de,en,tr)=>[SITE.turkish?`${de} (${en})`:en[0].toUpperCase()+en.slice(1),`${de} (${tr})`,de];
     const course=dead?['Head to wind: the sails flap and the boat stops','Im Wind: yelkenler çırpınır, tekne durur','Im Wind: Die Segel killen und das Boot bleibt stehen']:r<65?K('Amwindkurs','close-hauled','orsa'):r<=110?K('Halbwindkurs','beam reach','apaz'):r<165?K('Raumschotkurs','broad reach','geniş apaz'):K('Vorwindkurs','running','pupa');
     const side=r===0||r===180?['','','']:h<0?[', wind from starboard',', rüzgâr sancaktan',', Wind von Steuerbord']:[', wind from port',', rüzgâr iskeleden',', Wind von Backbord'];
     say.replaceChildren(...words([`${course[0]}${side[0]}.`,`${course[1]}${side[1]}.`,`${course[2]}${side[2]}.`]));
   }
-  box.append(task(ask),stage,node('label',{class:'turn'},node('span',{},tx('Boot drehen','Turn the boat')),range),say,node('ul',{class:'key'},key('var(--ink)','Wahrer Wind','true wind','True wind',''),key('var(--windboat)','Fahrtwind','from your own speed','Headwind','from your own speed'),key('var(--mag)','Scheinbarer Wind','what you feel on board','Apparent wind','what you feel on board')),node('p',{class:'note'},tx('Vereinfachte Zahlen.','Simplified numbers.')));
+  box.append(task(ask),stage,node('label',{class:'turn'},node('span',{},tx('Boot drehen','Turn the boat')),range),say,node('ul',{class:'key'},key('var(--ink)','Wahrer Wind','true wind','True wind',''),key('var(--windboat)','Fahrtwind','from your own speed','Headwind','from your own speed'),key('var(--wind)','Scheinbarer Wind','what you feel on board','Apparent wind','what you feel on board')),node('p',{class:'note'},tx('Vereinfachte Zahlen.','Simplified numbers.')));
   draw();return box;
 }
 
@@ -177,9 +177,9 @@ function sheet(){
   const box=node('div',{class:'play'}),[stage,svg]=picture(360,230,tx('Ein Segelboot von oben und von hinten','A sailing boat from above and from behind')),say=node('div',{class:'say','aria-live':'polite'}),range=node('input',{type:'range',min:10,max:80,step:2,value:40,'aria-label':tx('Großschot, von dicht bis gefiert','Mainsheet, from tight to eased'),oninput:()=>draw()});
   function draw(){
     const b=+range.value,speed=mix([[10,45],[40,100],[62,15],[80,8]],b),heel=mix([[10,32],[40,17],[62,3],[80,1]],b),flap=b>=62;
-    const bar=(y,n,v)=>`<text class="lab" x="20" y="${y}" style="text-anchor:start">${n}</text><rect x="20" y="${y+7}" width="150" height="9" rx="4" fill="var(--mid)"/><rect x="20" y="${y+7}" width="${1.5*v}" height="9" rx="4" fill="var(--mag)"/>`;
+    const bar=(y,n,v)=>`<text class="lab" x="20" y="${y}" style="text-anchor:start">${n}</text><rect x="20" y="${y+7}" width="150" height="9" rx="4" fill="var(--mid)"/><rect x="20" y="${y+7}" width="${1.5*v}" height="9" rx="4" fill="var(--wind)"/>`;
     svg.innerHTML=`<rect width="360" height="230" fill="var(--deep)"/><g opacity=".3">${[40,95,150].map(X=>arrow(X,6,X,32,'var(--ink)',3)).join('')}</g><g transform="translate(95 84) scale(1.6)">${boat('sail',90,0,b,flap)}</g>${bar(170,tx('Fahrt','Speed'),speed)}${bar(204,tx('Krängung','Heel'),heel*3)}
-      <path d="M200 150H345" stroke="var(--line)" stroke-width="2"/><g transform="translate(272 148) rotate(${heel})"><path d="M-30-10H30C26 10 14 18 0 18S-26 10-30-10Z" fill="#fff" stroke="#12313f" stroke-width="2"/><path d="M0-10V-105" stroke="var(--ink)" stroke-width="3"/><path d="M0-100Q${6+b*.35}-50 ${6+b*.5}-18H0Z" fill="#a3126e" fill-opacity=".8"/></g><text class="lab" x="272" y="200">${tx('Von hinten','From behind')}</text>`;
+      <path d="M200 150H345" stroke="var(--line)" stroke-width="2"/><g transform="translate(272 148) rotate(${heel})"><path d="M-30-10H30C26 10 14 18 0 18S-26 10-30-10Z" fill="#fff" stroke="#12313f" stroke-width="2"/><path d="M0-10V-105" stroke="var(--ink)" stroke-width="3"/><path d="M0-100Q${6+b*.35}-50 ${6+b*.5}-18H0Z" fill="var(--sail)" fill-opacity=".8"/></g><text class="lab" x="272" y="200">${tx('Von hinten','From behind')}</text>`;
     say.replaceChildren(...words(b<30?['Too tight: more heel, less speed.','Fazla kasılı: yatma artar, hız düşer.','Zu dicht: mehr Krängung, weniger Fahrt.']:b<=48?['Good trim: just stops flapping, full speed.','İyi ayar: çırpınma yeni bitti, tam hız.','Gut getrimmt: Das Segel killt gerade nicht mehr, volle Fahrt.']:flap?['Too loose: the sail flaps and pulls no more.','Fazla boş: yelken çırpınır (killt), çekmez.','Zu lose: Das Segel killt und zieht nicht mehr.']:['Eased a lot: it starts to lose power.','Çok laçka: gücünü kaybetmeye başlar.','Weit gefiert: Das Segel verliert Kraft.']));
   }
   box.append(task(['Beam reach. Move the slider to pull the mainsail in and let it out.','Halbwindkurs. Kaydırıcıyla ana yelkeni kas ve laçka et.','Halbwindkurs. Hol das Großsegel mit dem Regler dicht und fier es wieder.']),stage,node('label',{class:'turn'},node('span',{},SITE.turkish?'Dicht (tight)':tx('Dicht','Tight')),range,node('span',{},SITE.turkish?'Gefiert (eased)':tx('Gefiert','Eased'))),say,node('p',{class:'note'},tx('Vereinfachte Zahlen.','Simplified numbers.')));draw();return box;
