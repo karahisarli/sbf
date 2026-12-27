@@ -91,7 +91,7 @@ coach.view -> { title, steps:[{id,text:{de,en,tr},status:'todo'|'active'|'done',
 coach.effects() // things the sim must do now, drained: {type:'set', controls:{...}}, {type:'wind',...}, {type:'mob'}, {type:'say', who, de}, {type:'sound', ...}
 ```
 
-A manoeuvre is described once in manoeuvres.json (German commands, who says them, when, what the boat must do, typical mistakes) and lessons refer to it by id. Every text has `de`, `en`, `tr`. `/sim` shows only `de`, `/en/sim` only `en`, `/tr/sim` shows `en` with `tr` below. Everything not confirmed by the instructor carries `"confirmed": false`; nothing is confirmed yet. Bodensee-only rules carry `"scope": "bodensee"`.
+The 2D page (`site/basics.js`) plays Wende and Halse from the same file, so new kinds of steps there need a look at `site/basics-film.js` too. A manoeuvre is described once in manoeuvres.json (German commands, who says them, when, what the boat must do, typical mistakes) and lessons refer to it by id. Every text has `de`, `en`, `tr`. `/sim` shows only `de`, `/en/sim` only `en`, `/tr/sim` shows `en` with `tr` below. Everything not confirmed by the instructor carries `"confirmed": false`; nothing is confirmed yet. Bodensee-only rules carry `"scope": "bodensee"`.
 
 ## Ports (second round)
 
