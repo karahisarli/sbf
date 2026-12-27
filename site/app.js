@@ -15,6 +15,7 @@ const num=q=>`${CAT[q.cat]}, ${tx('amtliche Nr.','official no.')} ${q.n}`;
 const TRY={id:'try',de:'Ausprobieren',en:'Learn by doing',tr:'Yaparak öğren',q:Play.ids};   // every question with an exercise from play.js
 // the simulator is a page of its own: /sim, /en/sim or /tr/sim, with its own addresses behind the #
 const simUrl=h=>(SITE.home==='/'?'':SITE.home)+'/sim#/'+h, named=x=>x[ui.de?0:TR?0:1];
+const FLAT={'wind-finden':'wind','kurse-zum-wind':'kurse',segeltrimm:'trimm',wende:'wende',halse:'halse'};   // simulator lesson -> chapter of basics.js
 const topicIds=t=>t.q.filter(inSet);
 const plain=s=>s.map(x=>typeof x==='string'?x:'').join(' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -67,9 +68,12 @@ function home(){
 ${[[232,362,50,1],[658,362,-50,-1]].map(([x,y,a,s])=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${1.35*s} 1.35)"><path d="M0-62C22-30 24 14 15 46H-15C-24 14-22-30 0-62Z" fill="#fff" stroke="#0b2536" stroke-width="3"/><path d="M0-22Q20 8 14 48M0-60Q14-40 9-18" fill="none" stroke="var(--sail)" stroke-width="7" stroke-linecap="round"/><circle cy="-22" r="4.5" fill="#0b2536"/></g>`).join('')}
 <path d="M426 40H454V96H474L440 138 406 96H426Z" fill="var(--wind)"/>
 </svg>`;
+  const flat=el('span',{class:'cross'}),bow=(a,b)=>`<g transform="translate(425 262) rotate(${a}) translate(0 -168) scale(1.15)"><path d="M0-36C11-22 15 0 12 28H-12C-15 0-11-22 0-36Z" fill="#fff" stroke="#0b2536" stroke-width="2"/><path d="M0-10L${(Math.sin(b)*31).toFixed(1)} ${(Math.cos(b)*31-10).toFixed(1)}" stroke="var(--sail)" stroke-width="5" stroke-linecap="round"/></g>`;
+  flat.innerHTML=`<svg viewBox="0 0 850 492" preserveAspectRatio="xMidYMid slice"><path d="M0 0H850V492H0Z" fill="var(--mid)"/><circle cx="425" cy="262" r="168" fill="none" stroke="var(--shoal)" stroke-width="30"/>${[[48,.25],[90,.7],[135,1.2],[180,1.4],[-48,-.25],[-90,-.7],[-135,-1.2]].map(x=>bow(...x)).join('')}<path d="M411 60H439V150H461L425 200 389 150H411Z" fill="var(--wind)"/></svg>`;
   const rows=T.filter(t=>t.part&&t.sim);
   app.replaceChildren(el('section',{class:'hero'},el('div',{class:'wrap'},el('div',{class:'say1'},el('h1',{},tx('Segeln lernen für den SBF','Learn to sail for the SBF')),el('p',{},tx('Übe auf dem Bodensee, lerne die Boote kennen und gehe die amtlichen Fragen durch. In deinem Tempo, ohne Konto.','Practise on Lake Constance, get to know the boats and work through the official questions. At your own pace, with no account.'))))),
     el('div',{class:'wrap'},el('div',{class:'areas3'},
+      area('#/2d',flat,tx('Grundlagen in 2D','Basics in 2D'),tx('Fang hier an: Wind, Kurse und Segel von oben, eine Sache nach der anderen.','Start here: wind, courses and sails from above, one thing at a time.'),['#/2d/kurse',tx('Kurse','Courses')],['#/2d/trimm',tx('Trimm','Trim')],['#/2d/wende',tx('Wende','Tack')],['#/2d/halse',tx('Halse','Gybe')]),
       area(simUrl('lektionen'),photo('/area-sim.webp'),'Simulator',tx('Segle in 3D auf dem Bodensee. Ein Coach erklärt jeden Schritt.','Sail in 3D on Lake Constance. A coach explains every step.'),[simUrl('lektion/wind-finden'),tx('Erste Lektion','First lesson')],[simUrl('kaltstart'),tx('Kaltstart der Yacht','Cold start of the yacht')],[simUrl('frei'),tx('Frei segeln','Free sailing')]),
       area('#/boat',photo('/area-boats.webp'),tx('Boote in 3D','Boats in 3D'),tx('Dreh das Boot, tippe ein Teil an und sieh Namen, Aufgabe und passende Fragen.','Turn the boat, tap a part and see its name, its job and the questions about it.'),['#/boat/yacht',tx('Kielyacht','Keel yacht')],['#/boat/jolle',tx('Jolle','Dinghy')],['#/boat/opti','Optimist'],['#/boat/vergleich',tx('Vergleich','Compare')]),
       area('#/learn',cross,tx('Fragen und Lernen','Questions and learning'),tx(`Alle ${Q.size} amtlichen Fragen, mit Antwort und kurzer Erklärung.`,`All ${Q.size} official questions, with the answer and a short explanation.`),['#/learn/try',tx(`${TRY.q.length} zum Ausprobieren`,`${TRY.q.length} to try hands-on`)],['#/test',tx('Teste mich','Test me')])),
@@ -78,8 +82,8 @@ ${[[232,362,50,1],[658,362,-50,-1]].map(([x,y,a,s])=>`<g transform="translate(${
 }
 // below an answer: the parts on the 3D boat and the simulator lessons that go with the question
 function goes(id,t){
-  const parts=(L.pq[id]||[]).slice(0,3),sims=(L.ask[id]||(t.sim?[t.sim]:[])).slice(0,2);if(!parts.length&&!sims.length)return'';
-  return el('div',{class:'goes'},el('h3',{},tx('Passt dazu','Goes with this')),el('div',{class:'row'},sims.map(s=>el('a',{class:'btn',href:simUrl(s==='kaltstart'?s:'lektion/'+s)},el('small',{},'Simulator'),named(L.lessons[s]))),parts.map(p=>el('a',{class:'btn',href:'#/boat/'+p},el('small',{},tx('Am Boot','On the boat')),named(L.parts[p])))));
+  const parts=(L.pq[id]||[]).slice(0,3),sims=(L.ask[id]||(t.sim?[t.sim]:[])).slice(0,2);const flat=sims.map(s=>FLAT[s]&&s).find(Boolean);if(!parts.length&&!sims.length)return'';
+  return el('div',{class:'goes'},el('h3',{},tx('Passt dazu','Goes with this')),el('div',{class:'row'},flat?el('a',{class:'btn',href:'#/2d/'+FLAT[flat]},el('small',{},tx('Von oben','From above')),named(L.lessons[flat])):null,sims.map(s=>el('a',{class:'btn',href:simUrl(s==='kaltstart'?s:'lektion/'+s)},el('small',{},'Simulator'),named(L.lessons[s]))),parts.map(p=>el('a',{class:'btn',href:'#/boat/'+p},el('small',{},tx('Am Boot','On the boat')),named(L.parts[p])))));
 }
 
 function learn(tid,id){
@@ -139,12 +143,16 @@ function boat(part){
   if(!yacht)app.replaceChildren(el('p',{class:'wrap'},tx('Das Boot wird geladen…','Loading the boat…')));
   import('/boat.js').then(m=>{yacht=m;if(here())return m.open({app,el,ui,topics:T,text:id=>plain(Qt(id).q),current:here},part)}).catch(()=>here()&&app.replaceChildren(el('p',{class:'wrap'},tx('Das Boot konnte nicht geladen werden. Prüfe die Verbindung und lade die Seite neu.','The boat could not be loaded. Check your connection and reload the page.'))));
 }
+function basics(id){
+  const here=()=>{const[p,a]=location.hash.replace(/^#\/?/,'').split('/');return p==='2d'&&a===id};
+  import('/basics.js').then(m=>{if(here())return m.open({app,el,ui,topics:T,simUrl,current:here},id)}).catch(()=>here()&&app.replaceChildren(el('p',{class:'wrap'},tx('Die Seite konnte nicht geladen werden. Prüfe die Verbindung und lade sie neu.','The page could not be loaded. Check your connection and reload it.'))));
+}
 addEventListener('keydown',e=>{if(keys&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))keys(e)});
 function render(){
   keys=null;
   const [p,a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
   if(p!=='boat')yacht?.close();
-  ({boat:()=>boat(a),learn:()=>a?learn(a,b):theory(),test:()=>setup(a),run,result}[p]||home)();
+  ({'2d':()=>basics(a),boat:()=>boat(a),learn:()=>a?learn(a,b):theory(),test:()=>setup(a),run,result}[p]||home)();
   for(const e of document.querySelectorAll('.areas a'))e.toggleAttribute('aria-current',e.dataset.p===(['learn','test','run','result'].includes(p)?'learn':p));
   scrollTo(0,0);
 }

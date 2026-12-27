@@ -232,7 +232,7 @@ function contactPoint(hull, wall, normal, reach) {
 
 // ---------------------------------------------------------------- boat
 
-const courseName = (twa) => {
+export const courseName = (twa) => {
   const a = Math.abs(twa);
   return a < 38 ? 'im-wind' : a < 60 ? 'am-wind' : a < 110 ? 'halbwind' : a < 165 ? 'raumschots' : 'vorm-wind';
 };
